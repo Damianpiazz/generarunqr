@@ -1,0 +1,915 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="2193" viewBox="0 0 1440 2193">
+  <defs>
+    <filter id="fx0">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.04"/>
+    </filter>
+  </defs>
+  <g>
+    <rect width="1440" height="2193" fill="#FFFFFF"/>
+    <g transform="translate(64, 64)">
+      <g>
+        <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070" letter-spacing="0.88">GenerarUnQR · Interaction States</text>
+      </g>
+      <g transform="translate(0, 25)">
+        <text x="0" y="40" font-family="Inter" font-size="40" font-weight="600" fill="#0A0A0A" letter-spacing="-0.6">Interaction States</text>
+      </g>
+      <g transform="translate(0, 81)">
+        <text x="0" y="16" font-family="Inter" font-size="16" fill="#707070">Every state a developer has to implement, drawn at production size. If a state is not on this page it does not exist: do not invent a seventh button variant or a new error style.</text>
+      </g>
+    </g>
+    <g transform="translate(64, 253)">
+      <g>
+        <g>
+          <g>
+            <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">1 · QR type selection</text>
+          </g>
+          <g transform="translate(0, 36)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">All seven types selected, plus focus and hover. Selection is border + icon tile, never a fill change.</text>
+          </g>
+        </g>
+        <g transform="translate(1216, 38)">
+          <rect width="96" height="20" rx="6" ry="6" fill="#F5F5F5"/>
+          <g transform="translate(8, 2.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#171717">7 × 3 states</text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 78)">
+        <g>
+          <rect width="178.86" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+          <g transform="translate(10, 19)">
+            <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+            <g transform="translate(6, 6)">
+              <path d="M6.42 3.5L7.29 2.62C8.13 1.84 9.35 1.62 10.41 2.06C11.46 2.5 12.17 3.52 12.2 4.67C12.2 5.43 11.91 6.16 11.38 6.71L10.5 7.58M7.58 10.5L6.71 11.38C5.87 12.16 4.65 12.38 3.59 11.94C2.54 11.5 1.83 10.48 1.8 9.33C1.8 8.57 2.1 7.84 2.63 7.29L3.5 6.42M5.25 8.75L8.75 5.25" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(44, 25.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">Enlace</text>
+          </g>
+          <g transform="translate(156.86, 26)">
+            <path d="M10 3L4.5 8.5L2 6" fill="none" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g transform="translate(188.86, 0)">
+          <rect width="178.86" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+          <g transform="translate(10, 19)">
+            <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+            <g transform="translate(6, 6)">
+              <path d="M7 11.67L7.01 11.67M1.17 5.15C4.49 2.18 9.51 2.18 12.83 5.15M2.92 7.5C5.19 5.28 8.81 5.28 11.08 7.5M4.96 9.58C6.09 8.47 7.91 8.47 9.04 9.58" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(44, 25.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">WiFi</text>
+          </g>
+          <g transform="translate(156.86, 26)">
+            <path d="M10 3L4.5 8.5L2 6" fill="none" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g transform="translate(377.71, 0)">
+          <rect width="178.86" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#737373" stroke-width="2"/>
+          <g transform="translate(10, 19)">
+            <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+            <g transform="translate(6, 6)">
+              <path d="M1.75 9.53C1.83 9.75 1.85 9.98 1.8 10.21L1.18 12.13C1.14 12.33 1.2 12.53 1.35 12.67C1.5 12.81 1.7 12.86 1.9 12.81L3.89 12.23C4.1 12.19 4.33 12.21 4.53 12.29C7.1 13.5 10.16 12.68 11.79 10.36C13.41 8.03 13.13 4.87 11.12 2.88C9.1 0.88 5.94 0.62 3.63 2.26C1.32 3.9 0.53 6.97 1.75 9.53" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(44, 25.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">WhatsApp</text>
+          </g>
+          <g transform="translate(156.86, 26)">
+            <path d="M10 3L4.5 8.5L2 6" fill="none" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g transform="translate(566.57, 0)">
+          <rect width="178.86" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+          <g transform="translate(10, 19)">
+            <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+            <g transform="translate(6, 6)">
+              <path d="M8.07 9.66C8.32 9.78 8.61 9.71 8.78 9.49L8.98 9.22C9.2 8.92 9.55 8.75 9.92 8.75L11.67 8.75C12.31 8.76 12.83 9.28 12.83 9.92L12.83 11.67C12.82 12.31 12.31 12.82 11.67 12.83C5.87 12.83 1.17 8.13 1.17 2.33C1.18 1.69 1.69 1.18 2.33 1.17L4.08 1.17C4.72 1.17 5.24 1.69 5.25 2.33L5.25 4.08C5.25 4.45 5.08 4.8 4.78 5.02L4.51 5.22C4.29 5.39 4.22 5.69 4.34 5.94C5.14 7.56 6.45 8.87 8.07 9.66" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(44, 25.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">Teléfono</text>
+          </g>
+          <g transform="translate(156.86, 26)">
+            <path d="M10 3L4.5 8.5L2 6" fill="none" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g transform="translate(755.43, 0)">
+          <rect width="178.86" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+          <g transform="translate(10, 19)">
+            <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+            <g transform="translate(6, 6)">
+              <path d="M7 2.33L7 11.67M2.33 4.08L2.33 2.92C2.33 2.76 2.39 2.61 2.5 2.5C2.61 2.39 2.76 2.33 2.92 2.33L11.08 2.33C11.24 2.33 11.39 2.39 11.5 2.5C11.61 2.61 11.67 2.76 11.67 2.92L11.67 4.08M5.25 11.67L8.75 11.67" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(44, 25.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">Texto</text>
+          </g>
+          <g transform="translate(156.86, 26)">
+            <path d="M10 3L4.5 8.5L2 6" fill="none" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g transform="translate(944.29, 0)">
+          <rect width="178.86" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+          <g transform="translate(10, 19)">
+            <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+            <g transform="translate(6, 6)">
+              <path d="M12.83 4.08L7.59 7.42C7.23 7.63 6.78 7.63 6.42 7.42L1.17 4.08" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2.33 2.33L11.67 2.33C12.31 2.34 12.83 2.86 12.83 3.5L12.83 10.5C12.83 11.14 12.31 11.66 11.67 11.67L2.33 11.67C1.69 11.66 1.17 11.14 1.17 10.5L1.17 3.5C1.17 2.86 1.69 2.34 2.33 2.33" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(44, 25.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">Email</text>
+          </g>
+          <g transform="translate(156.86, 26)">
+            <path d="M10 3L4.5 8.5L2 6" fill="none" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g transform="translate(1133.14, 0)">
+          <rect width="178.86" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+          <g transform="translate(10, 19)">
+            <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+            <g transform="translate(6, 6)">
+              <path d="M4.08 4.67C4.08 6.28 5.39 7.59 7 7.59C8.61 7.59 9.92 6.28 9.92 4.67C9.92 3.06 8.61 1.75 7 1.75C5.39 1.75 4.08 3.06 4.08 4.67Z" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.67 12.25C11.67 9.67 9.58 7.58 7 7.58C4.42 7.58 2.33 9.67 2.33 12.25" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(44, 25.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">vCard</text>
+          </g>
+          <g transform="translate(156.86, 26)">
+            <path d="M10 3L4.5 8.5L2 6" fill="none" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 162)">
+        <g>
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">selected</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="150" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+              <g transform="translate(10, 19)">
+                <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+                <g transform="translate(6, 6)">
+                  <path d="M7 11.67L7.01 11.67M1.17 5.15C4.49 2.18 9.51 2.18 12.83 5.15M2.92 7.5C5.19 5.28 8.81 5.28 11.08 7.5M4.96 9.58C6.09 8.47 7.91 8.47 9.04 9.58" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <g transform="translate(44, 25.5)">
+                <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">WiFi</text>
+              </g>
+              <g transform="translate(76, 26)">
+                <path d="M10 3L4.5 8.5L2 6" fill="none" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 95)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Border 2 px --primary, tile filled, trailing check</text>
+          </g>
+        </g>
+        <g transform="translate(284, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">focus-visible</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="150" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#737373" stroke-width="2"/>
+              <g transform="translate(10, 19)">
+                <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+                <g transform="translate(6, 6)">
+                  <path d="M7 11.67L7.01 11.67M1.17 5.15C4.49 2.18 9.51 2.18 12.83 5.15M2.92 7.5C5.19 5.28 8.81 5.28 11.08 7.5M4.96 9.58C6.09 8.47 7.91 8.47 9.04 9.58" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <g transform="translate(44, 25.5)">
+                <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">WiFi</text>
+              </g>
+              <g transform="translate(76, 26)">
+                <path d="M10 3L4.5 8.5L2 6" fill="none" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 95)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Border becomes --ring. Focus never moves layout.</text>
+          </g>
+        </g>
+        <g transform="translate(568, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">hover</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="150" height="64" rx="8" ry="8" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(10, 19)">
+                <rect width="26" height="26" rx="6" ry="6" fill="#FFFFFF"/>
+                <g transform="translate(6, 6)">
+                  <path d="M7 2.33L7 11.67M2.33 4.08L2.33 2.92C2.33 2.76 2.39 2.61 2.5 2.5C2.61 2.39 2.76 2.33 2.92 2.33L11.08 2.33C11.24 2.33 11.39 2.39 11.5 2.5C11.61 2.61 11.67 2.76 11.67 2.92L11.67 4.08M5.25 11.67L8.75 11.67" fill="none" stroke="#0A0A0A" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <g transform="translate(44, 25.5)">
+                <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#0A0A0A">Texto</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 95)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Surface lifts to --muted. No border change, no shadow.</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 592)">
+      <g>
+        <g>
+          <g>
+            <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">2 · Form validation</text>
+          </g>
+          <g transform="translate(0, 36)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Four states, one layout. Invalid never hides the field; the message replaces the helper in place.</text>
+          </g>
+        </g>
+        <g transform="translate(1078, 38)">
+          <rect width="234" height="20" rx="6" ry="6" fill="#F5F5F5"/>
+          <g transform="translate(8, 2.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#171717">empty · valid · invalid · missing</text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 78)">
+        <g>
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">empty</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="316" height="214" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(16, 16)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Enlace de destino *</text>
+                </g>
+                <g transform="translate(0, 20)">
+                  <rect width="284" height="36" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                  <g transform="translate(10, 11)">
+                    <path d="M6.42 3.5L7.29 2.62C8.13 1.84 9.35 1.62 10.41 2.06C11.46 2.5 12.17 3.52 12.2 4.67C12.2 5.43 11.91 6.16 11.38 6.71L10.5 7.58M7.58 10.5L6.71 11.38C5.87 12.16 4.65 12.38 3.59 11.94C2.54 11.5 1.83 10.48 1.8 9.33C1.8 8.57 2.1 7.84 2.63 7.29L3.5 6.42M5.25 8.75L8.75 5.25" fill="none" stroke="#707070" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g transform="translate(30, 10.5)">
+                    <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">https://</text>
+                  </g>
+                </g>
+                <g transform="translate(0, 61)">
+                  <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Empieza por https://</text>
+                </g>
+              </g>
+              <g transform="translate(16, 100)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Nombre del código</text>
+                </g>
+                <g transform="translate(0, 20)">
+                  <rect width="284" height="36" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                  <g transform="translate(10, 10.5)">
+                    <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Opcional</text>
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(16, 166)">
+                <rect width="284" height="32" rx="8" ry="8" fill="#D4D4D4"/>
+                <g transform="translate(108.5, 8.5)">
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#FFFFFF">Generar QR</text>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 245)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Submit stays dimmed while required fields are unfilled.</text>
+          </g>
+        </g>
+        <g transform="translate(332, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">valid</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="316" height="214" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(16, 16)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Enlace de destino *</text>
+                </g>
+                <g transform="translate(0, 20)">
+                  <rect width="284" height="36" rx="8" ry="8" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/>
+                  <g transform="translate(10, 11)">
+                    <path d="M6.42 3.5L7.29 2.62C8.13 1.84 9.35 1.62 10.41 2.06C11.46 2.5 12.17 3.52 12.2 4.67C12.2 5.43 11.91 6.16 11.38 6.71L10.5 7.58M7.58 10.5L6.71 11.38C5.87 12.16 4.65 12.38 3.59 11.94C2.54 11.5 1.83 10.48 1.8 9.33C1.8 8.57 2.1 7.84 2.63 7.29L3.5 6.42M5.25 8.75L8.75 5.25" fill="none" stroke="#707070" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g transform="translate(30, 10.5)">
+                    <text x="0" y="12" font-family="Inter" font-size="12" fill="#0A0A0A">https://generarunqr.com</text>
+                  </g>
+                  <g transform="translate(260, 11)">
+                    <path d="M1.17 7C1.17 10.22 3.78 12.83 7 12.83C10.22 12.83 12.83 10.22 12.83 7C12.83 3.78 10.22 1.17 7 1.17C3.78 1.17 1.17 3.78 1.17 7" fill="none" stroke="#15803D" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.33 5.25L6.13 8.46L4.67 7" fill="none" stroke="#15803D" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+                <g transform="translate(0, 61)">
+                  <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Enlace válido</text>
+                </g>
+              </g>
+              <g transform="translate(16, 100)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Nombre del código</text>
+                </g>
+                <g transform="translate(0, 20)">
+                  <rect width="284" height="36" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                  <g transform="translate(10, 10.5)">
+                    <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Opcional</text>
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(16, 166)">
+                <rect width="284" height="32" rx="8" ry="8" fill="#171717"/>
+                <g transform="translate(108.5, 8.5)">
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#FAFAFA">Generar QR</text>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 245)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Success is a check icon plus the label. The palette has one hue — destructive — so there is no green.</text>
+          </g>
+        </g>
+        <g transform="translate(664, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">invalid</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="316" height="214" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(16, 16)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Enlace de destino *</text>
+                </g>
+                <g transform="translate(0, 20)">
+                  <rect width="284" height="36" rx="8" ry="8" fill="#FFFFFF" stroke="#E7000B" stroke-width="2"/>
+                  <g transform="translate(10, 11)">
+                    <path d="M1.17 7C1.17 10.22 3.78 12.83 7 12.83C10.22 12.83 12.83 10.22 12.83 7C12.83 3.78 10.22 1.17 7 1.17C3.78 1.17 1.17 3.78 1.17 7" fill="none" stroke="#E7000B" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7 4.67L7 7M7 9.33L7.01 9.33" fill="none" stroke="#E7000B" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g transform="translate(30, 10.5)">
+                    <text x="0" y="12" font-family="Inter" font-size="12" fill="#0A0A0A">ejemplo sin dominio</text>
+                  </g>
+                </g>
+                <g transform="translate(0, 61)">
+                  <text x="0" y="11" font-family="Inter" font-size="11" fill="#E7000B">Introduce una URL válida con https://</text>
+                </g>
+              </g>
+              <g transform="translate(16, 100)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Nombre del código</text>
+                </g>
+                <g transform="translate(0, 20)">
+                  <rect width="284" height="36" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                  <g transform="translate(10, 10.5)">
+                    <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Opcional</text>
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(16, 166)">
+                <rect width="284" height="32" rx="8" ry="8" fill="#D4D4D4"/>
+                <g transform="translate(108.5, 8.5)">
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#FFFFFF">Generar QR</text>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 245)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Destructive border + icon + message. Focus moves to the field.</text>
+          </g>
+        </g>
+        <g transform="translate(996, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">missing required</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="316" height="214" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(16, 16)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Enlace de destino *</text>
+                </g>
+                <g transform="translate(0, 20)">
+                  <rect width="284" height="36" rx="8" ry="8" fill="#FFFFFF" stroke="#E7000B" stroke-width="2"/>
+                  <g transform="translate(10, 11)">
+                    <path d="M1.17 7C1.17 10.22 3.78 12.83 7 12.83C10.22 12.83 12.83 10.22 12.83 7C12.83 3.78 10.22 1.17 7 1.17C3.78 1.17 1.17 3.78 1.17 7" fill="none" stroke="#E7000B" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7 4.67L7 7M7 9.33L7.01 9.33" fill="none" stroke="#E7000B" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g transform="translate(30, 10.5)">
+                    <text x="0" y="12" font-family="Inter" font-size="12" fill="#0A0A0A">ejemplo sin dominio</text>
+                  </g>
+                </g>
+                <g transform="translate(0, 61)">
+                  <text x="0" y="11" font-family="Inter" font-size="11" fill="#E7000B">Campo obligatorio sin completar</text>
+                </g>
+              </g>
+              <g transform="translate(16, 100)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Nombre del código</text>
+                </g>
+                <g transform="translate(0, 20)">
+                  <rect width="284" height="36" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                  <g transform="translate(10, 10.5)">
+                    <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Opcional</text>
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(16, 166)">
+                <rect width="284" height="32" rx="8" ry="8" fill="#D4D4D4"/>
+                <g transform="translate(108.5, 8.5)">
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#FFFFFF">Generar QR</text>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 245)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Submitted empty. Same treatment as invalid, different copy.</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 1010)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">3 · Logo upload</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Five states. A failed upload never discards the logo that was already applied.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 78)">
+        <g>
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">empty</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="96" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(16, 16)">
+              <rect width="284" height="64" rx="12" ry="12" fill="#FEF2F2" stroke="#E7000B" stroke-width="1"/>
+              <g transform="translate(12, 12)">
+                <rect width="40" height="40" rx="8" ry="8" fill="#FEE2E2"/>
+                <g transform="translate(11, 11)">
+                  <path d="M4.5 16.5C3.67 16.5 3 15.83 3 15L3 3C3 2.17 3.67 1.5 4.5 1.5L10.5 1.5C10.98 1.5 11.44 1.69 11.78 2.03L14.47 4.72C14.81 5.06 15 5.52 15 6L15 15C15 15.83 14.33 16.5 13.5 16.5L4.5 16.5Z" fill="none" stroke="#E7000B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10.5 1.5L10.5 5.25C10.5 5.66 10.84 6 11.25 6L15 6M10.87 9.38L7.12 13.13M7.12 9.38L10.87 13.13" fill="none" stroke="#E7000B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <g transform="translate(62, 17.5)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#E7000B">Formato no compatible</text>
+                </g>
+                <g transform="translate(0, 17)">
+                  <text x="0" y="10" font-family="Inter" font-size="10" fill="#707070">Acepta PNG, JPG y SVG</text>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 127)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Dashed dropzone, 24 px icon, click target is the whole box</text>
+          </g>
+        </g>
+        <g transform="translate(332, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">dragging over</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="141" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(16, 16)">
+              <rect width="284" height="109" rx="12" ry="12" fill="#F5F5F5" stroke="#171717" stroke-width="2"/>
+              <g transform="translate(131, 22)">
+                <path d="M11 11.92L11 19.25M4.58 15.35C2.27 13.74 1.27 10.81 2.13 8.13C2.99 5.44 5.49 3.63 8.31 3.66C11.13 3.69 13.6 5.55 14.4 8.25L16.04 8.25C18.04 8.27 19.74 9.71 20.08 11.68C20.41 13.65 19.3 15.58 17.42 16.26" fill="none" stroke="#0A0A0A" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.25 14.67L11 11.92L13.75 14.67" fill="none" stroke="#0A0A0A" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(58.5, 52)">
+                <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Suelta el archivo para subirlo</text>
+              </g>
+              <g transform="translate(78.5, 75)">
+                <text x="0" y="10" font-family="Inter" font-size="10" fill="#707070">PNG o SVG · máximo 2 MB</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 172)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Border goes from dashed to solid 2 px --primary while hovering</text>
+          </g>
+        </g>
+        <g transform="translate(664, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">uploaded</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="96" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(16, 16)">
+              <rect width="284" height="64" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(12, 12)">
+                <rect width="40" height="40" rx="8" ry="8" fill="#F5F5F5"/>
+                <g transform="translate(11, 11)">
+                  <path d="M11.25 15.75L11.25 12C11.25 11.59 10.91 11.25 10.5 11.25L7.5 11.25C7.09 11.25 6.75 11.59 6.75 12L6.75 15.75M13.33 7.73C13.01 7.42 12.49 7.42 12.17 7.73C11.44 8.42 10.31 8.42 9.58 7.73C9.26 7.42 8.74 7.42 8.42 7.73C7.69 8.42 6.56 8.42 5.83 7.73C5.51 7.42 4.99 7.42 4.67 7.73C3.97 8.37 2.9 8.38 2.18 7.76C1.47 7.15 1.32 6.09 1.84 5.3L4.01 2.16C4.29 1.75 4.75 1.5 5.25 1.5L12.75 1.5C13.25 1.5 13.71 1.74 13.99 2.15L16.16 5.3C16.68 6.09 16.53 7.15 15.82 7.76C15.1 8.38 14.03 8.37 13.33 7.73" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M3 8.21L3 14.25C3 15.08 3.67 15.75 4.5 15.75L13.5 15.75C14.33 15.75 15 15.08 15 14.25L15 8.21" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <g transform="translate(62, 17.5)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">logo-tienda.png</text>
+                </g>
+                <g transform="translate(0, 17)">
+                  <g transform="translate(0, 0.5)">
+                    <path d="M0.92 5.5C0.92 8.03 2.97 10.08 5.5 10.08C8.03 10.08 10.08 8.03 10.08 5.5C10.08 2.97 8.03 0.92 5.5 0.92C2.97 0.92 0.92 2.97 0.92 5.5" fill="none" stroke="#15803D" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7.33 4.13L4.81 6.65L3.67 5.5" fill="none" stroke="#15803D" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g transform="translate(15, 0)">
+                    <text x="0" y="10" font-family="Inter" font-size="10" fill="#707070">148 KB · listo</text>
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(259, 25.5)">
+                <path d="M9.75 3.25L3.25 9.75M3.25 3.25L9.75 9.75" fill="none" stroke="#707070" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 127)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">File row with thumbnail, name, size and remove action</text>
+          </g>
+        </g>
+        <g transform="translate(996, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">too large</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="100" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(16, 16)">
+              <rect width="284" height="68" rx="12" ry="12" fill="#FEF2F2" stroke="#E7000B" stroke-width="1"/>
+              <g transform="translate(12, 14)">
+                <rect width="40" height="40" rx="8" ry="8" fill="#FEE2E2"/>
+                <g transform="translate(11, 11)">
+                  <path d="M3.75 2.25L14.25 2.25C15.08 2.25 15.75 2.92 15.75 3.75L15.75 14.25C15.75 15.08 15.08 15.75 14.25 15.75L3.75 15.75C2.92 15.75 2.25 15.08 2.25 14.25L2.25 3.75C2.25 2.92 2.92 2.25 3.75 2.25" fill="none" stroke="#E7000B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M5.25 6.75C5.25 7.58 5.92 8.25 6.75 8.25C7.58 8.25 8.25 7.58 8.25 6.75C8.25 5.92 7.58 5.25 6.75 5.25C5.92 5.25 5.25 5.92 5.25 6.75Z" fill="none" stroke="#E7000B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15.75 11.25L13.44 8.94C13.16 8.66 12.77 8.5 12.38 8.5C11.98 8.5 11.59 8.66 11.31 8.94L4.5 15.75" fill="none" stroke="#E7000B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <g transform="translate(62, 12)">
+                <g>
+                  <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#E7000B">Archivo demasiado grande</text>
+                </g>
+                <g transform="translate(0, 32)">
+                  <text x="0" y="10" font-family="Inter" font-size="10" fill="#707070">3,2 MB · el máximo es 2 MB</text>
+                </g>
+              </g>
+              <g transform="translate(218, 27.5)">
+                <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#E7000B">Reintentar</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 131)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Destructive row. The guard is 2 MB, checked before upload.</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 1342)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">4 · Customisation states</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">The picker is a popover, not a page. Anything that would break scannability warns in place and never blocks the download.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 78)">
+        <g>
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">colour picker open</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g filter="url(#fx0)">
+              <rect width="248" height="155" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(12, 12)">
+                <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#0A0A0A">Color del código</text>
+              </g>
+              <g transform="translate(12, 37)">
+                <rect width="22.75" height="22" rx="4" ry="4" fill="#0A0A0A" stroke="#E5E5E5" stroke-width="1"/>
+                <g transform="translate(28.75, 0)">
+                  <rect width="22.75" height="22" rx="4" ry="4" fill="#171717" stroke="#171717" stroke-width="2"/>
+                </g>
+                <g transform="translate(57.5, 0)">
+                  <rect width="22.75" height="22" rx="4" ry="4" fill="#404040" stroke="#E5E5E5" stroke-width="1"/>
+                </g>
+                <g transform="translate(86.25, 0)">
+                  <rect width="22.75" height="22" rx="4" ry="4" fill="#525252" stroke="#E5E5E5" stroke-width="1"/>
+                </g>
+                <g transform="translate(115, 0)">
+                  <rect width="22.75" height="22" rx="4" ry="4" fill="#737373" stroke="#E5E5E5" stroke-width="1"/>
+                </g>
+                <g transform="translate(143.75, 0)">
+                  <rect width="22.75" height="22" rx="4" ry="4" fill="#D4D4D4" stroke="#E5E5E5" stroke-width="1"/>
+                </g>
+                <g transform="translate(172.5, 0)">
+                  <rect width="22.75" height="22" rx="4" ry="4" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="1"/>
+                </g>
+                <g transform="translate(201.25, 0)">
+                  <rect width="22.75" height="22" rx="4" ry="4" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                </g>
+              </g>
+              <g transform="translate(12, 71)">
+                <rect width="224" height="32" rx="6" ry="6" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+                <g transform="translate(8, 8)">
+                  <rect width="16" height="16" rx="3" ry="3" fill="#0A0A0A"/>
+                </g>
+                <g transform="translate(30, 8.5)">
+                  <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">#171717</text>
+                </g>
+              </g>
+              <g transform="translate(12, 115)">
+                <rect width="224" height="28" rx="6" ry="6" fill="#171717"/>
+                <g transform="translate(93, 7.5)">
+                  <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#FAFAFA">Aplicar</text>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 186)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Popover 248 px, elevation-2, eight token swatches + hex field</text>
+          </g>
+        </g>
+        <g transform="translate(332, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">preset selected</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="64" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(12, 12)">
+              <rect width="292" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(8, 8)">
+                <rect width="24" height="24" rx="9999" ry="9999" fill="#0A0A0A" stroke="#E5E5E5" stroke-width="1"/>
+              </g>
+              <g transform="translate(40, 8)">
+                <rect width="24" height="24" rx="9999" ry="9999" fill="#171717" stroke="#171717" stroke-width="2"/>
+              </g>
+              <g transform="translate(72, 8)">
+                <rect width="24" height="24" rx="9999" ry="9999" fill="#525252" stroke="#E5E5E5" stroke-width="1"/>
+              </g>
+              <g transform="translate(104, 8)">
+                <rect width="24" height="24" rx="9999" ry="9999" fill="#D4D4D4" stroke="#E5E5E5" stroke-width="1"/>
+              </g>
+              <g transform="translate(136, 13.5)">
+                <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#171717</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 95)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Selected preset ring is 2 px --primary, not a glow</text>
+          </g>
+        </g>
+        <g transform="translate(664, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">pattern selected</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="64" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(12, 12)">
+              <g>
+                <rect width="92" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                <g transform="translate(25.5, 14)">
+                  <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#707070">Cuadros</text>
+                </g>
+              </g>
+              <g transform="translate(100, 0)">
+                <rect width="92" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+                <g transform="translate(15.5, 14)">
+                  <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">Redondeado</text>
+                </g>
+              </g>
+              <g transform="translate(200, 0)">
+                <rect width="92" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                <g transform="translate(29, 14)">
+                  <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#707070">Puntos</text>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 95)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Selected pattern gets the 2 px border; no fill change</text>
+          </g>
+        </g>
+        <g transform="translate(996, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">contrast warning</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="74" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(12, 12)">
+              <rect width="292" height="50" rx="8" ry="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+              <g transform="translate(10, 10)">
+                <path d="M7.44 2.17C7.25 1.83 6.89 1.61 6.49 1.61C6.1 1.61 5.74 1.83 5.55 2.17L1.22 9.75C1.02 10.09 1.02 10.51 1.22 10.84C1.41 11.18 1.78 11.39 2.17 11.38L10.83 11.38C11.22 11.38 11.58 11.18 11.78 10.84C11.97 10.5 11.97 10.09 11.77 9.75L7.44 2.17ZM6.5 4.88L6.5 7.04M6.5 9.21L6.51 9.21" fill="none" stroke="#E7000B" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(31, 10)">
+                <text x="0" y="10" font-family="Inter" font-size="10" fill="#E7000B">Contraste 2,1:1. Los lectores pueden fallar: elige un primer plano más oscuro.</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 105)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Warns, still allows download. Never silently blocks.</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 1688)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">5 · Download states</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">One button, four states, identical width. Loading keeps the label so the layout never jumps.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 78)">
+        <g>
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">disabled</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="316" height="40" rx="8" ry="8" fill="#E5E5E5" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(98.5, 12.5)">
+                <path d="M7.5 9.38L7.5 1.88M13.13 9.38L13.13 11.88C13.13 12.57 12.57 13.13 11.88 13.13L3.13 13.13C2.44 13.13 1.88 12.57 1.88 11.88L1.88 9.38" fill="none" stroke="#A1A1A1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.38 6.25L7.5 9.38L10.63 6.25" fill="none" stroke="#A1A1A1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(121.5, 12)">
+                <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#707070">Descargar PNG</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 71)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">No valid payload yet. 100% opacity on text kept for AA on the muted fill.</text>
+          </g>
+        </g>
+        <g transform="translate(332, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">loading</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="316" height="40" rx="8" ry="8" fill="#171717" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(106, 12.5)">
+                <path d="M13.13 7.5C13.13 9.94 11.56 12.1 9.24 12.86C6.92 13.61 4.38 12.79 2.95 10.82C1.51 8.84 1.51 6.17 2.94 4.2C4.38 2.22 6.92 1.4 9.24 2.15" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(129, 12)">
+                <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#FAFAFA">Generando…</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 71)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Spinner replaces the icon; the label stays. Button is not clickable.</text>
+          </g>
+        </g>
+        <g transform="translate(664, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">success</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="316" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#15803D" stroke-width="1"/>
+              <g transform="translate(108.5, 12.5)">
+                <path d="M12.5 3.75L5.63 10.63L2.5 7.5" fill="none" stroke="#15803D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(131.5, 12)">
+                <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#0A0A0A">Descargado</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 71)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Outline turns primary and the icon becomes a check for 2 s.</text>
+          </g>
+        </g>
+        <g transform="translate(996, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">error</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <g>
+              <rect width="316" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#E7000B" stroke-width="1"/>
+              <g transform="translate(84, 12.5)">
+                <path d="M1.88 7.5C1.88 9.78 3.25 11.83 5.36 12.7C7.46 13.57 9.89 13.09 11.49 11.48C13.1 9.87 13.58 7.44 12.71 5.34C11.83 3.24 9.78 1.87 7.5 1.87C5.93 1.88 4.42 2.49 3.29 3.59L1.88 5" fill="none" stroke="#E7000B" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M1.88 1.88L1.88 5L5 5" fill="none" stroke="#E7000B" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(107, 12)">
+                <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#E7000B">Reintentar descarga</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 71)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Failure keeps the button enabled and offers a retry.</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 1919)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">6 · Keyboard &amp; focus</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Ring is --ring at 2 px with a 2 px offset in --background. Tab order follows the reading order, top to bottom.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 78)">
+        <g>
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">primary button</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="68" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(12, 12)">
+              <rect width="200" height="44" rx="10" ry="10" fill="none" stroke="#737373" stroke-width="2"/>
+              <g transform="translate(2, 2)">
+                <rect width="196" height="40" rx="8" ry="8" fill="#171717"/>
+                <g transform="translate(21.5, 11.5)">
+                  <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#FAFAFA">Crear mi código QR</text>
+                </g>
+                <g transform="translate(159.5, 12.5)">
+                  <path d="M3.13 7.5L11.88 7.5L7.5 3.12M11.88 7.5L7.5 11.88" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 99)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Ring wraps the button, offset 2 px. Never on mouse click.</text>
+          </g>
+        </g>
+        <g transform="translate(332, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">inline link</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="45" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(12, 12)">
+              <rect width="106" height="21" rx="6" ry="6" fill="none" stroke="#737373" stroke-width="2"/>
+              <g transform="translate(2, 2)">
+                <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#0A0A0A">Cómo funciona</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 76)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Links take the same ring and radius, 2 px offset</text>
+          </g>
+        </g>
+        <g transform="translate(664, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">text input</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="64" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(12, 12)">
+              <rect width="292" height="40" rx="10" ry="10" fill="none" stroke="#737373" stroke-width="2"/>
+              <g transform="translate(2, 2)">
+                <rect width="288" height="36" rx="6" ry="6" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                <g transform="translate(12, 10.5)">
+                  <path d="M6.88 3.75L7.81 2.81C8.71 1.97 10.02 1.74 11.15 2.21C12.28 2.69 13.03 3.78 13.07 5.01C13.07 5.82 12.76 6.61 12.19 7.19L11.25 8.13M8.12 11.25L7.19 12.19C6.29 13.03 4.98 13.26 3.85 12.79C2.72 12.31 1.97 11.22 1.93 9.99C1.93 9.18 2.24 8.39 2.81 7.81L3.75 6.88M5.63 9.38L9.38 5.63" fill="none" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <g transform="translate(35, 10)">
+                  <text x="0" y="13" font-family="Inter" font-size="13" fill="#0A0A0A">https://generarunqr.com</text>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 95)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Input ring is the border itself at 2 px, plus the outer offset</text>
+          </g>
+        </g>
+        <g transform="translate(996, 0)">
+          <g>
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#707070">icon-only button</text>
+          </g>
+          <g transform="translate(0, 23)">
+            <rect width="316" height="88" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(12, 12)">
+              <g transform="translate(17, 0)">
+                <rect width="36" height="36" rx="10" ry="10" fill="none" stroke="#737373" stroke-width="2"/>
+                <g transform="translate(2, 2)">
+                  <rect width="32" height="32" rx="8" ry="8" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+                  <g transform="translate(8.5, 8.5)">
+                    <path d="M7.5 9.38L7.5 1.88M13.13 9.38L13.13 11.88C13.13 12.57 12.57 13.13 11.88 13.13L3.13 13.13C2.44 13.13 1.88 12.57 1.88 11.88L1.88 9.38" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4.38 6.25L7.5 9.38L10.63 6.25" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(0, 42)">
+                <rect width="70" height="22" rx="6" ry="6" fill="#0A0A0A"/>
+                <g transform="translate(8, 4.5)">
+                  <text x="0" y="11" font-family="Inter" font-size="11" fill="#FAFAFA">Descargar</text>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(0, 119)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Always ships with a 12 px tooltip label</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,1181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="2906" viewBox="0 0 768 2906">
+  <g>
+    <rect width="768" height="2906" fill="#FFFFFF"/>
+    <g>
+      <rect width="768" height="60" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+      <g transform="translate(32, 17)">
+        <g>
+          <g>
+            <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+            <g transform="translate(5.5, 5.5)">
+              <path d="M2.5 1.88L4.38 1.88C4.72 1.89 4.99 2.16 5 2.5L5 4.38C4.99 4.72 4.72 4.99 4.38 5L2.5 5C2.16 4.99 1.89 4.72 1.88 4.38L1.88 2.5C1.89 2.16 2.16 1.89 2.5 1.88" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.63 1.88L12.5 1.88C12.84 1.88 13.12 2.16 13.13 2.5L13.13 4.38C13.12 4.72 12.84 5 12.5 5L10.63 5C10.29 5 10.01 4.72 10 4.38L10 2.5C10.01 2.16 10.29 1.88 10.63 1.88Z" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2.5 10L4.38 10C4.72 10.01 5 10.29 5 10.63L5 12.5C5 12.84 4.72 13.12 4.38 13.13L2.5 13.13C2.16 13.12 1.88 12.84 1.88 12.5L1.88 10.63C1.88 10.29 2.16 10.01 2.5 10" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.13 10L11.25 10C10.56 10 10 10.56 10 11.25L10 13.13M13.12 13.13L13.12 13.13ZM7.5 4.38L7.5 6.25C7.5 6.94 6.94 7.5 6.25 7.5L4.38 7.5M1.88 7.5L1.88 7.5ZM7.5 1.88L7.51 1.88M7.5 10L7.5 10.01M10 7.5L10.63 7.5M13.13 7.5L13.13 7.51M7.5 13.13L7.5 12.5" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(34, 4)">
+            <text x="0" y="15" font-family="Inter" font-size="15" font-weight="600" fill="#0A0A0A">GenerarUnQR</text>
+          </g>
+        </g>
+        <g transform="translate(163, 5)">
+          <g>
+            <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#707070">Generador</text>
+          </g>
+          <g transform="translate(87, 0)">
+            <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#707070">Cómo funciona</text>
+          </g>
+          <g transform="translate(202, 0)">
+            <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#707070">Ventajas</text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(561, 14)">
+        <g transform="translate(0, 8)">
+          <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#707070">Iniciar sesión</text>
+        </g>
+        <g transform="translate(90, 0)">
+          <rect width="85" height="32" rx="8" ry="8" fill="#171717"/>
+          <g transform="translate(14, 8)">
+            <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#FAFAFA">Crear QR</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 60)">
+      <rect width="768" height="392" fill="#FFFFFF"/>
+      <g transform="translate(269.5, 56)">
+        <rect width="229" height="24" rx="9999" ry="9999" fill="#F5F5F5"/>
+        <g transform="translate(8, 9.5)">
+          <rect width="5" height="5" rx="9999" ry="9999" fill="#171717"/>
+        </g>
+        <g transform="translate(19, 6)">
+          <text x="0" y="10" font-family="Inter" font-size="10" font-weight="600" fill="#171717" letter-spacing="0.6">Generador de códigos QR gratis</text>
+        </g>
+      </g>
+      <g transform="translate(84, 100)">
+        <text x="300" y="48" font-family="Inter" font-size="48" font-weight="600" fill="#0A0A0A" text-anchor="middle" letter-spacing="-0.96">Crea tu código QR en segundos</text>
+      </g>
+      <g transform="translate(124, 224)">
+        <text x="260" y="15" font-family="Inter" font-size="15" fill="#707070" text-anchor="middle">Elige el tipo, completa los datos y descarga en PNG, SVG o PDF. Sin registro ni marca de agua.</text>
+      </g>
+      <g transform="translate(194, 292)">
+        <g>
+          <rect width="189" height="44" rx="8" ry="8" fill="#171717"/>
+          <g transform="translate(18, 13.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#FAFAFA">Crear mi código QR</text>
+          </g>
+          <g transform="translate(156, 14.5)">
+            <path d="M3.13 7.5L11.88 7.5L7.5 3.12M11.88 7.5L7.5 11.88" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g transform="translate(199, 0)">
+          <rect width="181" height="44" rx="8" ry="8" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(16, 15)">
+            <path d="M2.92 2.92C2.92 2.5 3.14 2.12 3.51 1.91C3.87 1.7 4.31 1.7 4.67 1.91L11.67 5.99C12.03 6.2 12.25 6.58 12.25 7C12.25 7.42 12.03 7.8 11.67 8.01L4.67 12.09C4.31 12.3 3.87 12.3 3.51 12.09C3.14 11.88 2.92 11.5 2.92 11.08L2.92 2.92Z" fill="none" stroke="#0A0A0A" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(38, 13.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#0A0A0A">Ver cómo funciona</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 452)">
+      <rect width="768" height="962" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+      <g transform="translate(20, 40)">
+        <rect width="728" height="478" rx="16" ry="16" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+        <g transform="translate(24, 24)">
+          <g>
+            <rect width="22" height="22" rx="9999" ry="9999" fill="#F5F5F5"/>
+            <g transform="translate(8.5, 4.5)">
+              <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#0A0A0A">1</text>
+            </g>
+          </g>
+          <g transform="translate(32, 2)">
+            <text x="0" y="15" font-family="Inter" font-size="15" font-weight="600" fill="#0A0A0A">Elige el tipo de QR</text>
+          </g>
+          <g transform="translate(611, 4.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">7 disponibles</text>
+          </g>
+        </g>
+        <g transform="translate(24, 68)">
+          <g>
+            <rect width="162.5" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+            <g transform="translate(12, 12)">
+              <g>
+                <rect width="28" height="28" rx="6" ry="6" fill="#171717"/>
+                <g transform="translate(6.5, 6.5)">
+                  <path d="M6.88 3.75L7.81 2.81C8.71 1.97 10.02 1.74 11.15 2.21C12.28 2.69 13.03 3.78 13.07 5.01C13.07 5.82 12.76 6.61 12.19 7.19L11.25 8.13M8.12 11.25L7.19 12.19C6.29 13.03 4.98 13.26 3.85 12.79C2.72 12.31 1.97 11.22 1.93 9.99C1.93 9.18 2.24 8.39 2.81 7.81L3.75 6.88M5.63 9.38L9.38 5.63" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <g transform="translate(125.5, 0)">
+                <path d="M1.08 6.5C1.08 9.49 3.51 11.92 6.5 11.92C9.49 11.92 11.92 9.49 11.92 6.5C11.92 3.51 9.49 1.08 6.5 1.08C3.51 1.08 1.08 3.51 1.08 6.5" fill="none" stroke="#171717" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.67 4.88L5.69 7.85L4.33 6.5" fill="none" stroke="#171717" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+            <g transform="translate(12, 48)">
+              <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Enlace</text>
+            </g>
+          </g>
+          <g transform="translate(172.5, 0)">
+            <rect width="162.5" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(12, 12)">
+              <g>
+                <rect width="28" height="28" rx="6" ry="6" fill="#F5F5F5"/>
+                <g transform="translate(6.5, 6.5)">
+                  <path d="M7.5 12.5L7.51 12.5M1.25 5.51C4.81 2.33 10.19 2.33 13.75 5.51M3.13 8.04C5.56 5.66 9.45 5.66 11.88 8.04M5.31 10.27C6.53 9.08 8.47 9.08 9.69 10.27" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(12, 48)">
+              <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">WiFi</text>
+            </g>
+          </g>
+          <g transform="translate(345, 0)">
+            <rect width="162.5" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(12, 12)">
+              <g>
+                <rect width="28" height="28" rx="6" ry="6" fill="#F5F5F5"/>
+                <g transform="translate(6.5, 6.5)">
+                  <path d="M1.87 10.21C1.96 10.44 1.98 10.7 1.93 10.94L1.26 13C1.22 13.21 1.29 13.43 1.45 13.58C1.61 13.73 1.83 13.79 2.04 13.73L4.17 13.11C4.4 13.06 4.64 13.08 4.86 13.16C7.62 14.44 10.9 13.56 12.63 11.06C14.37 8.56 14.05 5.18 11.89 3.05C9.72 0.91 6.34 0.64 3.86 2.41C1.39 4.18 0.55 7.47 1.87 10.21" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(12, 48)">
+              <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">WhatsApp</text>
+            </g>
+          </g>
+          <g transform="translate(517.5, 0)">
+            <rect width="162.5" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(12, 12)">
+              <g>
+                <rect width="28" height="28" rx="6" ry="6" fill="#F5F5F5"/>
+                <g transform="translate(6.5, 6.5)">
+                  <path d="M8.64 10.36C8.91 10.48 9.22 10.4 9.4 10.17L9.62 9.88C9.86 9.56 10.23 9.38 10.63 9.38L12.5 9.38C13.19 9.38 13.74 9.93 13.75 10.62L13.75 12.5C13.75 13.19 13.19 13.75 12.5 13.75C6.29 13.75 1.25 8.71 1.25 2.5C1.25 1.81 1.81 1.25 2.5 1.25L4.38 1.25C5.07 1.25 5.63 1.81 5.63 2.5L5.63 4.38C5.63 4.77 5.44 5.14 5.13 5.38L4.83 5.59C4.59 5.77 4.52 6.1 4.65 6.37C5.51 8.11 6.91 9.51 8.65 10.36" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(12, 48)">
+              <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Teléfono</text>
+            </g>
+          </g>
+          <g transform="translate(0, 82)">
+            <rect width="162.5" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(12, 12)">
+              <g>
+                <rect width="28" height="28" rx="6" ry="6" fill="#F5F5F5"/>
+                <g transform="translate(6.5, 6.5)">
+                  <path d="M7.5 2.5L7.5 12.5M2.5 4.38L2.5 3.13C2.5 2.78 2.78 2.5 3.13 2.5L11.87 2.5C12.04 2.5 12.2 2.57 12.32 2.68C12.43 2.8 12.5 2.96 12.5 3.13L12.5 4.38M5.63 12.5L9.38 12.5" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(12, 48)">
+              <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Texto</text>
+            </g>
+          </g>
+          <g transform="translate(172.5, 82)">
+            <rect width="162.5" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(12, 12)">
+              <g>
+                <rect width="28" height="28" rx="6" ry="6" fill="#F5F5F5"/>
+                <g transform="translate(6.5, 6.5)">
+                  <path d="M13.75 4.38L8.13 7.95C7.74 8.17 7.27 8.17 6.88 7.95L1.25 4.38" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2.5 2.5L12.5 2.5C13.19 2.5 13.75 3.06 13.75 3.75L13.75 11.25C13.75 11.94 13.19 12.5 12.5 12.5L2.5 12.5C1.81 12.5 1.25 11.94 1.25 11.25L1.25 3.75C1.25 3.06 1.81 2.5 2.5 2.5" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(12, 48)">
+              <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">Email</text>
+            </g>
+          </g>
+          <g transform="translate(345, 82)">
+            <rect width="162.5" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(12, 12)">
+              <g>
+                <rect width="28" height="28" rx="6" ry="6" fill="#F5F5F5"/>
+                <g transform="translate(6.5, 6.5)">
+                  <path d="M4.38 5C4.31 6.16 4.9 7.26 5.89 7.86C6.88 8.46 8.13 8.46 9.12 7.86C10.11 7.26 10.7 6.16 10.63 5C10.7 3.84 10.11 2.74 9.12 2.14C8.13 1.54 6.88 1.54 5.89 2.14C4.9 2.74 4.31 3.84 4.38 5" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12.5 13.13C12.5 10.37 10.27 8.13 7.51 8.13C4.74 8.12 2.5 10.36 2.5 13.12" fill="none" stroke="#0A0A0A" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(12, 48)">
+              <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">vCard</text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(24, 244)">
+          <rect width="680" height="1" fill="#E5E5E5"/>
+        </g>
+        <g transform="translate(24, 267)">
+          <g>
+            <rect width="22" height="22" rx="9999" ry="9999" fill="#F5F5F5"/>
+            <g transform="translate(7.5, 4.5)">
+              <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#0A0A0A">2</text>
+            </g>
+          </g>
+          <g transform="translate(32, 2)">
+            <text x="0" y="15" font-family="Inter" font-size="15" font-weight="600" fill="#0A0A0A">Completa el contenido</text>
+          </g>
+          <g transform="translate(605, 4.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">en tiempo real</text>
+          </g>
+        </g>
+        <g transform="translate(24, 311)">
+          <g>
+            <g>
+              <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#0A0A0A">Enlace de destino *</text>
+            </g>
+            <g transform="translate(0, 22)">
+              <rect width="332" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#737373" stroke-width="2"/>
+              <g transform="translate(12, 12)">
+                <path d="M7.33 4L8.33 3C9.29 2.1 10.68 1.85 11.89 2.35C13.1 2.86 13.91 4.03 13.94 5.34C13.94 6.21 13.61 7.05 13 7.67L12 8.67M8.67 12L7.67 13C6.71 13.9 5.32 14.15 4.11 13.65C2.9 13.14 2.09 11.97 2.06 10.66C2.06 9.79 2.39 8.95 3 8.33L4 7.33M6 10L10 6" fill="none" stroke="#707070" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(36, 11.5)">
+                <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A">https://generarunqr.com/mi-negocio</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(348, 0)">
+            <g>
+              <text x="0" y="13" font-family="Inter" font-size="13" font-weight="500" fill="#0A0A0A">Nombre del código</text>
+            </g>
+            <g transform="translate(0, 22)">
+              <rect width="332" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(12, 11.5)">
+                <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Mi negocio</text>
+              </g>
+            </g>
+            <g transform="translate(0, 68)">
+              <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Opcional</text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(24, 416)">
+          <g transform="translate(0, 11.5)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">2 de 2 campos completos</text>
+          </g>
+          <g transform="translate(475, 0)">
+            <rect width="205" height="38" rx="8" ry="8" fill="#171717"/>
+            <g transform="translate(16, 10.5)">
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#FAFAFA">Generar y personalizar</text>
+            </g>
+            <g transform="translate(175, 12)">
+              <path d="M2.92 7L11.08 7L7 2.92M11.08 7L7 11.08" fill="none" stroke="#FAFAFA" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(20, 538)">
+        <g>
+          <rect width="356" height="384" rx="16" ry="16" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 18)">
+            <g transform="translate(0, 3)">
+              <text x="0" y="13" font-family="Inter" font-size="13" font-weight="600" fill="#0A0A0A">Vista previa</text>
+            </g>
+            <g transform="translate(272, 0)">
+              <rect width="48" height="22" rx="6" ry="6" fill="#F5F5F5"/>
+              <g transform="translate(8, 8.5)">
+                <rect width="5" height="5" rx="9999" ry="9999" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(17, 5)">
+                <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">Listo</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(18, 54)">
+            <rect width="320" height="283" rx="12" ry="12" fill="#FAFAFA"/>
+            <g transform="translate(48, 18)">
+              <rect width="224" height="224" fill="#FFFFFF"/>
+              <rect width="13" height="13" fill="#0A0A0A"/>
+              <g transform="translate(13, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 0)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(66, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(92, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 0)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(145, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 0)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(198, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 0)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 13)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 13)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 13)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 13)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 26)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 26)">
+                <rect width="14" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 26)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 26)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 26)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 26)">
+                <rect width="14" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 26)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 26)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 26)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 26)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 26)">
+                <rect width="14" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 26)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 40)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 40)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 40)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 40)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 40)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 40)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 40)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 40)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 40)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 40)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 40)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 40)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 53)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 53)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 53)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 53)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 53)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(92, 53)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 53)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 53)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 53)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 53)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 53)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 53)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 66)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 66)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(92, 66)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 66)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 66)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(13, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 79)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(66, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 79)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(145, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 79)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(198, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 79)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 92)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 92)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 92)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(66, 92)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(92, 92)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 92)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(145, 92)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 92)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 92)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 92)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 105)">
+                <rect width="14" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 105)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(66, 105)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 105)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 105)">
+                <rect width="14" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 105)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 105)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 105)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(13, 119)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 119)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 119)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 119)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 119)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(198, 119)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 119)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(13, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 132)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(66, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(92, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 132)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 132)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(198, 132)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 145)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 145)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 145)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 145)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(198, 145)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 158)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(92, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(145, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 158)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 171)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 171)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 171)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 171)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 171)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(92, 171)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 171)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 171)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(145, 171)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 171)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 184)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 184)">
+                <rect width="14" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 184)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 184)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 184)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 184)">
+                <rect width="14" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 184)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 184)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(198, 184)">
+                <rect width="13" height="14" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 198)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 198)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(105, 198)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 198)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 198)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(171, 198)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(198, 198)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(211, 198)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(0, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(13, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(26, 211)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(40, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(53, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(66, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(79, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(92, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(119, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(132, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(145, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(158, 211)">
+                <rect width="13" height="13" fill="#0A0A0A"/>
+              </g>
+              <g transform="translate(184, 211)">
+                <rect width="14" height="13" fill="#0A0A0A"/>
+              </g>
+            </g>
+            <g transform="translate(106, 252)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">224 × 224 · nivel M</text>
+            </g>
+          </g>
+          <g transform="translate(18, 351)">
+            <g transform="translate(0, 1)">
+              <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Apunta la cámara para probarlo</text>
+            </g>
+            <g transform="translate(305, 0)">
+              <path d="M1.88 4.38L1.88 3.13C1.88 2.44 2.44 1.88 3.13 1.88L4.38 1.88M10.63 1.88L11.88 1.88C12.57 1.88 13.13 2.44 13.13 3.13L13.13 4.38M13.13 10.63L13.13 11.88C13.13 12.57 12.57 13.13 11.88 13.13L10.63 13.13M4.38 13.13L3.13 13.13C2.8 13.13 2.48 13 2.24 12.76C2.01 12.52 1.88 12.2 1.88 11.87L1.88 10.62M4.38 7.5L10.63 7.5" fill="none" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(372, 0)">
+          <rect width="356" height="286" rx="16" ry="16" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 18)">
+            <g>
+              <text x="0" y="13" font-family="Inter" font-size="13" font-weight="600" fill="#0A0A0A">Descargar</text>
+            </g>
+            <g transform="translate(232, 2)">
+              <text x="0" y="10" font-family="Inter" font-size="10" fill="#707070">Sin marca de agua</text>
+            </g>
+          </g>
+          <g transform="translate(18, 48)">
+            <rect width="320" height="36" rx="8" ry="8" fill="#F5F5F5"/>
+            <g transform="translate(4, 4)">
+              <rect width="101.33" height="28" rx="6" ry="6" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+              <g transform="translate(37.67, 6.5)">
+                <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#0A0A0A">PNG</text>
+              </g>
+            </g>
+            <g transform="translate(109.33, 4)">
+              <g transform="translate(38.17, 6.5)">
+                <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#707070">SVG</text>
+              </g>
+            </g>
+            <g transform="translate(214.67, 4)">
+              <g transform="translate(38.67, 6.5)">
+                <text x="0" y="12" font-family="Inter" font-size="12" font-weight="500" fill="#707070">PDF</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(18, 98)">
+            <rect width="320" height="116" rx="8" ry="8" fill="#FAFAFA"/>
+            <g transform="translate(14, 14)">
+              <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#0A0A0A">Opciones de exportación</text>
+            </g>
+            <g transform="translate(14, 37)">
+              <g transform="translate(0, 1)">
+                <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Tamaño</text>
+              </g>
+              <g transform="translate(221, 0)">
+                <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">1024 × 1024</text>
+              </g>
+            </g>
+            <g transform="translate(14, 62)">
+              <g transform="translate(0, 1)">
+                <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Margen</text>
+              </g>
+              <g transform="translate(259, 0)">
+                <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">32 px</text>
+              </g>
+            </g>
+            <g transform="translate(14, 87)">
+              <g transform="translate(0, 1)">
+                <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Corrección</text>
+              </g>
+              <g transform="translate(251, 0)">
+                <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">nivel M</text>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(18, 228)">
+            <rect width="320" height="40" rx="8" ry="8" fill="#171717"/>
+            <g transform="translate(96.5, 12)">
+              <path d="M8 10L8 2M14 10L14 12.67C14 13.02 13.86 13.36 13.61 13.61C13.36 13.86 13.02 14 12.67 14L3.33 14C2.98 14 2.64 13.86 2.39 13.61C2.14 13.36 2 13.02 2 12.67L2 10" fill="none" stroke="#FAFAFA" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4.67 6.67L8 10L11.33 6.67" fill="none" stroke="#FAFAFA" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(120.5, 11.5)">
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#FAFAFA">Descargar PNG</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 1414)">
+      <rect width="768" height="333" fill="#FFFFFF"/>
+      <g transform="translate(32, 56)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070" letter-spacing="0.88">Cómo funciona</text>
+        </g>
+        <g transform="translate(0, 21)">
+          <text x="0" y="30" font-family="Inter" font-size="30" font-weight="600" fill="#0A0A0A" letter-spacing="-0.3">Tres pasos, sin fricción</text>
+        </g>
+      </g>
+      <g transform="translate(32, 141)">
+        <g>
+          <rect width="226.67" height="136" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(20, 20)">
+            <rect width="36" height="36" rx="10" ry="10" fill="#F5F5F5"/>
+            <g transform="translate(9, 9)">
+              <path d="M9.75 3.75L15.75 3.75M9.75 9L15.75 9M9.75 14.25L15.75 14.25M2.25 12.75L3.75 14.25L6.75 11.25M2.25 5.25L3.75 6.75L6.75 3.75" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(20, 68)">
+            <text x="0" y="15" font-family="Inter" font-size="15" font-weight="600" fill="#0A0A0A">Elige el tipo</text>
+          </g>
+          <g transform="translate(20, 98)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Siete tipos con formulario propio.</text>
+          </g>
+        </g>
+        <g transform="translate(238.67, 0)">
+          <rect width="226.67" height="136" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(20, 20)">
+            <rect width="36" height="36" rx="10" ry="10" fill="#F5F5F5"/>
+            <g transform="translate(9, 9)">
+              <g>
+                <path d="M15.88 5.11C16.71 4.28 16.71 2.95 15.88 2.12C15.05 1.29 13.72 1.29 12.89 2.12L2.88 12.13C2.71 12.3 2.58 12.52 2.51 12.75L1.52 16.02C1.49 16.15 1.53 16.29 1.62 16.38C1.71 16.47 1.85 16.51 1.98 16.48L5.25 15.49C5.48 15.42 5.7 15.29 5.87 15.12L15.88 5.11Z" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.75 15.75L15.75 15.75M11.25 3.75L14.25 6.75" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(20, 68)">
+            <text x="0" y="15" font-family="Inter" font-size="15" font-weight="600" fill="#0A0A0A">Completa los datos</text>
+          </g>
+          <g transform="translate(20, 98)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Validación en tiempo real.</text>
+          </g>
+        </g>
+        <g transform="translate(477.33, 0)">
+          <rect width="226.67" height="136" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(20, 20)">
+            <rect width="36" height="36" rx="10" ry="10" fill="#F5F5F5"/>
+            <g transform="translate(9, 9)">
+              <path d="M9 11.25L9 2.25M15.75 11.25L15.75 14.25C15.75 15.08 15.08 15.75 14.25 15.75L3.75 15.75C2.92 15.75 2.25 15.08 2.25 14.25L2.25 11.25" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5.25 7.5L9 11.25L12.75 7.5" fill="none" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(20, 68)">
+            <text x="0" y="15" font-family="Inter" font-size="15" font-weight="600" fill="#0A0A0A">Descarga</text>
+          </g>
+          <g transform="translate(20, 98)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">PNG, SVG y PDF sin marca de agua.</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 1747)">
+      <rect width="768" height="359" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+      <g transform="translate(32, 56)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070" letter-spacing="0.88">Ventajas</text>
+        </g>
+        <g transform="translate(0, 21)">
+          <text x="0" y="30" font-family="Inter" font-size="30" font-weight="600" fill="#0A0A0A" letter-spacing="-0.3">Todo lo que necesitas, nada que estorbe</text>
+        </g>
+      </g>
+      <g transform="translate(32, 141)">
+        <g>
+          <rect width="346" height="75" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 18)">
+            <rect width="32" height="32" rx="8" ry="8" fill="#F5F5F5"/>
+            <g transform="translate(8, 8)">
+              <path d="M4 10.67C7.33 10.67 8.67 5.34 12 5.33C13.47 5.33 14.67 6.53 14.67 8C14.67 9.47 13.47 10.67 12 10.67C8.67 10.67 7.33 5.34 4 5.33C2.53 5.33 1.33 6.53 1.33 8C1.33 9.47 2.53 10.67 4 10.67" fill="none" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(62, 18)">
+            <g>
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="600" fill="#0A0A0A">Sin caducidad</text>
+            </g>
+            <g transform="translate(0, 21)">
+              <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Funcionan para siempre, sin límite de escaneos.</text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(358, 0)">
+          <rect width="346" height="75" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 18)">
+            <rect width="32" height="32" rx="8" ry="8" fill="#F5F5F5"/>
+            <g transform="translate(8, 8)">
+              <path d="M8 14.67C4.32 14.67 1.33 11.68 1.33 8C1.33 4.32 4.32 1.33 8 1.33C9.77 1.33 11.47 1.96 12.72 3.09C13.97 4.21 14.67 5.74 14.67 7.33C14.67 8.22 14.32 9.07 13.69 9.69C13.07 10.32 12.22 10.67 11.33 10.67L9.83 10.67C9.39 10.68 8.99 10.93 8.8 11.32C8.6 11.71 8.64 12.18 8.9 12.53L9.1 12.8C9.36 13.15 9.41 13.63 9.21 14.02C9.01 14.42 8.61 14.67 8.17 14.67L8 14.67Z" fill="none" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.67 4.33C8.67 4.51 8.82 4.66 9 4.66C9.18 4.66 9.33 4.51 9.33 4.33C9.33 4.15 9.18 4 9 4C8.82 4 8.67 4.15 8.67 4.33Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.33 7C11.33 7.19 11.48 7.34 11.67 7.34C11.85 7.34 12 7.19 12 7C12 6.81 11.85 6.67 11.67 6.67C11.48 6.67 11.33 6.81 11.33 7" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 8.33C4 8.52 4.15 8.66 4.34 8.66C4.52 8.66 4.67 8.52 4.67 8.33C4.67 8.14 4.52 8 4.34 8C4.15 8 4 8.14 4 8.33Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5.33 5C5.33 5.19 5.48 5.34 5.67 5.34C5.85 5.34 6 5.19 6 5C6 4.81 5.85 4.67 5.67 4.67C5.48 4.67 5.33 4.81 5.33 5Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(62, 18)">
+            <g>
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="600" fill="#0A0A0A">Personalización real</text>
+            </g>
+            <g transform="translate(0, 21)">
+              <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Colores, patrones, esquinas y logo propio.</text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0, 87)">
+          <rect width="346" height="75" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 18)">
+            <rect width="32" height="32" rx="8" ry="8" fill="#F5F5F5"/>
+            <g transform="translate(8, 8)">
+              <path d="M4 14.67C3.65 14.67 3.31 14.53 3.06 14.28C2.81 14.03 2.67 13.68 2.67 13.33L2.67 2.67C2.67 2.32 2.81 1.97 3.06 1.72C3.31 1.47 3.65 1.33 4 1.33L9.33 1.33C9.76 1.33 10.17 1.5 10.47 1.8L12.86 4.2C13.16 4.5 13.33 4.91 13.33 5.33L13.33 13.33C13.33 13.68 13.19 14.03 12.94 14.28C12.69 14.53 12.35 14.67 12 14.67L4 14.67Z" fill="none" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.33 1.33L9.33 4.67C9.34 5.04 9.63 5.33 10 5.33L13.33 5.33M6 10L8 12L8 8M8 12L10 10" fill="none" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(62, 18)">
+            <g>
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="600" fill="#0A0A0A">Tres formatos</text>
+            </g>
+            <g transform="translate(0, 21)">
+              <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">PNG, SVG vectorial y PDF para imprimir.</text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(358, 87)">
+          <rect width="346" height="75" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 18)">
+            <rect width="32" height="32" rx="8" ry="8" fill="#F5F5F5"/>
+            <g transform="translate(8, 8)">
+              <path d="M13.33 8.67C13.33 12 11 13.67 8.23 14.63C8.08 14.68 7.93 14.68 7.78 14.63C5 13.67 2.67 12 2.67 8.67L2.67 4C2.67 3.63 2.96 3.34 3.33 3.33C4.66 3.33 6.33 2.53 7.49 1.52C7.78 1.27 8.22 1.27 8.51 1.52C9.67 2.54 11.33 3.33 12.67 3.33C13.04 3.34 13.33 3.63 13.33 4L13.33 8.67Z" fill="none" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 8L7.33 9.33L10 6.67" fill="none" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(62, 18)">
+            <g>
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="600" fill="#0A0A0A">Privacidad primero</text>
+            </g>
+            <g transform="translate(0, 21)">
+              <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">El contenido vive dentro del código QR.</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 2106)">
+      <rect width="768" height="154" fill="#FFFFFF"/>
+      <g transform="translate(20, 32)">
+        <rect width="728" height="90" rx="8" ry="8" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="1"/>
+        <g transform="translate(298, 31)">
+          <text x="0" y="10" font-family="Inter" font-size="10" font-weight="600" fill="#707070" letter-spacing="0.88">Espacio publicitario</text>
+        </g>
+        <g transform="translate(342.5, 47)">
+          <text x="0" y="10" font-family="Inter" font-size="10" fill="#707070">728 × 90</text>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 2260)">
+      <rect width="768" height="414" fill="#FFFFFF"/>
+      <g transform="translate(32, 56)">
+        <text x="0" y="30" font-family="Inter" font-size="30" font-weight="600" fill="#0A0A0A" letter-spacing="-0.3">Preguntas frecuentes</text>
+      </g>
+      <g transform="translate(32, 112)">
+        <rect width="704" height="246" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+        <g>
+          <rect width="704" height="99" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 16)">
+            <g>
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#0A0A0A">¿Los códigos caducan?</text>
+            </g>
+            <g transform="translate(689, 1)">
+              <path d="M3.13 7.5L11.88 7.5" fill="none" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g transform="translate(0, 43)">
+            <text x="0" y="13" font-family="Inter" font-size="13" fill="#707070">No. Un código estático no caduca: el contenido va codificado dentro del QR. Solo los enlaces dinámicos pueden dejar de funcionar.</text>
+          </g>
+        </g>
+        <g transform="translate(0, 99)">
+          <rect width="704" height="49" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 16)">
+            <g>
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#0A0A0A">¿Puedo usar mi logo?</text>
+            </g>
+            <g transform="translate(689, 1)">
+              <path d="M3.13 7.5L11.88 7.5M7.5 3.12L7.5 11.87" fill="none" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0, 148)">
+          <rect width="704" height="49" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 16)">
+            <g>
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#0A0A0A">¿Hay marca de agua?</text>
+            </g>
+            <g transform="translate(689, 1)">
+              <path d="M3.13 7.5L11.88 7.5M7.5 3.12L7.5 11.87" fill="none" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(0, 197)">
+          <rect width="704" height="49" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 16)">
+            <g>
+              <text x="0" y="14" font-family="Inter" font-size="14" font-weight="500" fill="#0A0A0A">¿Necesito registrarme?</text>
+            </g>
+            <g transform="translate(689, 1)">
+              <path d="M3.13 7.5L11.88 7.5M7.5 3.12L7.5 11.87" fill="none" stroke="#707070" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 2674)">
+      <rect width="768" height="232" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+      <g transform="translate(32, 40)">
+        <g>
+          <g>
+            <g>
+              <rect width="26" height="26" rx="6" ry="6" fill="#171717"/>
+              <g transform="translate(5.5, 5.5)">
+                <path d="M2.5 1.88L4.38 1.88C4.72 1.89 4.99 2.16 5 2.5L5 4.38C4.99 4.72 4.72 4.99 4.38 5L2.5 5C2.16 4.99 1.89 4.72 1.88 4.38L1.88 2.5C1.89 2.16 2.16 1.89 2.5 1.88" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.63 1.88L12.5 1.88C12.84 1.88 13.12 2.16 13.13 2.5L13.13 4.38C13.12 4.72 12.84 5 12.5 5L10.63 5C10.29 5 10.01 4.72 10 4.38L10 2.5C10.01 2.16 10.29 1.88 10.63 1.88Z" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2.5 10L4.38 10C4.72 10.01 5 10.29 5 10.63L5 12.5C5 12.84 4.72 13.12 4.38 13.13L2.5 13.13C2.16 13.12 1.88 12.84 1.88 12.5L1.88 10.63C1.88 10.29 2.16 10.01 2.5 10" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13.13 10L11.25 10C10.56 10 10 10.56 10 11.25L10 13.13M13.12 13.13L13.12 13.13ZM7.5 4.38L7.5 6.25C7.5 6.94 6.94 7.5 6.25 7.5L4.38 7.5M1.88 7.5L1.88 7.5ZM7.5 1.88L7.51 1.88M7.5 10L7.5 10.01M10 7.5L10.63 7.5M13.13 7.5L13.13 7.51M7.5 13.13L7.5 12.5" fill="none" stroke="#FAFAFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+            <g transform="translate(34, 4)">
+              <text x="0" y="15" font-family="Inter" font-size="15" font-weight="600" fill="#0A0A0A">GenerarUnQR</text>
+            </g>
+          </g>
+          <g transform="translate(0, 36)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Códigos QR gratuitos, personalizables y sin marca de agua.</text>
+          </g>
+        </g>
+        <g transform="translate(260, 0)">
+          <g>
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#0A0A0A" letter-spacing="0.66">Producto</text>
+          </g>
+          <g transform="translate(0, 21)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Generador</text>
+          </g>
+          <g transform="translate(0, 44)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Tipos de QR</text>
+          </g>
+          <g transform="translate(0, 67)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Descargas</text>
+          </g>
+        </g>
+        <g transform="translate(410, 0)">
+          <g>
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#0A0A0A" letter-spacing="0.66">Recursos</text>
+          </g>
+          <g transform="translate(0, 21)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Guía</text>
+          </g>
+          <g transform="translate(0, 44)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Preguntas</text>
+          </g>
+          <g transform="translate(0, 67)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">API</text>
+          </g>
+        </g>
+        <g transform="translate(560, 0)">
+          <g>
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#0A0A0A" letter-spacing="0.66">Legal</text>
+          </g>
+          <g transform="translate(0, 21)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Privacidad</text>
+          </g>
+          <g transform="translate(0, 44)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Términos</text>
+          </g>
+          <g transform="translate(0, 67)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Contacto</text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(32, 150)">
+        <rect width="704" height="1" fill="#E5E5E5"/>
+      </g>
+      <g transform="translate(32, 179)">
+        <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">© 2026 GenerarUnQR. Todos los derechos reservados.</text>
+      </g>
+    </g>
+  </g>
+</svg>

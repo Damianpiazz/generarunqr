@@ -1,0 +1,2192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="5958" viewBox="0 0 1440 5958">
+  <defs>
+    <filter id="fx0">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000000" flood-opacity="0.04"/>
+    </filter>
+    <filter id="fx1">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.04"/>
+    </filter>
+    <filter id="fx2">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.18"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <g>
+    <rect width="1440" height="5958" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+    <g transform="translate(64, 64)">
+      <g>
+        <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070" letter-spacing="0.88">GenerarUnQR · Design System v1.0</text>
+      </g>
+      <g transform="translate(0, 25)">
+        <text x="0" y="40" font-family="Inter" font-size="40" font-weight="600" fill="#0A0A0A" letter-spacing="-0.6">Design System Reference</text>
+      </g>
+      <g transform="translate(0, 81)">
+        <text x="0" y="16" font-family="Inter" font-size="16" fill="#707070">Frozen from docs/design-system and generarunqr-web/app/globals.css. A neutral grayscale foundation, one restrained type hierarchy, hairline borders and a 4 px spacing grid. Every value on this page is token-accurate.</text>
+      </g>
+      <g transform="translate(0, 171)">
+        <g>
+          <rect width="134" height="20" rx="6" ry="6" fill="#F5F5F5"/>
+          <g transform="translate(8, 3.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#171717">shadcn/ui · base-nova</text>
+          </g>
+        </g>
+        <g transform="translate(142, 0)">
+          <rect width="102" height="20" rx="6" ry="6" fill="#F5F5F5"/>
+          <g transform="translate(8, 3.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#171717">Tailwind CSS v4</text>
+          </g>
+        </g>
+        <g transform="translate(252, 0)">
+          <rect width="52" height="20" rx="6" ry="6" fill="#F5F5F5"/>
+          <g transform="translate(8, 3.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#171717">Lucide</text>
+          </g>
+        </g>
+        <g transform="translate(312, 0)">
+          <rect width="132" height="20" rx="6" ry="6" fill="#F5F5F5"/>
+          <g transform="translate(8, 3.5)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="500" fill="#171717">Inter · JetBrains Mono</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 311)">
+      <rect width="1312" height="934" fill="#FFFFFF"/>
+      <g>
+        <g>
+          <g>
+            <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">1 · Color tokens</text>
+          </g>
+          <g transform="translate(0, 36)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Light theme — :root · token names map 1:1 to CSS custom properties</text>
+          </g>
+        </g>
+        <g transform="translate(1263, 38)">
+          <rect width="49" height="20" rx="6" ry="6" fill="#F5F5F5"/>
+          <g transform="translate(8, 2.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#171717">:root</text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 76)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070" letter-spacing="0.88">Semantic surfaces &amp; text</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">background</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#FFFFFF</text>
+            </g>
+          </g>
+          <g transform="translate(220.33, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#0A0A0A" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#0A0A0A</text>
+            </g>
+          </g>
+          <g transform="translate(440.67, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">card</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#FFFFFF</text>
+            </g>
+          </g>
+          <g transform="translate(661, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#0A0A0A" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">card-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#0A0A0A</text>
+            </g>
+          </g>
+          <g transform="translate(881.33, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">popover</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#FFFFFF</text>
+            </g>
+          </g>
+          <g transform="translate(1101.67, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#0A0A0A" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">popover-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#0A0A0A</text>
+            </g>
+          </g>
+          <g transform="translate(0, 103)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#171717" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">primary</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(220.33, 103)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">primary-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(440.67, 103)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">secondary</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#F5F5F5</text>
+            </g>
+          </g>
+          <g transform="translate(661, 103)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#171717" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">secondary-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(881.33, 103)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">muted</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#F5F5F5</text>
+            </g>
+          </g>
+          <g transform="translate(1101.67, 103)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#707070" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">muted-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#707070</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 313)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070" letter-spacing="0.88">Status</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#E7000B" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">destructive</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#E7000B</text>
+            </g>
+          </g>
+          <g transform="translate(220.33, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">destructive-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(440.67, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">accent</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#F5F5F5</text>
+            </g>
+          </g>
+          <g transform="translate(661, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#171717" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">accent-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#171717</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 447)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070" letter-spacing="0.88">Borders &amp; focus</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#E5E5E5" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">border</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#E5E5E5</text>
+            </g>
+          </g>
+          <g transform="translate(220.33, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#E5E5E5" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">input</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#E5E5E5</text>
+            </g>
+          </g>
+          <g transform="translate(440.67, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#737373" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">ring</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#737373</text>
+            </g>
+          </g>
+          <g transform="translate(661, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">border-subtle</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#F5F5F5</text>
+            </g>
+          </g>
+          <g transform="translate(881.33, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#D4D4D4" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">border-strong</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#D4D4D4</text>
+            </g>
+          </g>
+          <g transform="translate(1101.67, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#737373" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">border-focus</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#737373</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 581)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070" letter-spacing="0.88">Chart series</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#262626" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">chart-1</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#262626</text>
+            </g>
+          </g>
+          <g transform="translate(220.33, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#404040" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">chart-2</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#404040</text>
+            </g>
+          </g>
+          <g transform="translate(440.67, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#525252" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">chart-3</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#525252</text>
+            </g>
+          </g>
+          <g transform="translate(661, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#737373" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">chart-4</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#737373</text>
+            </g>
+          </g>
+          <g transform="translate(881.33, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#D4D4D4" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">chart-5</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#D4D4D4</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 715)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070" letter-spacing="0.88">Sidebar</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">sidebar</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(220.33, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#0A0A0A" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">sidebar-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#0A0A0A</text>
+            </g>
+          </g>
+          <g transform="translate(440.67, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#171717" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">sidebar-primary</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(661, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">sidebar-primary-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(881.33, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">sidebar-accent</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#F5F5F5</text>
+            </g>
+          </g>
+          <g transform="translate(1101.67, 0)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#171717" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">sidebar-accent-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(0, 103)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#E5E5E5" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">sidebar-border</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#E5E5E5</text>
+            </g>
+          </g>
+          <g transform="translate(220.33, 103)">
+            <rect width="210.33" height="93" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+            <g transform="translate(8, 8)">
+              <rect width="194.33" height="40" rx="4" ry="4" fill="#737373" stroke="#E5E5E5" stroke-width="1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#0A0A0A">sidebar-ring</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">#737373</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 1301)">
+      <rect width="1312" height="998" rx="16" ry="16" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+      <g transform="translate(32, 32)">
+        <g>
+          <g>
+            <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#FAFAFA" letter-spacing="-0.24">1 · Color tokens</text>
+          </g>
+          <g transform="translate(0, 36)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#A1A1A1">Dark theme — .dark class · borders resolve to alpha, never a solid dark hex</text>
+          </g>
+        </g>
+        <g transform="translate(1199, 38)">
+          <rect width="49" height="20" rx="6" ry="6" fill="#262626"/>
+          <g transform="translate(8, 2.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#FAFAFA">.dark</text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(32, 108)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#A1A1A1" letter-spacing="0.88">Semantic surfaces &amp; text</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">background</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#0A0A0A</text>
+            </g>
+          </g>
+          <g transform="translate(209.67, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(419.33, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">card</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(629, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">card-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(838.67, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">popover</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(1048.33, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">popover-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(0, 103)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#E5E5E5" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">primary</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#E5E5E5</text>
+            </g>
+          </g>
+          <g transform="translate(209.67, 103)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">primary-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(419.33, 103)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#262626" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">secondary</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#262626</text>
+            </g>
+          </g>
+          <g transform="translate(629, 103)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">secondary-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(838.67, 103)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#262626" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">muted</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#262626</text>
+            </g>
+          </g>
+          <g transform="translate(1048.33, 103)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#A1A1A1" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">muted-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#A1A1A1</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(32, 345)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#A1A1A1" letter-spacing="0.88">Status</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FF6467" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">destructive</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FF6467</text>
+            </g>
+          </g>
+          <g transform="translate(209.67, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">destructive-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(419.33, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#262626" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">accent</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#262626</text>
+            </g>
+          </g>
+          <g transform="translate(629, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">accent-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FAFAFA</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(32, 479)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#A1A1A1" letter-spacing="0.88">Borders &amp; focus</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">border</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FFFFFF1A</text>
+            </g>
+          </g>
+          <g transform="translate(209.67, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">input</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FFFFFF26</text>
+            </g>
+          </g>
+          <g transform="translate(419.33, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#737373" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">ring</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#737373</text>
+            </g>
+          </g>
+          <g transform="translate(629, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">border-subtle</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FFFFFF0F</text>
+            </g>
+          </g>
+          <g transform="translate(838.67, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">border-strong</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FFFFFF33</text>
+            </g>
+          </g>
+          <g transform="translate(1048.33, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#737373" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">border-focus</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#737373</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(32, 613)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#A1A1A1" letter-spacing="0.88">Chart series</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#D4D4D4" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">chart-1</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#D4D4D4</text>
+            </g>
+          </g>
+          <g transform="translate(209.67, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#737373" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">chart-2</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#737373</text>
+            </g>
+          </g>
+          <g transform="translate(419.33, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#525252" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">chart-3</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#525252</text>
+            </g>
+          </g>
+          <g transform="translate(629, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#404040" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">chart-4</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#404040</text>
+            </g>
+          </g>
+          <g transform="translate(838.67, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#262626" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">chart-5</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#262626</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(32, 747)">
+        <g>
+          <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#A1A1A1" letter-spacing="0.88">Sidebar</text>
+        </g>
+        <g transform="translate(0, 23)">
+          <g>
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">sidebar</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(209.67, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">sidebar-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(419.33, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#E5E5E5" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">sidebar-primary</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#E5E5E5</text>
+            </g>
+          </g>
+          <g transform="translate(629, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">sidebar-primary-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#171717</text>
+            </g>
+          </g>
+          <g transform="translate(838.67, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#262626" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">sidebar-accent</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#262626</text>
+            </g>
+          </g>
+          <g transform="translate(1048.33, 0)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FAFAFA" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">sidebar-accent-foreground</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FAFAFA</text>
+            </g>
+          </g>
+          <g transform="translate(0, 103)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">sidebar-border</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#FFFFFF1A</text>
+            </g>
+          </g>
+          <g transform="translate(209.67, 103)">
+            <rect width="199.67" height="93" rx="8" ry="8" fill="#171717" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            <g transform="translate(8, 8)">
+              <rect width="183.67" height="40" rx="4" ry="4" fill="#737373" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1"/>
+            </g>
+            <g transform="translate(8, 54)">
+              <text x="0" y="10" font-family="Inter" font-size="10" font-weight="500" fill="#FAFAFA">sidebar-ring</text>
+            </g>
+            <g transform="translate(8, 72)">
+              <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#A1A1A1">#737373</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 2355)">
+      <g>
+        <g>
+          <g>
+            <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">2 · Typography</text>
+          </g>
+          <g transform="translate(0, 36)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Inter Variable (sans) · JetBrains Mono (code). Weights 400 / 500 / 600 only — never 700+.</text>
+          </g>
+        </g>
+        <g transform="translate(1236, 38)">
+          <rect width="76" height="20" rx="6" ry="6" fill="#F5F5F5"/>
+          <g transform="translate(8, 2.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#171717">17 tokens</text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 74)">
+        <rect width="1312" height="961" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+        <g>
+          <rect width="1312" height="80" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 23.5)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">display-xl</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">56/60 · 600 · -1.12</text>
+            </g>
+          </g>
+          <g transform="translate(156, 10)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="-1.12">Crea tu código QR gratis</text>
+          </g>
+          <g transform="translate(1144, 33.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-display-xl</text>
+          </g>
+        </g>
+        <g transform="translate(0, 80)">
+          <rect width="1312" height="72" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 19.5)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">display-lg</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">48/52 · 600 · -0.96</text>
+            </g>
+          </g>
+          <g transform="translate(156, 10)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="-0.96">Crea tu código QR</text>
+          </g>
+          <g transform="translate(1144, 29.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-display-lg</text>
+          </g>
+        </g>
+        <g transform="translate(0, 152)">
+          <rect width="1312" height="64" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 15.5)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">display-md</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">40/44 · 600 · -0.6</text>
+            </g>
+          </g>
+          <g transform="translate(156, 10)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="-0.6">Generador de QR</text>
+          </g>
+          <g transform="translate(1144, 25.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-display-md</text>
+          </g>
+        </g>
+        <g transform="translate(0, 216)">
+          <rect width="1312" height="56" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 11.5)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">heading-xl</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">30/36 · 600 · -0.3</text>
+            </g>
+          </g>
+          <g transform="translate(156, 10)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="-0.3">Personaliza tu código QR</text>
+          </g>
+          <g transform="translate(1144, 21.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-heading-xl</text>
+          </g>
+        </g>
+        <g transform="translate(0, 272)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">heading-lg</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">24/32 · 600 · -0.24</text>
+            </g>
+          </g>
+          <g transform="translate(156, 10.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="-0.24">Tipos de QR disponibles</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-heading-lg</text>
+          </g>
+        </g>
+        <g transform="translate(0, 325)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">heading-md</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">20/28 · 600 · -0.1</text>
+            </g>
+          </g>
+          <g transform="translate(156, 12.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="-0.1">Apariencia del código</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-heading-md</text>
+          </g>
+        </g>
+        <g transform="translate(0, 378)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">heading-sm</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">16/24 · 600</text>
+            </g>
+          </g>
+          <g transform="translate(156, 14.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="0">Código de barras vCard</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-heading-sm</text>
+          </g>
+        </g>
+        <g transform="translate(0, 431)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">body-lg</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">16/26 · 400</text>
+            </g>
+          </g>
+          <g transform="translate(156, 13.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="0">Genera códigos QR personalizados para tus enlaces, WiFi, WhatsApp y contactos.</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-body-lg</text>
+          </g>
+        </g>
+        <g transform="translate(0, 484)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">body-md</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">14/22 · 400</text>
+            </g>
+          </g>
+          <g transform="translate(156, 15.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="0">Elige un tipo, completa los datos y descarga tu código en segundos.</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-body-md</text>
+          </g>
+        </g>
+        <g transform="translate(0, 537)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">body-sm</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">13/20 · 400</text>
+            </g>
+          </g>
+          <g transform="translate(156, 16.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="0">Compatible con cualquier lector de códigos QR moderno.</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-body-sm</text>
+          </g>
+        </g>
+        <g transform="translate(0, 590)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">label-lg</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">14/20 · 500</text>
+            </g>
+          </g>
+          <g transform="translate(156, 16.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="0">Descargar código QR</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-label-lg</text>
+          </g>
+        </g>
+        <g transform="translate(0, 643)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">label-md</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">13/18 · 500</text>
+            </g>
+          </g>
+          <g transform="translate(156, 17.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="0">Nombre de la red</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-label-md</text>
+          </g>
+        </g>
+        <g transform="translate(0, 696)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">label-sm</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">12/16 · 500</text>
+            </g>
+          </g>
+          <g transform="translate(156, 18.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="0">Formato</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-label-sm</text>
+          </g>
+        </g>
+        <g transform="translate(0, 749)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">caption</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">12/16 · 400</text>
+            </g>
+          </g>
+          <g transform="translate(156, 18.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070" letter-spacing="0">PNG, SVG y PDF · sin marca de agua</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-caption</text>
+          </g>
+        </g>
+        <g transform="translate(0, 802)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">overline</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">11/16 · 600 · 0.88</text>
+            </g>
+          </g>
+          <g transform="translate(156, 18.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#0A0A0A" letter-spacing="0.88">PASO 1 · ELIGE EL TIPO</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-overline</text>
+          </g>
+        </g>
+        <g transform="translate(0, 855)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">helper-text</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">12/16 · 400</text>
+            </g>
+          </g>
+          <g transform="translate(156, 18.5)">
+            <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070" letter-spacing="0">La contraseña solo se guarda dentro del código QR.</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-helper-text</text>
+          </g>
+        </g>
+        <g transform="translate(0, 908)">
+          <rect width="1312" height="53" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <g>
+              <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">code</text>
+            </g>
+            <g transform="translate(0, 18)">
+              <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">13/20 · 400</text>
+            </g>
+          </g>
+          <g transform="translate(156, 16.5)">
+            <text x="0" y="14" font-family="JetBrains Mono" font-size="14" fill="#0A0A0A" letter-spacing="0">https://generarunqr.com/qr_01HZX4M9</text>
+          </g>
+          <g transform="translate(1144, 20)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">text-code</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 3446)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">3 · Spacing</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Base unit 4 px. Tailwind --spacing 0.25rem. Values off this scale do not exist.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 74)">
+        <rect width="1312" height="342" rx="12" ry="12" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+        <g transform="translate(20, 20)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-1</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">4 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-1</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="4" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 46)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-2</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">8 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-2</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="8" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 72)">
+          <g transform="translate(0, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-3</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">12 px</text>
+          </g>
+          <g transform="translate(156, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-3</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="12" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 98)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-4</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">16 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-4</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="16" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 124)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-5</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">20 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-5</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="20" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 150)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-6</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">24 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-6</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="24" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 176)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-8</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">32 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-8</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="32" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 202)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-10</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">40 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-10</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="40" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 228)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-12</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">48 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-12</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="48" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 254)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-16</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">64 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-16</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="64" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 280)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-20</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">80 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-20</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="80" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+        <g transform="translate(20, 306)">
+          <g transform="translate(0, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">space-24</text>
+          </g>
+          <g transform="translate(88, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">96 px</text>
+          </g>
+          <g transform="translate(156, 1.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">gap-24</text>
+          </g>
+          <g transform="translate(216, 0)">
+            <rect width="96" height="16" rx="2" ry="2" fill="#E5E5E5"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 3918)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">4 · Border radius</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Inner radius = outer radius − padding. Buttons are rounded-lg, never full. Pills are reserved for status and avatars.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 74)">
+        <g>
+          <rect width="208.67" height="124" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(76.33, 12)">
+            <rect width="56" height="56" rx="4" ry="4" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="1"/>
+          </g>
+          <g transform="translate(74.33, 76)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#0A0A0A">radius-sm</text>
+          </g>
+          <g transform="translate(58.83, 99)">
+            <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">4px · rounded-sm</text>
+          </g>
+        </g>
+        <g transform="translate(220.67, 0)">
+          <rect width="208.67" height="124" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(76.33, 12)">
+            <rect width="56" height="56" rx="6" ry="6" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="1"/>
+          </g>
+          <g transform="translate(74.33, 76)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#0A0A0A">radius-md</text>
+          </g>
+          <g transform="translate(58.33, 99)">
+            <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">6px · rounded-md</text>
+          </g>
+        </g>
+        <g transform="translate(441.33, 0)">
+          <rect width="208.67" height="124" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(76.33, 12)">
+            <rect width="56" height="56" rx="8" ry="8" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="1"/>
+          </g>
+          <g transform="translate(74.33, 76)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#0A0A0A">radius-lg</text>
+          </g>
+          <g transform="translate(61.33, 99)">
+            <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">8px · rounded-lg</text>
+          </g>
+        </g>
+        <g transform="translate(662, 0)">
+          <rect width="208.67" height="124" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(76.33, 12)">
+            <rect width="56" height="56" rx="12" ry="12" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="1"/>
+          </g>
+          <g transform="translate(74.33, 76)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#0A0A0A">radius-xl</text>
+          </g>
+          <g transform="translate(59.83, 99)">
+            <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">12px · rounded-xl</text>
+          </g>
+        </g>
+        <g transform="translate(882.67, 0)">
+          <rect width="208.67" height="124" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(76.33, 12)">
+            <rect width="56" height="56" rx="16" ry="16" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="1"/>
+          </g>
+          <g transform="translate(71.33, 76)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#0A0A0A">radius-2xl</text>
+          </g>
+          <g transform="translate(56.83, 99)">
+            <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">16px · rounded-2xl</text>
+          </g>
+        </g>
+        <g transform="translate(1103.33, 0)">
+          <rect width="208.67" height="124" rx="8" ry="8" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(76.33, 12)">
+            <rect width="56" height="56" rx="9999" ry="9999" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="1"/>
+          </g>
+          <g transform="translate(67.83, 76)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#0A0A0A">radius-full</text>
+          </g>
+          <g transform="translate(49.33, 99)">
+            <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">9999px · rounded-full</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 4172)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">5 · Borders &amp; elevation</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Borders separate first. A surface never carries a strong border and a strong shadow at once.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 82)">
+        <g>
+          <g transform="translate(0, 9)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">border-subtle</text>
+          </g>
+          <g transform="translate(148, 8)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">#f5f5f5</text>
+          </g>
+          <g transform="translate(244, 15)">
+            <rect width="752" height="1" fill="#F5F5F5"/>
+          </g>
+          <g transform="translate(1012, 8)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Separation inside one surface</text>
+          </g>
+        </g>
+        <g transform="translate(0, 31)">
+          <g transform="translate(0, 9)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">border</text>
+          </g>
+          <g transform="translate(148, 8)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">#e5e5e5</text>
+          </g>
+          <g transform="translate(244, 15)">
+            <rect width="752" height="1" fill="#E5E5E5"/>
+          </g>
+          <g transform="translate(1012, 8)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Default component and container border</text>
+          </g>
+        </g>
+        <g transform="translate(0, 62)">
+          <g transform="translate(0, 9)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">border-strong</text>
+          </g>
+          <g transform="translate(148, 8)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">#d4d4d4</text>
+          </g>
+          <g transform="translate(244, 15)">
+            <rect width="752" height="1" fill="#D4D4D4"/>
+          </g>
+          <g transform="translate(1012, 8)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Emphasized divider, disabled outline</text>
+          </g>
+        </g>
+        <g transform="translate(0, 93)">
+          <g transform="translate(0, 9)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">border-focus</text>
+          </g>
+          <g transform="translate(148, 8)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">#737373</text>
+          </g>
+          <g transform="translate(244, 15)">
+            <rect width="752" height="1" fill="#737373"/>
+          </g>
+          <g transform="translate(1012, 8)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Focus boundary — same value as ring</text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 230)">
+        <g filter="url(#fx0)">
+          <rect width="424" height="91" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(16, 16)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#0A0A0A">shadow-elevation-1</text>
+          </g>
+          <g transform="translate(16, 39)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Floating cards, dragged items</text>
+          </g>
+          <g transform="translate(16, 62)">
+            <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">0 1px 2px #0000000a</text>
+          </g>
+        </g>
+        <g transform="translate(444, 0)" filter="url(#fx1)">
+          <rect width="424" height="91" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(16, 16)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#0A0A0A">shadow-elevation-2</text>
+          </g>
+          <g transform="translate(16, 39)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Dropdowns, popovers, selects, tooltips</text>
+          </g>
+          <g transform="translate(16, 62)">
+            <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">0 4px 12px -2px #00000014, 0 2px 4px -2px #0000000a</text>
+          </g>
+        </g>
+        <g transform="translate(888, 0)" filter="url(#fx2)">
+          <rect width="424" height="91" rx="12" ry="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(16, 16)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" font-weight="500" fill="#0A0A0A">shadow-elevation-3</text>
+          </g>
+          <g transform="translate(16, 39)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Dialogs, command palette, sheets</text>
+          </g>
+          <g transform="translate(16, 62)">
+            <text x="0" y="10" font-family="JetBrains Mono" font-size="10" fill="#707070">0 16px 40px -12px #0000002e, 0 4px 12px -4px #00000014</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 4549)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">6 · Iconography</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Lucide only, default stroke 2, inherits currentColor. Sizes 12 / 14 / 16 / 20 / 24 px.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 74)">
+        <g>
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M1.67 10C1.67 12.98 3.26 15.73 5.83 17.21C8.41 18.7 11.59 18.7 14.17 17.21C16.74 15.73 18.33 12.98 18.33 10C18.33 7.02 16.74 4.27 14.17 2.79C11.59 1.3 8.41 1.3 5.83 2.79C3.26 4.27 1.67 7.02 1.67 10" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 1.67C5.56 6.34 5.56 13.66 10 18.33C14.44 13.66 14.44 6.34 10 1.67M1.67 10L18.33 10" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(16, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">globe</text>
+          </g>
+        </g>
+        <g transform="translate(68, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M10 16.67L10.01 16.67M1.67 7.35C6.41 3.11 13.59 3.11 18.33 7.35M4.17 10.72C7.41 7.55 12.59 7.55 15.83 10.72M7.08 13.69C8.7 12.1 11.3 12.1 12.92 13.69" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(20, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">wifi</text>
+          </g>
+        </g>
+        <g transform="translate(136, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M2.49 13.62C2.61 13.93 2.64 14.27 2.57 14.59L1.68 17.33C1.62 17.61 1.71 17.91 1.92 18.11C2.13 18.31 2.43 18.39 2.71 18.31L5.56 17.47C5.86 17.41 6.18 17.44 6.47 17.55C10.14 19.26 14.52 18.09 16.83 14.76C19.15 11.43 18.73 6.92 15.85 4.07C12.96 1.23 8.45 0.87 5.15 3.22C1.85 5.58 0.73 9.97 2.49 13.62" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(0, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">message-circle</text>
+          </g>
+        </g>
+        <g transform="translate(204, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M11.53 13.81C11.89 13.97 12.31 13.86 12.54 13.55L12.83 13.17C13.15 12.75 13.64 12.5 14.17 12.5L16.67 12.5C17.59 12.51 18.33 13.25 18.33 14.17L18.33 16.67C18.32 17.58 17.58 18.32 16.67 18.33C12.69 18.33 8.88 16.75 6.06 13.94C3.25 11.12 1.67 7.31 1.67 3.33C1.68 2.42 2.42 1.68 3.33 1.67L5.83 1.67C6.75 1.67 7.49 2.41 7.5 3.33L7.5 5.83C7.5 6.36 7.25 6.85 6.83 7.17L6.44 7.46C6.12 7.7 6.02 8.13 6.2 8.49C7.34 10.8 9.21 12.67 11.53 13.81" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(14.5, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">phone</text>
+          </g>
+        </g>
+        <g transform="translate(272, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M10 3.33L10 16.67M3.33 5.83L3.33 4.17C3.33 3.95 3.41 3.73 3.57 3.57C3.73 3.41 3.95 3.33 4.17 3.33L15.83 3.33C16.05 3.33 16.27 3.41 16.43 3.57C16.59 3.73 16.67 3.95 16.67 4.17L16.67 5.83M7.5 16.67L12.5 16.67" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(18.5, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">type</text>
+          </g>
+        </g>
+        <g transform="translate(340, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M18.33 5.83L10.84 10.61C10.32 10.91 9.69 10.91 9.17 10.61L1.67 5.83" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.33 3.33L16.67 3.33C17.59 3.34 18.33 4.08 18.33 5L18.33 15C18.33 15.92 17.59 16.66 16.67 16.67L3.33 16.67C2.41 16.66 1.67 15.92 1.67 15L1.67 5C1.67 4.08 2.41 3.34 3.33 3.33" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(19, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">mail</text>
+          </g>
+        </g>
+        <g transform="translate(408, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M5.83 6.67C5.83 8.97 7.7 10.84 10 10.84C12.3 10.84 14.17 8.97 14.17 6.67C14.17 4.37 12.3 2.5 10 2.5C7.7 2.5 5.83 4.37 5.83 6.67" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.67 17.5C16.67 13.82 13.68 10.83 10 10.83C6.32 10.83 3.33 13.82 3.33 17.5" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(4, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">user-round</text>
+          </g>
+        </g>
+        <g transform="translate(476, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M10 12.5L10 2.5M17.5 12.5L17.5 15.83C17.5 16.75 16.75 17.5 15.83 17.5L4.17 17.5C3.25 17.5 2.5 16.75 2.5 15.83L2.5 12.5" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.83 8.33L10 12.5L14.17 8.33" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(7, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">download</text>
+          </g>
+        </g>
+        <g transform="translate(544, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M14.17 6.67L10 2.5L10 12.5M10 2.5L5.83 6.67M17.5 12.5L17.5 15.83C17.5 16.75 16.75 17.5 15.83 17.5L4.17 17.5C3.25 17.5 2.5 16.75 2.5 15.83L2.5 12.5" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(13, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">upload</text>
+          </g>
+        </g>
+        <g transform="translate(612, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M10 18.33C5.4 18.33 1.67 14.6 1.67 10C1.67 5.4 5.4 1.67 10 1.67C14.6 1.67 18.33 5.03 18.33 9.17C18.32 11.47 16.47 13.32 14.17 13.33L12.29 13.33C11.74 13.33 11.23 13.65 10.99 14.14C10.74 14.64 10.8 15.23 11.13 15.67L11.38 16C11.71 16.44 11.76 17.03 11.51 17.53C11.26 18.02 10.76 18.33 10.21 18.33L10 18.33Z" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.83 5.42C10.83 5.57 10.91 5.71 11.04 5.78C11.17 5.86 11.33 5.86 11.46 5.78C11.59 5.71 11.67 5.57 11.67 5.42C11.67 5.27 11.59 5.13 11.46 5.06C11.33 4.98 11.17 4.98 11.04 5.06C10.91 5.13 10.83 5.27 10.83 5.42" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.17 8.75C14.14 8.91 14.22 9.08 14.36 9.17C14.5 9.26 14.67 9.26 14.81 9.17C14.95 9.08 15.03 8.91 15 8.75C15.03 8.59 14.95 8.42 14.81 8.33C14.67 8.24 14.5 8.24 14.36 8.33C14.22 8.42 14.14 8.59 14.17 8.75" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 10.42C4.97 10.58 5.05 10.75 5.19 10.84C5.33 10.93 5.5 10.93 5.64 10.84C5.78 10.75 5.86 10.58 5.83 10.42C5.86 10.26 5.78 10.09 5.64 10C5.5 9.91 5.33 9.91 5.19 10C5.05 10.09 4.97 10.26 5 10.42" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.67 6.25C6.64 6.41 6.72 6.58 6.86 6.67C7 6.76 7.17 6.76 7.31 6.67C7.45 6.58 7.53 6.41 7.5 6.25C7.53 6.09 7.45 5.92 7.31 5.83C7.17 5.74 7 5.74 6.86 5.83C6.72 5.92 6.64 6.09 6.67 6.25Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(13, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">palette</text>
+          </g>
+        </g>
+        <g transform="translate(680, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M2.5 5.83L2.5 4.17C2.5 3.25 3.25 2.5 4.17 2.5L5.83 2.5M14.17 2.5L15.83 2.5C16.75 2.5 17.5 3.25 17.5 4.17L17.5 5.83M17.5 14.17L17.5 15.83C17.5 16.75 16.75 17.5 15.83 17.5L14.17 17.5M5.83 17.5L4.17 17.5C3.25 17.5 2.5 16.75 2.5 15.83L2.5 14.17M5.83 10L14.17 10" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(8, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">scan-line</text>
+          </g>
+        </g>
+        <g transform="translate(748, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M16.67 5L7.5 14.17L3.33 10" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(15, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">check</text>
+          </g>
+        </g>
+        <g transform="translate(816, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(2, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">chevron-down</text>
+          </g>
+        </g>
+        <g transform="translate(884, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M4.17 10L15.83 10M10 4.17L10 15.83" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(19, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">plus</text>
+          </g>
+        </g>
+        <g transform="translate(952, 0)">
+          <rect width="56" height="56" rx="8" ry="8" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(18, 9.5)">
+            <path d="M15 5L5 15M5 5L15 15" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(25.5, 35.5)">
+            <text x="0" y="9" font-family="JetBrains Mono" font-size="9" fill="#707070">x</text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 146)">
+        <rect width="1312" height="56" rx="12" ry="12" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+        <g transform="translate(16, 20.5)">
+          <g transform="translate(0, 1.5)">
+            <path d="M1.5 3.5L1.5 2.5C1.5 1.95 1.95 1.5 2.5 1.5L3.5 1.5M8.5 1.5L9.5 1.5C10.05 1.5 10.5 1.95 10.5 2.5L10.5 3.5M10.5 8.5L10.5 9.5C10.5 10.05 10.05 10.5 9.5 10.5L8.5 10.5M3.5 10.5L2.5 10.5C1.95 10.5 1.5 10.05 1.5 9.5L1.5 8.5M3.5 6L8.5 6" fill="none" stroke="#0A0A0A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(22, 0)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">12px · size-3</text>
+          </g>
+        </g>
+        <g transform="translate(135, 20.5)">
+          <g transform="translate(0, 0.5)">
+            <path d="M1.75 4.08L1.75 2.92C1.75 2.27 2.27 1.75 2.92 1.75L4.08 1.75M9.92 1.75L11.08 1.75C11.73 1.75 12.25 2.27 12.25 2.92L12.25 4.08M12.25 9.92L12.25 11.08C12.25 11.73 11.73 12.25 11.08 12.25L9.92 12.25M4.08 12.25L2.92 12.25C2.27 12.25 1.75 11.73 1.75 11.08L1.75 9.92M4.08 7L9.92 7" fill="none" stroke="#0A0A0A" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(24, 0)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">14px · size-3.5</text>
+          </g>
+        </g>
+        <g transform="translate(266, 20)">
+          <path d="M2 4.67L2 3.33C2 2.98 2.14 2.64 2.39 2.39C2.64 2.14 2.98 2 3.33 2L4.67 2M11.33 2L12.67 2C13.02 2 13.36 2.14 13.61 2.39C13.86 2.64 14 2.98 14 3.33L14 4.67M14 11.33L14 12.67C14 13.02 13.86 13.36 13.61 13.61C13.36 13.86 13.02 14 12.67 14L11.33 14M4.67 14L3.33 14C2.98 14 2.64 13.86 2.39 13.61C2.14 13.36 2 13.02 2 12.67L2 11.33M4.67 8L11.33 8" fill="none" stroke="#0A0A0A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(26, 0.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">16px · size-4</text>
+          </g>
+        </g>
+        <g transform="translate(390, 18)">
+          <path d="M2.5 5.83L2.5 4.17C2.5 3.25 3.25 2.5 4.17 2.5L5.83 2.5M14.17 2.5L15.83 2.5C16.75 2.5 17.5 3.25 17.5 4.17L17.5 5.83M17.5 14.17L17.5 15.83C17.5 16.75 16.75 17.5 15.83 17.5L14.17 17.5M5.83 17.5L4.17 17.5C3.25 17.5 2.5 16.75 2.5 15.83L2.5 14.17M5.83 10L14.17 10" fill="none" stroke="#0A0A0A" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(30, 2.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">20px · size-5</text>
+          </g>
+        </g>
+        <g transform="translate(519, 16)">
+          <path d="M3 7L3 5C3 3.9 3.9 3 5 3L7 3M17 3L19 3C20.1 3 21 3.9 21 5L21 7M21 17L21 19C21 20.1 20.1 21 19 21L17 21M7 21L5 21C3.9 21 3 20.1 3 19L3 17M7 12L17 12" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(34, 4.5)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">24px · size-6</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 4807)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">7 · Breakpoints</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Tailwind defaults, unmodified. Reference widths for this project: 1440 · 1280 · 768 · 390.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 74)">
+        <rect width="1312" height="192" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+        <g>
+          <rect width="1312" height="32" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">base</text>
+          </g>
+          <g transform="translate(76, 8.5)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">—</text>
+          </g>
+          <g transform="translate(182, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">min-width 0px</text>
+          </g>
+          <g transform="translate(338, 8.5)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Mobile 390</text>
+          </g>
+        </g>
+        <g transform="translate(0, 32)">
+          <rect width="1312" height="32" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">sm</text>
+          </g>
+          <g transform="translate(76, 8.5)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">640px</text>
+          </g>
+          <g transform="translate(182, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">min-width 640px</text>
+          </g>
+          <g transform="translate(338, 8.5)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">—</text>
+          </g>
+        </g>
+        <g transform="translate(0, 64)">
+          <rect width="1312" height="32" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">md</text>
+          </g>
+          <g transform="translate(76, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">768px</text>
+          </g>
+          <g transform="translate(182, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">min-width 768px</text>
+          </g>
+          <g transform="translate(338, 8.5)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Tablet 768</text>
+          </g>
+        </g>
+        <g transform="translate(0, 96)">
+          <rect width="1312" height="32" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">lg</text>
+          </g>
+          <g transform="translate(76, 8.5)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">1024px</text>
+          </g>
+          <g transform="translate(182, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">min-width 1024px</text>
+          </g>
+          <g transform="translate(338, 8.5)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">—</text>
+          </g>
+        </g>
+        <g transform="translate(0, 128)">
+          <rect width="1312" height="32" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">xl</text>
+          </g>
+          <g transform="translate(76, 8.5)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">1280px</text>
+          </g>
+          <g transform="translate(182, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">min-width 1280px</text>
+          </g>
+          <g transform="translate(338, 8.5)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">Laptop 1280</text>
+          </g>
+        </g>
+        <g transform="translate(0, 160)">
+          <rect width="1312" height="32" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#0A0A0A">2xl</text>
+          </g>
+          <g transform="translate(76, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">1536px</text>
+          </g>
+          <g transform="translate(182, 8)">
+            <text x="0" y="12" font-family="JetBrains Mono" font-size="12" fill="#707070">min-width 1536px</text>
+          </g>
+          <g transform="translate(338, 8.5)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">—</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 5129)">
+      <g>
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">8 · Component variants</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">Variants already defined in components/ui. Do not add bespoke variants — compose these.</text>
+        </g>
+      </g>
+      <g transform="translate(0, 74)">
+        <rect width="1312" height="280" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+        <g>
+          <rect width="1312" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" font-weight="600" fill="#0A0A0A">Button</text>
+          </g>
+          <g transform="translate(136, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">default · outline · secondary · ghost · destructive · link</text>
+          </g>
+          <g transform="translate(1052, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">size: xs · sm · default · lg · icon</text>
+          </g>
+        </g>
+        <g transform="translate(0, 35)">
+          <rect width="1312" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" font-weight="600" fill="#0A0A0A">Badge</text>
+          </g>
+          <g transform="translate(136, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">default · secondary · destructive · outline · ghost · link</text>
+          </g>
+          <g transform="translate(1052, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">size: —</text>
+          </g>
+        </g>
+        <g transform="translate(0, 70)">
+          <rect width="1312" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" font-weight="600" fill="#0A0A0A">Alert</text>
+          </g>
+          <g transform="translate(136, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">default · destructive</text>
+          </g>
+          <g transform="translate(1052, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">size: default · sm</text>
+          </g>
+        </g>
+        <g transform="translate(0, 105)">
+          <rect width="1312" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" font-weight="600" fill="#0A0A0A">Card</text>
+          </g>
+          <g transform="translate(136, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">default</text>
+          </g>
+          <g transform="translate(1052, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">size: default · sm</text>
+          </g>
+        </g>
+        <g transform="translate(0, 140)">
+          <rect width="1312" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" font-weight="600" fill="#0A0A0A">Input</text>
+          </g>
+          <g transform="translate(136, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">—</text>
+          </g>
+          <g transform="translate(1052, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">size: default</text>
+          </g>
+        </g>
+        <g transform="translate(0, 175)">
+          <rect width="1312" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" font-weight="600" fill="#0A0A0A">Tabs</text>
+          </g>
+          <g transform="translate(136, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">default · line</text>
+          </g>
+          <g transform="translate(1052, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">size: —</text>
+          </g>
+        </g>
+        <g transform="translate(0, 210)">
+          <rect width="1312" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" font-weight="600" fill="#0A0A0A">Toggle</text>
+          </g>
+          <g transform="translate(136, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">default · outline</text>
+          </g>
+          <g transform="translate(1052, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">size: default · sm · lg</text>
+          </g>
+        </g>
+        <g transform="translate(0, 245)">
+          <rect width="1312" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" font-weight="600" fill="#0A0A0A">Field</text>
+          </g>
+          <g transform="translate(136, 10)">
+            <text x="0" y="12" font-family="Inter" font-size="12" fill="#707070">—</text>
+          </g>
+          <g transform="translate(1052, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#707070">size: default</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(64, 5539)">
+      <rect width="1312" height="355" rx="16" ry="16" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+      <g transform="translate(32, 32)">
+        <g>
+          <text x="0" y="24" font-family="Inter" font-size="24" font-weight="600" fill="#0A0A0A" letter-spacing="-0.24">9 · Token reconciliation</text>
+        </g>
+        <g transform="translate(0, 36)">
+          <text x="0" y="14" font-family="Inter" font-size="14" fill="#707070">docs/design-system and generarunqr-web/app/globals.css disagree. This prototype follows the documented system. These are the exact deltas a developer must resolve.</text>
+        </g>
+      </g>
+      <g transform="translate(32, 106)">
+        <rect width="1248" height="217" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+        <g>
+          <g transform="translate(0, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070">TOKEN</text>
+          </g>
+          <g transform="translate(206, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070">GLOBALS.CSS TODAY</text>
+          </g>
+          <g transform="translate(482, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070">DOCUMENTED</text>
+          </g>
+          <g transform="translate(698, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" font-weight="600" fill="#707070">RESOLUTION</text>
+          </g>
+        </g>
+        <g transform="translate(0, 33)">
+          <rect width="1248" height="33" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">--radius-lg</text>
+          </g>
+          <g transform="translate(206, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">10px (computed from --radius 0.625rem)</text>
+          </g>
+          <g transform="translate(482, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#0A0A0A">8px (pinned, documented)</text>
+          </g>
+          <g transform="translate(698, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Prototype uses 8 px. Pin the scale in globals.css to 4/6/8/12/16.</text>
+          </g>
+        </g>
+        <g transform="translate(0, 66)">
+          <rect width="1248" height="46" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">--font-sans</text>
+          </g>
+          <g transform="translate(206, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">unresolved — maps to itself; layout.tsx defines --font-geist-sans</text>
+          </g>
+          <g transform="translate(482, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#0A0A0A">Inter Variable</text>
+          </g>
+          <g transform="translate(698, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Prototype uses Inter. Point --font-sans at the Inter variable.</text>
+          </g>
+        </g>
+        <g transform="translate(0, 112)">
+          <rect width="1248" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">text-display-* … text-code</text>
+          </g>
+          <g transform="translate(206, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">absent from globals.css</text>
+          </g>
+          <g transform="translate(482, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#0A0A0A">17 tokens documented</text>
+          </g>
+          <g transform="translate(698, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Prototype uses the documented scale. Generate the @theme utilities.</text>
+          </g>
+        </g>
+        <g transform="translate(0, 147)">
+          <rect width="1248" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">shadow-elevation-1..3 / --ease-*</text>
+          </g>
+          <g transform="translate(206, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">absent from globals.css</text>
+          </g>
+          <g transform="translate(482, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#0A0A0A">documented</text>
+          </g>
+          <g transform="translate(698, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Prototype uses the documented recipes.</text>
+          </g>
+        </g>
+        <g transform="translate(0, 182)">
+          <rect width="1248" height="35" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+          <g transform="translate(0, 10)">
+            <text x="0" y="11" font-family="JetBrains Mono" font-size="11" fill="#0A0A0A">--muted-foreground (light)</text>
+          </g>
+          <g transform="translate(206, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">#737373</text>
+          </g>
+          <g transform="translate(482, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#0A0A0A">#707070</text>
+          </g>
+          <g transform="translate(698, 10)">
+            <text x="0" y="11" font-family="Inter" font-size="11" fill="#707070">Contrast fix for AA on muted. Prototype uses #707070.</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
