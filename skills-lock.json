@@ -7,6 +7,20 @@
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github"
     },
+    "documentation-and-adrs": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "893023c3ae9f2092950fdf39344a43bfb245f86018af312c86b0db0d8878762d",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "github-issues": {
+      "commit": "1db13942ffcb54ad2ebe87ce36d0683a898050e1",
+      "computedHash": "2f264ec8b6728b145806031d0e98c3d6e076684bce64ca596be8e82d5495814a",
+      "skillPath": "skills/github-issues/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
     "javascript-testing-patterns": {
       "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
       "computedHash": "df9a91c014dd91ee65d7008cd23929cbe4b9e2087d67cdb31ebd0ab3831134af",
@@ -33,6 +47,13 @@
       "computedHash": "9eac22c1fb349440952c2fd8a21ba0e30485f07ecbdf89807d50de05bea0e3d5",
       "skillPath": "skills/openpencil-design/SKILL.md",
       "source": "ZSeven-W/openpencil-skill",
+      "sourceType": "github"
+    },
+    "prd": {
+      "commit": "230ca89f0670b8a598e2f7509236498704e4830c",
+      "computedHash": "424b3e518d548708e4a2d3124ab9b7b57c0f0d9261bef6e7c91ad4dd7c9e0840",
+      "skillPath": "skills/prd/SKILL.md",
+      "source": "github/awesome-copilot",
       "sourceType": "github"
     },
     "shadcn": {
