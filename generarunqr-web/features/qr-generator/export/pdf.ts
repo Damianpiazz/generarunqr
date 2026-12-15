@@ -1,21 +1,20 @@
 /**
- * GenerarUnQR - Exportador PDF (stub implementation for build compatibility)
- * Simplified version for build compatibility
+ * GenerarUnQR - Exportador PDF vectorial
+ * Usa jspdf + svg2pdf.js para insertar el SVG canónico como vectores
  */
 
+import { jsPDF } from 'jspdf'
+import { svg2pdf } from 'svg2pdf.js'
 import type { ExportResult, QrContent, QrStyle, PdfSizeMm } from '../domain'
 import { generateFilename } from '../domain'
 import { qrCodeStylingRenderer } from '../render'
 
-/**
- * Exporta el QR a PDF (stub implementation)
- */
 export async function exportPdf(
   content: QrContent,
   style: QrStyle,
   sizeMm: PdfSizeMm
 ): Promise<ExportResult> {
-  // Generate SVG first
+  // 1. Generar el SVG canónico
   const svgString = await qrCodeStylingRenderer.renderSvg({
     content,
     style,
@@ -23,10 +22,7 @@ export async function exportPdf(
     targetSizePx: 512,
   })
 
-  // Create a simple PDF using jsPDF (stub)
-  // In real implementation, this would use jspdf + svg2pdf.js
-  const { jsPDF } = await import('jspdf')
-
+  // 2. Crear PDF A4 con jsPDF (unidad mm)
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -39,18 +35,25 @@ export async function exportPdf(
   const x = (pageWidth - sizeMm) / 2
   const y = (pageHeight - sizeMm) / 2
 
-  // Add SVG as image (simplified - real implementation would use svg2pdf.js)
-  // For now, we'll add a placeholder rectangle
-  doc.setFillColor(255, 255, 255)
-  doc.rect(x, y, sizeMm, sizeMm, 'F')
-  doc.setDrawColor(0, 0, 0)
-  doc.rect(x, y, sizeMm, sizeMm, 'S')
+  // 3. Insertar SVG como vectores usando svg2pdf.js
+  const parser = new DOMParser()
+  const svgDoc = parser.parseFromString(svgString, 'image/svg+xml')
+  const svgElement = svgDoc.documentElement
 
-  // Add text label
-  doc.setFontSize(8)
-  doc.setTextColor(100, 100, 100)
-  doc.text(`QR Code - ${sizeMm}mm`, x, y - 2)
+  if (!svgElement.hasAttribute('viewBox')) {
+    svgElement.setAttribute('viewBox', `0 0 ${sizeMm} ${sizeMm}`)
+  }
+  svgElement.setAttribute('width', `${sizeMm}mm`)
+  svgElement.setAttribute('height', `${sizeMm}mm`)
 
+  await svg2pdf(svgElement, doc, {
+    x,
+    y,
+    width: sizeMm,
+    height: sizeMm,
+  })
+
+  // 4. Generar blob y filename
   const pdfBlob = doc.output('blob')
   const filename = generateFilename(content.type, 'pdf')
 
@@ -69,6 +72,26 @@ export async function checkPdfLegibility(
   style: QrStyle,
   sizeMm: PdfSizeMm
 ): Promise<{ ok: boolean; warning?: string }> {
-  // Stub implementation
+  const svgString = await qrCodeStylingRenderer.renderSvg({
+    content,
+    style,
+    errorCorrection: style.logo ? 'H' : 'M',
+    targetSizePx: 512,
+  })
+
+  const parser = new DOMParser()
+  const svgDoc = parser.parseFromString(svgString, 'image/svg+xml')
+  const rects = svgDoc.querySelectorAll('rect[fill="' + style.foreground + '"]')
+
+  // Estimación conservadora: v40 = 177 módulos, módulo mínimo ~0.3mm para impresión
+  const moduleSizeMm = sizeMm / 177 * 2
+
+  if (moduleSizeMm < 0.3) {
+    return {
+      ok: true,
+      warning: `Tamaño ${sizeMm}mm puede ser difícil de escanear. Módulo estimado: ${moduleSizeMm.toFixed(2)}mm (mín. recomendado 0.3mm)`,
+    }
+  }
+
   return { ok: true }
 }
