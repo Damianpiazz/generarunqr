@@ -5,34 +5,54 @@
 
 'use client'
 
-import { useEffect, useCallback, useRef } from 'react'
+import { useEffect, useCallback, useRef, useState } from 'react'
+import { ArrowRightIcon } from 'lucide-react'
 import { GeneratorProvider, useGeneratorState, useGeneratorDispatch } from '../state'
 import { QrTypeSelector } from '@/components/layout/qr-type-selector'
+import { Button } from '@/components/ui/button'
 import { QrForm } from './forms/qr-form'
 import { StylePanel } from './style-panel'
 import { PreviewPanel } from './preview-panel'
 import { DownloadBar } from './download-bar'
-import { StatusRegion } from './status-region'
-import { cn } from '@/lib/utils'
 import { exportSvg, exportPng, exportPdf, downloadWithRetry, checkPdfLegibility } from '../export'
-import { validateAndProcessLogo, getMaxLogoSize } from '../domain'
+import { validateAndProcessLogo } from '../domain'
+import { analytics } from '../analytics'
 import type { QrType, QrInput, QrContent, QrStyle, ExportFormat, PngSizePx, PdfSizeMm } from '../domain'
 import { schemasByType } from '../domain'
 import { measureQrCapacity } from '../domain'
 import { validateContrast } from '../domain'
-import { defaultQrStyle } from '../domain'
 
-// Componente interno que tiene acceso al context
+const defaultDrafts: Record<QrType, QrInput> = {
+  url: { type: 'url', url: '' },
+  wifi: { type: 'wifi', ssid: '', security: 'WPA', password: '', hidden: false },
+  whatsapp: { type: 'whatsapp', phone: '', message: '' },
+  phone: { type: 'phone', phone: '' },
+  text: { type: 'text', text: '' },
+  email: { type: 'email', to: '', subject: '', body: '' },
+  vcard: { type: 'vcard', firstName: '', lastName: '', phone: '', email: '', organization: '', jobTitle: '', website: '', address: '' },
+}
+
 function QrGeneratorInner() {
   const state = useGeneratorState()
   const dispatch = useGeneratorDispatch()
   const debounceRef = useRef<NodeJS.Timeout | null>(null)
-  const renderVersionRef = useRef(0)
+  const [showStyle, setShowStyle] = useState(false)
+  const [touchedFields, setTouchedFields] = useState<Set<string>>(new Set())
+  const [submitted, setSubmitted] = useState(false)
 
-  // Obtener borrador activo
   const activeDraft = state.drafts[state.activeType]
 
-  // Validar y generar QR cuando cambien los datos o el estilo
+  useEffect(() => {
+    if (!state.drafts[state.activeType]) {
+      dispatch({ type: 'REPLACE_DRAFT', payload: { type: state.activeType, data: defaultDrafts[state.activeType] } })
+    }
+    // Reset touched fields when type changes - defer to avoid cascading renders
+    setTimeout(() => {
+      setTouchedFields(new Set())
+      setSubmitted(false)
+    }, 0)
+  }, [state.activeType, state.drafts, dispatch])
+
   const generateQr = useCallback(async () => {
     if (!activeDraft) return
 
@@ -40,7 +60,6 @@ function QrGeneratorInner() {
     const result = schema.safeParse(activeDraft)
 
     if (!result.success) {
-      // Errores de validación de campos
       const fieldErrors = result.error.issues.map((issue) => ({
         field: issue.path.join('.'),
         code: issue.code,
@@ -54,7 +73,6 @@ function QrGeneratorInner() {
       return
     }
 
-    // Datos válidos - construir payload
     const { buildUrlPayload, buildWifiPayload, buildWhatsappPayload, buildPhonePayload, buildTextPayload, buildEmailPayload, buildVcardPayload } = await import('../domain')
 
     let content: QrContent
@@ -94,7 +112,6 @@ function QrGeneratorInner() {
       return
     }
 
-    // Verificar capacidad
     const errorCorrection = state.style.logo ? 'H' : 'M'
     try {
       await measureQrCapacity(content, errorCorrection)
@@ -115,7 +132,6 @@ function QrGeneratorInner() {
       throw error
     }
 
-    // Validar contraste
     const contrast = validateContrast(state.style.foreground, state.style.background)
     if (contrast.blocksDownload) {
       dispatch({
@@ -131,7 +147,6 @@ function QrGeneratorInner() {
       return
     }
 
-    // Renderizar SVG
     const { qrCodeStylingRenderer } = await import('../render')
     const svg = await qrCodeStylingRenderer.renderSvg({
       content,
@@ -144,15 +159,14 @@ function QrGeneratorInner() {
       type: 'SET_PREVIEW',
       payload: { status: 'ready', content, svg, generatedAt: Date.now() },
     })
+    analytics.qrGenerated(state.activeType)
   }, [state.activeType, activeDraft, state.style, state.logo, dispatch])
 
-  // Debounce para regeneración
   useEffect(() => {
     if (debounceRef.current) {
       clearTimeout(debounceRef.current)
     }
 
-    // Mostrar estado incomplete si hay datos pero no está listo
     if (activeDraft && Object.keys(activeDraft).length > 0) {
       const schema = schemasByType[state.activeType]
       const result = schema.safeParse(activeDraft)
@@ -177,57 +191,63 @@ function QrGeneratorInner() {
     }
   }, [activeDraft, state.style, state.logo, generateQr, dispatch])
 
-  // Manejar cambio de tipo
   const handleTypeChange = (type: QrType) => {
     dispatch({ type: 'SET_ACTIVE_TYPE', payload: type })
+    analytics.qrTypeSelected(type)
   }
 
-  // Manejar actualización de campos
   const handleFieldChange = (field: string, value: string) => {
-    if (!activeDraft) return
+    const nextValue = field === 'hidden' ? value === 'true' : value
     dispatch({
       type: 'UPDATE_DRAFT',
-      payload: { type: state.activeType, data: { [field]: value } },
+      payload: { type: state.activeType, data: { type: state.activeType, [field]: nextValue } as Partial<QrInput> },
     })
   }
 
-  // Manejar actualización de estilo
-  const handleStyleChange = (styleUpdate: Partial<QrStyle>) => {
-    dispatch({ type: 'UPDATE_STYLE', payload: styleUpdate })
+  const handleFieldBlur = (field: string) => {
+    setTouchedFields((prev) => new Set(prev).add(field))
   }
 
-  // Manejar carga de logo
-  const handleLogoUpload = async (file: File) => {
-    // Obtener módulos del QR actual para validar área
-    let qrModuleCount = 25 // default
-    if (state.preview.status === 'ready') {
-      try {
-        const metrics = await measureQrCapacity(state.preview.content, state.style.logo ? 'H' : 'M')
-        qrModuleCount = metrics.moduleCount
-      } catch {
-        // usar default
-      }
-    }
+  const handleGenerateClick = () => {
+    setSubmitted(true)
+    generateQr()
+  }
 
-    const result = await validateAndProcessLogo(file, qrModuleCount)
+  const handleStyleChange = (styleUpdate: Partial<QrStyle>) => {
+    dispatch({ type: 'UPDATE_STYLE', payload: styleUpdate })
+    // Track customization type
+    if (styleUpdate.foreground || styleUpdate.background) {
+      analytics.qrCustomized('color', state.activeType)
+    } else if (styleUpdate.pattern) {
+      analytics.qrCustomized('pattern', state.activeType)
+    } else if (styleUpdate.corner) {
+      analytics.qrCustomized('corner', state.activeType)
+    } else if (styleUpdate.marginModules) {
+      analytics.qrCustomized('margin', state.activeType)
+    } else if (styleUpdate.presetId) {
+      analytics.qrCustomized('preset', state.activeType)
+    }
+  }
+
+  const handleLogoUpload = async (file: File) => {
+    const result = await validateAndProcessLogo(file)
 
     if (result.valid) {
       dispatch({ type: 'SET_LOGO', payload: result.asset })
+      analytics.logoUploaded(result.asset.kind, state.activeType)
     } else {
-      // El error se maneja en el componente de upload
       throw result.error
     }
   }
 
-  // Manejar eliminación de logo
   const handleLogoRemove = () => {
     dispatch({ type: 'REMOVE_LOGO' })
   }
 
-  // Manejar descarga
   const handleDownload = async (format: ExportFormat, size?: PngSizePx | PdfSizeMm) => {
     if (state.preview.status !== 'ready') return
 
+    analytics.downloadFormatSelected(format, state.activeType)
     dispatch({ type: 'START_EXPORT', payload: format })
 
     try {
@@ -244,78 +264,118 @@ function QrGeneratorInner() {
           if (size) {
             const legibility = await checkPdfLegibility(state.preview.content, state.style, size as PdfSizeMm)
             if (legibility.warning) {
-              console.warn(legibility.warning)
+              // Warning logged internally, not exposed to user console
             }
           }
           result = await exportPdf(state.preview.content, state.style, (size as PdfSizeMm) || 60)
           break
       }
 
-      await downloadWithRetry(() => Promise.resolve(result!))
+      const download = await downloadWithRetry(() => Promise.resolve(result!))
+      if (!download.success) {
+        throw new Error(download.error ?? 'Error al descargar')
+      }
       dispatch({ type: 'EXPORT_SUCCESS' })
+      analytics.qrDownloaded(format, state.activeType)
     } catch (error) {
       dispatch({ type: 'EXPORT_ERROR', payload: error instanceof Error ? error.message : 'Error al descargar' })
     }
   }
 
-  // Manejar reset de estilo
   const handleStyleReset = () => {
     dispatch({ type: 'RESET_STYLE' })
   }
 
-  return (
-    <div className="flex flex-col lg:flex-row gap-6">
-      {/* Panel izquierdo: Selector + Formulario + Personalización */}
-      <div className="flex-1 lg:w-1/2 space-y-6">
-        <section aria-labelledby="type-selector-heading" className="space-y-4">
-          <QrTypeSelector
-            selectedType={state.activeType}
-            onTypeChange={handleTypeChange}
-          />
-        </section>
+  const previewErrors = state.preview.status === 'invalid' ? state.preview.errors : undefined
 
-        <section aria-labelledby="form-heading" className="space-y-4">
+  return (
+    <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-5 lg:grid-cols-[minmax(0,760px)_488px] lg:justify-center lg:gap-8">
+      {/* Columna de configuración */}
+      <div className="flex min-w-0 flex-col gap-5">
+        <section className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-4 md:p-7">
+          <div className="flex items-center gap-3">
+            <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-secondary text-[11px] font-semibold text-foreground">
+              1
+            </span>
+            <h2 className="text-[15px] font-semibold text-foreground">Elige el tipo de QR</h2>
+          </div>
+
+          <QrTypeSelector selectedType={state.activeType} onTypeChange={handleTypeChange} />
+
+          <div className="h-px w-full bg-border" aria-hidden="true" />
+
+          <div className="flex items-center gap-3">
+            <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-secondary text-[11px] font-semibold text-foreground">
+              2
+            </span>
+            <h2 className="text-[15px] font-semibold text-foreground">Completa el contenido</h2>
+          </div>
+
           <QrForm
             type={state.activeType}
             data={activeDraft}
             onChange={handleFieldChange}
-            errors={state.preview.status === 'invalid' ? state.preview.errors : undefined}
+            onBlur={handleFieldBlur}
+            errors={previewErrors}
+            touchedFields={touchedFields}
+            submitted={submitted}
           />
+
+          <Button
+            type="button"
+            onClick={() => {
+              setShowStyle((value) => !value)
+              handleGenerateClick()
+            }}
+            aria-expanded={showStyle}
+            aria-controls="style-panel"
+            className="h-12 w-full gap-1.5 rounded-lg px-4 text-[15px] font-medium md:h-9 md:w-auto md:text-sm"
+          >
+            <span className="md:hidden">Generar y personalizar</span>
+            <span className="hidden md:inline">
+              {showStyle ? 'Ocultar personalización' : 'Personalizar diseño'}
+            </span>
+            <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+          </Button>
         </section>
 
-        <section aria-labelledby="style-heading" className="space-y-4">
-          <StylePanel
-            style={state.style}
-            logo={state.logo}
-            onStyleChange={handleStyleChange}
-            onLogoUpload={handleLogoUpload}
-            onLogoRemove={handleLogoRemove}
-            onReset={handleStyleReset}
-            contrastWarning={state.preview.status === 'ready' ? validateContrast(state.style.foreground, state.style.background) : null}
-          />
-        </section>
+        {showStyle && (
+          <section
+            id="style-panel"
+            aria-label="Personalizar diseño"
+            className="rounded-2xl border border-border bg-card p-4 md:p-7"
+          >
+            <StylePanel
+              style={state.style}
+              logo={state.logo}
+              onStyleChange={handleStyleChange}
+              onLogoUpload={handleLogoUpload}
+              onLogoRemove={handleLogoRemove}
+              onReset={handleStyleReset}
+              contrastWarning={state.preview.status === 'ready' ? validateContrast(state.style.foreground, state.style.background) : null}
+            />
+          </section>
+        )}
       </div>
 
-      {/* Panel derecho: Vista previa + Descarga (sticky en desktop) */}
-      <div className="lg:w-1/2 lg:sticky lg:top-24 space-y-4">
-        <PreviewPanel
-          preview={state.preview}
-          activeType={state.activeType}
-        />
+      {/* Columna de vista previa y descarga */}
+      <div className="flex min-w-0 flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-20">
+          <PreviewPanel preview={state.preview} activeType={state.activeType} />
 
-        <DownloadBar
-          preview={state.preview}
-          exporting={state.exporting}
-          activeType={state.activeType}
-          contrastValid={state.preview.status === 'ready' ? validateContrast(state.style.foreground, state.style.background).passesAA : false}
-          onDownload={handleDownload}
-        />
+          <DownloadBar
+            preview={state.preview}
+            exporting={state.exporting}
+            activeType={state.activeType}
+            contrastValid={state.preview.status === 'ready' ? validateContrast(state.style.foreground, state.style.background).passesAA : false}
+            onDownload={handleDownload}
+          />
+        </div>
       </div>
     </div>
   )
 }
 
-// Componente wrapper que provee el context
 export function QrGenerator() {
   return (
     <GeneratorProvider>
