@@ -1,84 +1,167 @@
 /**
- * GenerarUnQR - Adaptador de qr-code-styling (stub implementation for build compatibility)
- * Simplified version for build compatibility
+ * GenerarUnQR - Adaptador real de qr-code-styling
+ * Implementa QrRenderer usando qr-code-styling@1.9.2
  */
 
+import QRCodeStyling from 'qr-code-styling'
+import qrcode from 'qrcode-generator'
 import type { QrRenderer, QrRenderOptions, QrMetrics, QrContent, QrStyle, ErrorCorrectionLevel } from '../domain'
 
-/**
- * Stub implementation of QrRenderer for build compatibility
- * Real implementation would use qr-code-styling library
- */
-export const qrCodeStylingRenderer: QrRenderer = {
-  measure(content: QrContent, errorCorrection: ErrorCorrectionLevel): QrMetrics {
-    // Stub implementation - returns approximate values
-    const payloadLength = content.payload.length
-    const estimatedModules = Math.min(177, Math.max(21, Math.ceil(payloadLength / 3) + 20))
-    const version = Math.min(40, Math.ceil((estimatedModules - 17) / 4))
+// Tipos válidos para qr-code-styling
+type DotType = 'square' | 'dots' | 'rounded' | 'classy' | 'classy-rounded' | 'extra-rounded'
+type CornerSquareType = 'square' | 'extra-rounded' | 'dot'
+type CornerDotType = 'square' | 'dot'
+
+function mapDotType(pattern: QrStyle['pattern']): DotType {
+  switch (pattern) {
+    case 'square': return 'square'
+    case 'rounded': return 'rounded'
+    case 'dots': return 'dots'
+    case 'smooth': return 'classy-rounded'
+    default: return 'square'
+  }
+}
+
+function mapCornerSquareType(corner: QrStyle['corner']): CornerSquareType {
+  switch (corner) {
+    case 'square': return 'square'
+    case 'rounded': return 'extra-rounded'
+    case 'circle': return 'dot'
+    default: return 'square'
+  }
+}
+
+function mapCornerDotType(corner: QrStyle['corner']): CornerDotType {
+  switch (corner) {
+    case 'square': return 'square'
+    case 'rounded': return 'dot'
+    case 'circle': return 'dot'
+    default: return 'square'
+  }
+}
+
+function mapStyleToOptions(style: QrStyle) {
+  const options: Record<string, unknown> = {
+    dotsOptions: {
+      type: mapDotType(style.pattern),
+      color: style.foreground,
+    },
+    cornersSquareOptions: {
+      type: mapCornerSquareType(style.corner),
+      color: style.foreground,
+    },
+    cornersDotOptions: {
+      type: mapCornerDotType(style.corner),
+      color: style.foreground,
+    },
+    backgroundOptions: {
+      color: style.background,
+    },
+  }
+
+  if (style.logo) {
+    options.image = style.logo.dataUrl
+    options.imageOptions = {
+      crossOrigin: 'anonymous',
+      margin: 4,
+      imageSize: 0.2,
+      hideBackgroundDots: true,
+      imagePadding: 4,
+    }
+  }
+
+  return options
+}
+
+function calculateModules(payload: string, errorCorrection: ErrorCorrectionLevel): QrMetrics {
+  try {
+    const qr = qrcode(0, errorCorrection === 'H' ? 'H' : 'M')
+    qr.addData(payload)
+    qr.make()
+
+    const moduleCount = qr.getModuleCount()
+    const version = Math.max(1, Math.ceil((moduleCount - 17) / 4))
 
     return {
-      moduleCount: estimatedModules,
-      version: Math.max(1, version),
+      moduleCount,
+      version: Math.min(40, version),
       marginPx: 0,
     }
+  } catch (error) {
+    // Payload too long for QR code (version > 40)
+    // Return max values to indicate overflow
+    return {
+      moduleCount: 177, // Max modules for version 40
+      version: 41, // Indicate overflow
+      marginPx: 0,
+    }
+  }
+}
+
+function calculateMarginPx(targetSizePx: number, moduleCount: number, marginModules: number): number {
+  return Math.round((marginModules * targetSizePx) / (moduleCount + 2 * marginModules))
+}
+
+export const qrCodeStylingRenderer: QrRenderer = {
+  measure(content: QrContent, errorCorrection: ErrorCorrectionLevel): QrMetrics {
+    return calculateModules(content.payload, errorCorrection)
   },
 
   async renderSvg(options: QrRenderOptions): Promise<string> {
-    // Stub implementation - returns a simple SVG placeholder
-    const { content, style, targetSizePx } = options
-    const size = targetSizePx
-    const moduleCount = 25 // placeholder
-    const moduleSize = size / moduleCount
+    const { content, style, errorCorrection, targetSizePx } = options
 
-    let svg = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">`
-    svg += `<rect width="${size}" height="${size}" fill="${style.background}"/>`
+    const metrics = calculateModules(content.payload, errorCorrection)
+    const marginPx = calculateMarginPx(targetSizePx, metrics.moduleCount, style.marginModules)
 
-    // Draw a simple placeholder QR pattern
-    for (let row = 0; row < moduleCount; row++) {
-      for (let col = 0; col < moduleCount; col++) {
-        // Simple pattern - draw every 3rd module
-        if ((row + col) % 3 === 0) {
-          const x = col * moduleSize
-          const y = row * moduleSize
-          svg += `<rect x="${x}" y="${y}" width="${moduleSize}" height="${moduleSize}" fill="${style.foreground}"/>`
-        }
-      }
+    const qrCode = new QRCodeStyling({
+      ...mapStyleToOptions(style),
+      width: targetSizePx,
+      height: targetSizePx,
+      margin: marginPx,
+      data: content.payload,
+      qrOptions: {
+        errorCorrectionLevel: errorCorrection,
+      },
+      type: 'svg',
+    })
+
+    const result = await qrCode.getRawData('svg')
+    if (typeof result === 'string') return result
+    if (result instanceof Blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(reader.result as string)
+        reader.onerror = () => reject(new Error('Error al leer SVG'))
+        reader.readAsText(result)
+      })
     }
-
-    svg += '</svg>'
-    return svg
+    throw new Error('Formato de respuesta inesperado del renderizador SVG')
   },
 
   async renderPng(options: QrRenderOptions): Promise<Blob> {
-    // Stub implementation - returns a simple PNG placeholder
-    const svg = await this.renderSvg(options)
-    // Convert SVG to PNG via canvas (stub)
-    const canvas = document.createElement('canvas')
-    const ctx = canvas.getContext('2d')!
-    const size = options.targetSizePx
-    canvas.width = size
-    canvas.height = size
+    const { content, style, errorCorrection, targetSizePx } = options
 
-    // Draw background
-    ctx.fillStyle = options.style.background
-    ctx.fillRect(0, 0, size, size)
+    const metrics = calculateModules(content.payload, errorCorrection)
+    const marginPx = calculateMarginPx(targetSizePx, metrics.moduleCount, style.marginModules)
 
-    // Draw simple pattern
-    ctx.fillStyle = options.style.foreground
-    const moduleCount = 25
-    const moduleSize = size / moduleCount
-    for (let row = 0; row < moduleCount; row++) {
-      for (let col = 0; col < moduleCount; col++) {
-        if ((row + col) % 3 === 0) {
-          ctx.fillRect(col * moduleSize, row * moduleSize, moduleSize, moduleSize)
-        }
-      }
-    }
-
-    return new Promise((resolve) => {
-      canvas.toBlob((blob) => {
-        resolve(blob || new Blob())
-      }, 'image/png')
+    const qrCode = new QRCodeStyling({
+      ...mapStyleToOptions(style),
+      width: targetSizePx,
+      height: targetSizePx,
+      margin: marginPx,
+      data: content.payload,
+      qrOptions: {
+        errorCorrectionLevel: errorCorrection,
+      },
+      type: 'canvas',
     })
+
+    const result = await qrCode.getRawData('png')
+    if (result instanceof Blob) return result
+    if (typeof result === 'string') {
+      const response = await fetch(result)
+      return response.blob()
+    }
+    throw new Error('Formato de respuesta inesperado del renderizador PNG')
   },
 }
