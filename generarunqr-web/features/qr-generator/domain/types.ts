@@ -153,9 +153,9 @@ export type PreviewState =
 /** Formatos de exportación */
 export type ExportFormat = 'png' | 'svg' | 'pdf'
 
-export type PngSizePx = 512 | 1024 | 2048
+export type PngSizePx = 256 | 512 | 1024 | 2048 | 4096
 /** Ancho total del símbolo incluida la zona de silencio; se dibuja cuadrado y centrado en A4. */
-export type PdfSizeMm = 40 | 60 | 100
+export type PdfSizeMm = 20 | 40 | 60 | 100 | 150
 
 export type ExportRequest =
   | { format: 'png'; sizePx: PngSizePx; content: QrContent; style: QrStyle }

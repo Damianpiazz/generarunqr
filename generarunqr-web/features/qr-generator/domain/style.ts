@@ -47,8 +47,8 @@ export const colorPresets: Record<PresetId, { foreground: HexColor; background: 
     name: 'Clásico',
   },
   'inverted-safe': {
-    foreground: '#fafafa',
-    background: '#171717',
+    foreground: '#334155',
+    background: '#f8fafc',
     name: 'Invertido seguro',
   },
   'brand-blue': {
@@ -106,8 +106,8 @@ export function removePreset(style: QrStyle): QrStyle {
 }
 
 // Tamaños de exportación
-export const pngSizes = [512, 1024, 2048] as const
-export const pdfSizes = [40, 60, 100] as const
+export const pngSizes = [256, 512, 1024, 2048, 4096] as const
+export const pdfSizes = [20, 40, 60, 100, 150] as const
 
 export const defaultPngSize = 1024
 export const defaultPdfSize = 60

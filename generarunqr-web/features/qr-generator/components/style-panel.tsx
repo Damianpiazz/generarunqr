@@ -5,11 +5,11 @@
 
 'use client'
 
-import { useId, useState, useRef } from 'react'
+import { useEffect, useId, useState, useRef } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
@@ -17,22 +17,58 @@ import { Separator } from '@/components/ui/separator'
 import {
   Field,
   FieldLabel,
-  FieldDescription,
   FieldError,
   FieldGroup,
 } from '@/components/ui/field'
-import { validateAndProcessLogo, getMaxLogoSize } from '@/features/qr-generator/domain'
 import type { QrStyle, HexColor, ModulePattern, CornerStyle, MarginModules } from '@/features/qr-generator/domain'
 import { modulePatterns, modulePatternLabels, cornerStyles, cornerStyleLabels, marginOptions, colorPresets, presetIds, defaultQrStyle } from '@/features/qr-generator/domain'
 import { validateContrast, type ContrastResult } from '@/features/qr-generator/domain'
-import {
-  PaletteIcon,
-  SquareIcon,
-  CircleIcon,
-  ImageIcon,
-  RotateCcwIcon,
-  AlertTriangleIcon,
-} from 'lucide-react'
+import { ImageIcon, RotateCcwIcon, AlertTriangleIcon } from 'lucide-react'
+
+function StyleOptionPreview({
+  pattern,
+  corner,
+  foreground,
+  background,
+}: {
+  pattern: ModulePattern
+  corner: CornerStyle
+  foreground: HexColor
+  background: HexColor
+}) {
+  const key = `${pattern}|${corner}|${foreground}|${background}`
+  const [result, setResult] = useState<{ key: string; src: string } | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    import('../render')
+      .then(({ qrCodeStylingRenderer }) =>
+        qrCodeStylingRenderer.renderSvg({
+          content: { type: 'text', payload: 'https://ejemplo.com' },
+          style: { ...defaultQrStyle, foreground, background, pattern, corner, logo: null },
+          errorCorrection: 'M',
+          targetSizePx: 96,
+        })
+      )
+      .then((svg) => {
+        if (!cancelled) {
+          setResult({ key, src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}` })
+        }
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [key, pattern, corner, foreground, background])
+
+  const src = result?.key === key ? result.src : null
+
+  return src ? (
+    <img src={src} alt="" className="h-14 w-14" aria-hidden="true" />
+  ) : (
+    <Skeleton className="h-14 w-14 rounded-md" />
+  )
+}
 
 interface StylePanelProps {
   style: QrStyle
@@ -55,20 +91,14 @@ export function StylePanel({
 }: StylePanelProps) {
   const foregroundId = useId()
   const backgroundId = useId()
+  const marginId = useId()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const [logoError, setLogoError] = useState<{ code: string; message: string } | null>(null)
 
   const handleColorChange = (field: 'foreground' | 'background', value: string) => {
     if (/^#[0-9a-fA-F]{6}$/.test(value)) {
       onStyleChange({ [field]: value as HexColor })
     }
-  }
-
-  const handlePatternChange = (pattern: ModulePattern | null) => {
-    if (pattern) onStyleChange({ pattern })
-  }
-
-  const handleCornerChange = (corner: CornerStyle | null) => {
-    if (corner) onStyleChange({ corner })
   }
 
   const handleMarginChange = (margin: MarginModules) => {
@@ -89,10 +119,15 @@ export function StylePanel({
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (file) {
+      setLogoError(null)
       try {
         await onLogoUpload(file)
       } catch (error) {
-        console.error('Logo upload error:', error)
+        if (error && typeof error === 'object' && 'code' in error && 'message' in error) {
+          setLogoError(error as { code: string; message: string })
+        } else {
+          setLogoError({ code: 'UNKNOWN', message: 'Error al subir el logotipo' })
+        }
       }
       event.target.value = ''
     }
@@ -119,19 +154,26 @@ export function StylePanel({
 
     const file = event.dataTransfer.files[0]
     if (file) {
+      setLogoError(null)
       try {
         await onLogoUpload(file)
       } catch (error) {
-        console.error('Logo upload error:', error)
+        if (error && typeof error === 'object' && 'code' in error && 'message' in error) {
+          setLogoError(error as { code: string; message: string })
+        } else {
+          setLogoError({ code: 'UNKNOWN', message: 'Error al subir el logotipo' })
+        }
       }
     }
   }
 
   const handleLogoRemoveClick = () => {
+    setLogoError(null)
     onLogoRemove()
   }
 
   const handleResetClick = () => {
+    setLogoError(null)
     onReset()
   }
 
@@ -181,10 +223,7 @@ export function StylePanel({
       <Separator />
 
       <section className="space-y-4">
-        <h4 className="text-label-lg font-medium text-foreground flex items-center gap-2">
-          <PaletteIcon className="h-4 w-4" aria-hidden="true" />
-          Colores
-        </h4>
+        <h4 className="text-label-lg font-medium text-foreground">Colores</h4>
 
         <div className="space-y-2">
           <div className="flex items-center gap-2 flex-wrap" role="group" aria-label="Presets de color">
@@ -237,7 +276,7 @@ export function StylePanel({
                 pattern="#[0-9a-fA-F]{6}"
                 className="w-28 font-mono text-sm"
                 aria-invalid={!!contrastWarning?.blocksDownload}
-                aria-describedby={!!contrastWarning?.blocksDownload ? `${foregroundId}-error` : `${foregroundId}-help`}
+                aria-describedby={!!contrastWarning?.blocksDownload ? `${foregroundId}-error` : undefined}
               />
               <input
                 type="color"
@@ -252,7 +291,6 @@ export function StylePanel({
                 Contraste insuficiente ({contrastWarning.ratio.toFixed(1)}:1). Ajusta los colores.
               </FieldError>
             )}
-            <FieldDescription id={`${foregroundId}-help`}>Formato #RRGGBB. También puedes usar el selector visual.</FieldDescription>
           </Field>
 
           <Field data-invalid={!!contrastWarning?.blocksDownload}>
@@ -268,7 +306,7 @@ export function StylePanel({
                 pattern="#[0-9a-fA-F]{6}"
                 className="w-28 font-mono text-sm"
                 aria-invalid={!!contrastWarning?.blocksDownload}
-                aria-describedby={!!contrastWarning?.blocksDownload ? `${backgroundId}-error` : `${backgroundId}-help`}
+                aria-describedby={!!contrastWarning?.blocksDownload ? `${backgroundId}-error` : undefined}
               />
               <input
                 type="color"
@@ -283,7 +321,6 @@ export function StylePanel({
                 Contraste insuficiente ({contrastWarning.ratio.toFixed(1)}:1). Ajusta los colores.
               </FieldError>
             )}
-            <FieldDescription id={`${backgroundId}-help`}>Formato #RRGGBB. También puedes usar el selector visual.</FieldDescription>
           </Field>
         </FieldGroup>
       </section>
@@ -291,50 +328,85 @@ export function StylePanel({
       <Separator />
 
       <section className="space-y-4">
-        <h4 className="text-label-lg font-medium text-foreground flex items-center gap-2">
-          <SquareIcon className="h-4 w-4" aria-hidden="true" />
-          Forma de los módulos
-        </h4>
+        <h4 className="text-label-lg font-medium text-foreground">Forma de los módulos</h4>
 
         <FieldGroup>
           <Field>
-            <FieldLabel>Patrón de módulos</FieldLabel>
-            <Select
-              value={style.pattern}
-              onValueChange={handlePatternChange}
+            <FieldLabel id={`${foregroundId}-pattern`}>Patrón de módulos</FieldLabel>
+            <div
+              className="grid grid-cols-4 gap-2"
+              role="radiogroup"
+              aria-labelledby={`${foregroundId}-pattern`}
             >
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {modulePatterns.map((pattern) => (
-                  <SelectItem key={pattern} value={pattern}>
-                    {modulePatternLabels[pattern]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <FieldDescription>Apariencia de los módulos de datos del QR.</FieldDescription>
+              {modulePatterns.map((pattern) => {
+                const isSelected = style.pattern === pattern
+                return (
+                  <button
+                    key={pattern}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => onStyleChange({ pattern })}
+                    className={cn(
+                      'flex flex-col items-center gap-2 rounded-lg border-2 bg-background p-2 transition-colors',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                      isSelected
+                        ? 'border-primary'
+                        : 'border-border hover:border-border-strong'
+                    )}
+                  >
+                    <StyleOptionPreview
+                      pattern={pattern}
+                      corner={style.corner}
+                      foreground={style.foreground}
+                      background={style.background}
+                    />
+                    <span className="text-xs text-foreground">
+                      {modulePatternLabels[pattern]}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
           </Field>
 
           <Field>
-            <FieldLabel>Estilo de esquinas</FieldLabel>
-            <Select
-              value={style.corner}
-              onValueChange={handleCornerChange}
+            <FieldLabel id={`${foregroundId}-corner`}>Estilo de esquinas</FieldLabel>
+            <div
+              className="grid grid-cols-3 gap-2"
+              role="radiogroup"
+              aria-labelledby={`${foregroundId}-corner`}
             >
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {cornerStyles.map((corner) => (
-                  <SelectItem key={corner} value={corner}>
-                    {cornerStyleLabels[corner]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <FieldDescription>Forma de los tres marcadores de posición (esquinas).</FieldDescription>
+              {cornerStyles.map((corner) => {
+                const isSelected = style.corner === corner
+                return (
+                  <button
+                    key={corner}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => onStyleChange({ corner })}
+                    className={cn(
+                      'flex flex-col items-center gap-2 rounded-lg border-2 bg-background p-2 transition-colors',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                      isSelected
+                        ? 'border-primary'
+                        : 'border-border hover:border-border-strong'
+                    )}
+                  >
+                    <StyleOptionPreview
+                      pattern={style.pattern}
+                      corner={corner}
+                      foreground={style.foreground}
+                      background={style.background}
+                    />
+                    <span className="text-xs text-foreground">
+                      {cornerStyleLabels[corner]}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
           </Field>
         </FieldGroup>
       </section>
@@ -345,7 +417,7 @@ export function StylePanel({
         <h4 className="text-label-lg font-medium text-foreground">Zona de silencio</h4>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor={useId()}>Módulos de margen</FieldLabel>
+            <FieldLabel htmlFor={marginId}>Margen</FieldLabel>
             <div className="flex items-center gap-4">
               <Slider
                 id="margin-slider"
@@ -357,11 +429,10 @@ export function StylePanel({
                 className="flex-1"
                 aria-valuetext={`${style.marginModules} módulos`}
               />
-              <div className="w-16 text-right text-sm font-mono text-muted-foreground">
-                {style.marginModules} módulos
+              <div className="w-8 text-right text-sm font-mono text-muted-foreground">
+                {style.marginModules}
               </div>
             </div>
-            <FieldDescription>Mínimo 4 módulos (estándar ISO). Valores mayores mejoran la legibilidad en impresiones pequeñas.</FieldDescription>
           </Field>
         </FieldGroup>
       </section>
@@ -369,10 +440,7 @@ export function StylePanel({
       <Separator />
 
       <section className="space-y-4">
-        <h4 className="text-label-lg font-medium text-foreground flex items-center gap-2">
-          <ImageIcon className="h-4 w-4" aria-hidden="true" />
-          Logotipo
-        </h4>
+        <h4 className="text-label-lg font-medium text-foreground">Logotipo</h4>
 
         {logo ? (
           <div className="space-y-3">
@@ -397,53 +465,64 @@ export function StylePanel({
                 Eliminar
               </Button>
             </div>
-            <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-sm text-primary">
-              <p className="font-medium">Corrección de errores: Nivel H (activado por logotipo)</p>
-              <p>El logotipo ocupa ≤ 20% del área del QR. Si el QR no se lee, reduce el tamaño del logotipo o quítalo.</p>
-            </div>
           </div>
         ) : (
-          <div
-            className={cn(
-              'relative rounded-lg border-2 p-6 text-center transition-colors',
-              'border-dashed',
-              isDragActive ? 'border-primary bg-primary/5' : 'border-border hover:border-border-strong'
-            )}
-            onDragOver={handleDragOver}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              onChange={handleFileChange}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              aria-label="Seleccionar archivo de logotipo"
-            />
-            <div className="relative flex flex-col items-center gap-3">
-              <ImageIcon className="h-12 w-12 text-muted-foreground" aria-hidden="true" />
-              <div>
-                <p className="text-label-lg font-medium text-foreground">Arrastra tu logotipo aquí</p>
-                <p className="text-sm text-muted-foreground">o haz clic para seleccionar</p>
+          <>
+            {logoError && (
+              <div
+                className="relative rounded-lg border-2 p-4 text-center transition-colors border-destructive/50 bg-destructive/5"
+                role="alert"
+              >
+                <div className="flex flex-col items-center gap-2">
+                  <div className="h-10 w-10 rounded-lg border border-destructive/20 bg-destructive/10 flex items-center justify-center">
+                    <ImageIcon className="h-5 w-5 text-destructive" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-destructive">
+                      {logoError.code === 'INVALID_TYPE' ? 'Formato no compatible' :
+                       logoError.code === 'FILE_TOO_LARGE' ? 'Archivo demasiado grande' :
+                       logoError.code === 'INVALID_SIGNATURE' ? 'Firma inválida' :
+                       logoError.code === 'DIMENSIONS_TOO_LARGE' ? 'Dimensiones excesivas' :
+                       logoError.code === 'DECODE_FAILED' ? 'No se pudo decodificar' :
+                       'Error al subir el logotipo'}
+                    </p>
+                    <p className="text-xs text-destructive/80 mt-0.5">{logoError.message}</p>
+                  </div>
+                </div>
               </div>
-              <p className="text-xs text-muted-foreground">
-                PNG, JPEG o WebP · Máx. 1 MB · Máx. 1024×1024 px · Área ≤ 20% del QR
-              </p>
+            )}
+            <div
+              className={cn(
+                'relative rounded-lg border-2 p-6 text-center transition-colors',
+                'border-dashed',
+                isDragActive ? 'border-primary bg-primary/5' : 'border-border hover:border-border-strong',
+                logoError ? 'border-destructive/50' : ''
+              )}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={handleFileChange}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                aria-label="Seleccionar archivo de logotipo"
+                aria-invalid={!!logoError}
+              />
+              <div className="relative flex flex-col items-center gap-3">
+                <ImageIcon className={cn('h-12 w-12', logoError ? 'text-destructive' : 'text-muted-foreground')} aria-hidden="true" />
+                <div>
+                  <p className="text-label-lg font-medium text-foreground">Arrastra tu logotipo aquí</p>
+                  <p className="text-sm text-muted-foreground">o haz clic para seleccionar</p>
+                </div>
+                <p className="text-xs text-muted-foreground">PNG, JPEG o WebP · se ajusta automáticamente al QR</p>
+              </div>
             </div>
-          </div>
+          </>
         )}
 
-        <FieldDescription>
-          El logotipo se centra y fuerza corrección de errores H. Se recodifica a PNG para seguridad.
-        </FieldDescription>
-      </section>
-
-      <Separator />
-
-      <section className="space-y-4">
-        <h4 className="text-label-lg font-medium text-foreground">Tamaño de exportación</h4>
-        <p className="text-sm text-muted-foreground">El tamaño se aplica al descargar. El SVG es vectorial y escalable.</p>
       </section>
     </div>
   )

@@ -6,8 +6,19 @@
 import { Header } from '@/components/layout/header'
 import { Hero } from '@/components/layout/hero'
 import { QrGenerator } from '@/features/qr-generator'
-import { AdSlot } from '@/components/ads'
 import { config } from '@/lib/config'
+import {
+  DownloadIcon,
+  FileDownIcon,
+  InfinityIcon,
+  ListChecksIcon,
+  MinusIcon,
+  PaletteIcon,
+  PencilLineIcon,
+  PlusIcon,
+  QrCodeIcon,
+  ShieldCheckIcon,
+} from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -31,69 +42,88 @@ export const metadata: Metadata = {
   },
 }
 
+function BrandMark({ className = 'size-7' }: { className?: string }) {
+  return (
+    <span className={`flex ${className} items-center justify-center rounded-md bg-primary`}>
+      <QrCodeIcon className="size-4 text-primary-foreground" aria-hidden="true" />
+    </span>
+  )
+}
+
 function HowItWorks() {
   const steps = [
     {
-      icon: (
-        <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path d="M9 11l3 3L22 4" />
-          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-        </svg>
-      ),
+      icon: ListChecksIcon,
+      number: '01',
       title: 'Elige el tipo',
-      description: 'Siete tipos: enlace, WiFi, WhatsApp, teléfono, texto, email y vCard.',
+      description:
+        'Enlace, WiFi, WhatsApp, teléfono, texto, email o vCard. Siete tipos, un mismo flujo.',
+      mobileDescription:
+        'Siete tipos: enlace, WiFi, WhatsApp, teléfono, texto, email y vCard.',
     },
     {
-      icon: (
-        <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path d="M15.88 5.11A1 1 0 0 1 17 4h3a1 1 0 0 1 1 1v3a1 1 0 0 1-.29.71l-9 9a1 1 0 0 1-.71.29H7a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3" />
-          <path d="M11 15.5l3 3 5-5" />
-        </svg>
-      ),
+      icon: PencilLineIcon,
+      number: '02',
       title: 'Completa los datos',
-      description: 'El formulario cambia según el tipo y valida mientras escribes.',
+      description:
+        'El formulario se adapta al tipo elegido y valida en tiempo real mientras escribes.',
+      mobileDescription: 'El formulario cambia según el tipo y valida mientras escribes.',
     },
     {
-      icon: (
-        <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path d="M9 11.25L9 2.25M15.75 11.25L15.75 14.25C15.75 15.08 15.08 15.75 14.25 15.75L3.75 15.75C2.92 15.75 2.25 15.08 2.25 14.25L2.25 11.25" />
-          <path d="M5.25 7.5L9 11.25L12.75 7.5" />
-        </svg>
-      ),
-      title: 'Descarga',
-      description: 'PNG para redes, SVG para imprenta, PDF listo para A4.',
+      icon: DownloadIcon,
+      number: '03',
+      title: 'Descarga y usa',
+      mobileTitle: 'Descarga',
+      description: 'PNG para redes, SVG para imprenta y PDF listo para imprimir en A4.',
+      mobileDescription: 'PNG para redes, SVG para imprenta, PDF listo para A4.',
     },
   ]
 
   return (
-    <section id="como-funciona" className="py-16 md:py-24 bg-muted/30">
-      <div className="mx-auto max-w-[1312px] px-6">
-        <header className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-label-md font-medium text-primary mb-2">Cómo funciona</p>
-          <h2 className="text-display-md font-semibold tracking-tight text-foreground mb-4">
+    <section
+      id="como-funciona"
+      className="bg-background px-4 py-9 md:px-10 md:py-24 xl:px-20"
+    >
+      <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-8 md:gap-10">
+        <header className="flex flex-col items-center gap-3 text-center">
+          <p className="text-overline text-muted-foreground">Cómo funciona</p>
+          <h2 className="text-[24px] leading-7 font-semibold tracking-[-0.24px] text-foreground md:text-[30px] md:leading-[34px] md:tracking-[-0.3px] xl:text-display-md xl:tracking-[-0.6px]">
             Tres pasos, sin fricción
           </h2>
-          <p className="text-body-lg text-muted-foreground">
-            Genera tu código QR en segundos sin registrarte ni instalar nada.
+          <p className="hidden max-w-[620px] text-body-lg text-muted-foreground md:block">
+            Nada de cuentas ni asistentes. El generador hace una cosa y la hace bien.
           </p>
         </header>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {steps.map((step, index) => (
-            <article
-              key={step.title}
-              className="group relative p-6 rounded-2xl bg-card border border-border hover:border-border-strong transition-colors"
-            >
-              <div className="absolute -top-3 -right-3 text-6xl font-bold text-muted/10 group-hover:text-muted/20 transition-colors">
-                {index + 1}
-              </div>
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 mb-4 group-hover:bg-primary/20 transition-colors">
-                <span className="h-6 w-6 text-primary">{step.icon}</span>
-              </div>
-              <h3 className="text-heading-sm font-semibold text-foreground mb-2">{step.title}</h3>
-              <p className="text-body-md text-muted-foreground">{step.description}</p>
-            </article>
-          ))}
+        <div className="grid w-full grid-cols-1 gap-2.5 md:grid-cols-3 md:gap-5">
+          {steps.map((step) => {
+            const Icon = step.icon
+            return (
+              <article
+                key={step.title}
+                className="flex flex-row items-start gap-3 rounded-xl border border-border bg-card p-4 md:flex-col md:gap-3.5 md:rounded-2xl md:p-6"
+              >
+                <div className="flex w-full items-center justify-between">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary md:size-10 md:rounded-xl">
+                    <Icon className="size-[18px] text-foreground md:size-5" aria-hidden="true" />
+                  </span>
+                  <span className="hidden font-mono text-label-md font-semibold text-muted-foreground md:inline">
+                    {step.number}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1 md:gap-1.5">
+                  <h3 className="text-sm font-semibold text-foreground md:text-[17px]">
+                    <span className="md:hidden">{step.mobileTitle ?? step.title}</span>
+                    <span className="hidden md:inline">{step.title}</span>
+                  </h3>
+                  <p className="text-xs leading-4 text-muted-foreground md:text-body-md">
+                    <span className="md:hidden">{step.mobileDescription}</span>
+                    <span className="hidden md:inline">{step.description}</span>
+                  </p>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
@@ -103,91 +133,64 @@ function HowItWorks() {
 function Benefits() {
   const benefits = [
     {
-      icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-      ),
-      title: 'Sin registro',
-      description: 'Genera y descarga códigos QR sin crear cuenta ni dar datos personales.',
+      icon: InfinityIcon,
+      title: 'Sin caducidad',
+      description:
+        'Tus códigos funcionan para siempre, sin límite de escaneos ni suscripción.',
     },
     {
-      icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
-          <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-          <path d="M9 9h.01M15 9h.01" />
-        </svg>
-      ),
-      title: 'Sin marca de agua',
-      description: 'Tus códigos QR son limpios, sin logos ni marcas de terceros.',
+      icon: PaletteIcon,
+      title: 'Personalización real',
+      description:
+        'Colores, patrones, estilos de esquina y tu logo en el centro del código.',
     },
     {
-      icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
-          <path d="M12 6v6l4 2" />
-        </svg>
-      ),
-      title: 'Escaneos ilimitados',
-      description: 'Los códigos estáticos no caducan y no tienen límite de escaneos.',
-    },
-    {
-      icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <rect width="20" height="14" x="2" y="7" rx="2" />
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-        </svg>
-      ),
+      icon: FileDownIcon,
       title: 'Tres formatos',
-      description: 'Descarga en PNG, SVG vectorial o PDF listo para imprimir en A4.',
+      description: 'PNG de alta resolución, SVG vectorial y PDF listo para imprimir.',
     },
     {
-      icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2z" />
-          <path d="M12 3v2m0 14v2" />
-        </svg>
-      ),
-      title: 'Personalización',
-      description: 'Colores, patrones, esquinas, logotipo y control total de legibilidad.',
-    },
-    {
-      icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
-      ),
-      title: 'Privacidad total',
-      description: 'Todo ocurre en tu navegador. Nada se envía a servidores ni se guarda.',
+      icon: ShieldCheckIcon,
+      title: 'Privacidad primero',
+      description:
+        'El contenido vive dentro del QR. No guardamos tus datos ni los de tus clientes.',
     },
   ]
 
   return (
-    <section id="ventajas" className="py-16 md:py-24">
-      <div className="mx-auto max-w-[1312px] px-6">
-        <header className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-display-md font-semibold tracking-tight text-foreground mb-4">
-            Por qué elegir GenerarUnQR
+    <section
+      id="ventajas"
+      className="hidden border-y border-border bg-secondary/50 px-10 py-24 md:block xl:px-20"
+    >
+      <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-10">
+        <header className="flex flex-col items-center gap-3 text-center">
+          <p className="text-overline text-muted-foreground">Ventajas</p>
+          <h2 className="text-[30px] leading-[34px] font-semibold tracking-[-0.3px] text-foreground xl:text-display-md xl:tracking-[-0.6px]">
+            Todo lo que necesitas, nada que estorbe
           </h2>
-          <p className="text-body-lg text-muted-foreground">
-            Diseñado para ser simple, rápido y respetuoso con tu privacidad.
+          <p className="max-w-[620px] text-body-lg text-muted-foreground">
+            Un generador gratuito que no te pide la tarjeta ni te limita los escaneos.
           </p>
         </header>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map((benefit) => (
-            <article
-              key={benefit.title}
-              className="p-6 rounded-2xl bg-card border border-border hover:border-border-strong transition-colors"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary mb-4">
-                {benefit.icon}
-              </div>
-              <h3 className="text-heading-sm font-semibold text-foreground mb-2">{benefit.title}</h3>
-              <p className="text-body-md text-muted-foreground">{benefit.description}</p>
-            </article>
-          ))}
+        <div className="grid w-full grid-cols-3 gap-4 xl:grid-cols-4">
+          {benefits.map((benefit) => {
+            const Icon = benefit.icon
+            return (
+              <article
+                key={benefit.title}
+                className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6"
+              >
+                <span className="flex size-9 items-center justify-center rounded-lg bg-secondary">
+                  <Icon className="size-[18px] text-foreground" aria-hidden="true" />
+                </span>
+                <h3 className="text-[15px] font-semibold text-foreground">{benefit.title}</h3>
+                <p className="text-body-sm leading-5 text-muted-foreground">
+                  {benefit.description}
+                </p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
@@ -198,65 +201,84 @@ function FAQ() {
   const faqs = [
     {
       question: '¿Los códigos caducan?',
-      answer: 'No. Un código estático no caduca: el contenido va codificado dentro del QR. Solo los enlaces dinámicos pueden dejar de funcionar.',
+      answer:
+        'No. Un código estático no caduca: el contenido va codificado dentro del propio QR y funciona mientras exista la imagen. Los enlaces dinámicos son la única excepción y se marcan como tales.',
+      mobileAnswer:
+        'No. Un código estático no caduca: el contenido va codificado dentro del QR. Solo los enlaces dinámicos pueden dejar de funcionar.',
     },
     {
       question: '¿Puedo usar mi logo?',
-      answer: 'Sí. Puedes subir tu logotipo (PNG, JPEG o WebP, máx. 1 MB) y se centrará automáticamente en el QR con corrección de errores alta.',
+      answer:
+        'Sí. Puedes subir tu logotipo (PNG, JPEG o WebP, máx. 1 MB) y se centrará automáticamente en el QR con corrección de errores alta.',
+      mobileAnswer: null,
     },
     {
       question: '¿Hay marca de agua?',
-      answer: 'No. Tus códigos QR son completamente tuyos, sin logos, marcas de agua ni atribuciones obligatorias.',
+      answer:
+        'No. Tus códigos QR son completamente tuyos, sin logos, marcas de agua ni atribuciones obligatorias.',
+      mobileAnswer: null,
     },
     {
       question: '¿Necesito registrarme?',
-      answer: 'No. GenerarUnQR funciona sin cuenta, sin login y sin guardar tus datos. Todo ocurre en tu navegador.',
+      answer:
+        'No. GenerarUnQR funciona sin cuenta, sin login y sin guardar tus datos. Todo ocurre en tu navegador.',
+      mobileAnswer: null,
     },
     {
-      question: '¿Puedo usar los QR comercialmente?',
-      answer: 'Sí. Los códigos generados son tuyos para uso personal o comercial sin restricciones ni atribución requerida.',
-    },
-    {
-      question: '¿Funciona en móvil?',
-      answer: 'Sí. La web es totalmente responsive y optimizada para móvil con teclados adecuados y barra de descarga fija.',
+      question: '¿Puedo cambiar el destino después?',
+      answer:
+        'Con un código estático no: el destino va codificado dentro del QR, así que tendrás que generar uno nuevo. Los enlaces dinámicos permiten cambiar el destino sin reimprimir y están marcados como tales.',
+      mobileAnswer: null,
+      desktopOnly: true,
     },
   ]
 
   return (
-    <section id="preguntas" className="py-16 md:py-24 bg-muted/30">
-      <div className="mx-auto max-w-[1312px] px-6">
-        <header className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-display-md font-semibold tracking-tight text-foreground mb-4">
+    <section id="preguntas" className="bg-background px-4 py-9 md:px-10 md:py-24 xl:px-20">
+      <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-8 md:gap-9">
+        <header className="flex flex-col items-center gap-3 text-center">
+          <p className="hidden text-overline text-muted-foreground md:block">
             Preguntas frecuentes
+          </p>
+          <h2 className="text-[24px] leading-7 font-semibold tracking-[-0.24px] text-foreground md:text-[30px] md:leading-[34px] md:tracking-[-0.3px] xl:text-display-md xl:tracking-[-0.6px]">
+            <span className="md:hidden">Preguntas frecuentes</span>
+            <span className="hidden md:inline">Lo que todos preguntan</span>
           </h2>
-          <p className="text-body-lg text-muted-foreground">
-            Resolvemos tus dudas sobre el generador de códigos QR.
+          <p className="hidden max-w-[620px] text-body-lg text-muted-foreground md:block">
+            Si falta algo, escríbenos y lo añadimos a esta lista.
           </p>
         </header>
 
-        <div className="max-w-3xl mx-auto space-y-4">
+        <div className="w-full max-w-[800px] border-t border-border">
           {faqs.map((faq, index) => (
             <details
-              key={index}
-              className="group rounded-xl bg-card border border-border overflow-hidden transition-colors"
+              key={faq.question}
+              open={index === 0}
+              className={
+                faq.desktopOnly
+                  ? 'group hidden border-b border-border py-[18px] md:block'
+                  : 'group border-b border-border py-[18px]'
+              }
             >
-              <summary className="flex items-center justify-between p-5 cursor-pointer list-none">
-                <h3 className="text-heading-sm font-semibold text-foreground pr-8">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-sm font-medium text-foreground md:text-[15px]">
                   {faq.question}
                 </h3>
-                <svg
-                  className="h-5 w-5 text-muted-foreground transition-transform group-open:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
+                <span className="shrink-0 text-muted-foreground">
+                  <PlusIcon className="size-4 group-open:hidden" aria-hidden="true" />
+                  <MinusIcon className="hidden size-4 group-open:block" aria-hidden="true" />
+                </span>
               </summary>
-              <div className="px-5 pb-5 text-muted-foreground border-t border-border">
-                <p className="text-body-md">{faq.answer}</p>
-              </div>
+              <p className="mt-2.5 max-w-[720px] text-xs leading-4 text-muted-foreground md:text-body-md">
+                {faq.mobileAnswer ? (
+                  <>
+                    <span className="md:hidden">{faq.mobileAnswer}</span>
+                    <span className="hidden md:inline">{faq.answer}</span>
+                  </>
+                ) : (
+                  faq.answer
+                )}
+              </p>
             </details>
           ))}
         </div>
@@ -265,59 +287,136 @@ function FAQ() {
   )
 }
 
+function SocialIcon({ children }: { children: React.ReactNode }) {
+  return (
+    <a
+      href="#"
+      className="flex size-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:text-foreground"
+      aria-label="Red social"
+    >
+      <svg
+        className="size-[15px]"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.75}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        {children}
+      </svg>
+    </a>
+  )
+}
+
 function Footer() {
   const currentYear = new Date().getFullYear()
 
+  const productLinks = [
+    { label: 'Generador', href: '#generador' },
+    { label: 'Tipos de QR', href: '#generador' },
+    { label: 'Personalización', href: '#generador' },
+    { label: 'Descargas', href: '#generador' },
+  ]
+  const resourceLinks = [
+    { label: 'Guía de uso', href: '#como-funciona' },
+    { label: 'Preguntas frecuentes', href: '#preguntas' },
+    { label: 'API', href: '#' },
+    { label: 'Estado', href: '#' },
+  ]
+  const legalLinks = [
+    { label: 'Privacidad', href: '/privacidad' },
+    { label: 'Términos', href: '/terminos' },
+    { label: 'Cookies', href: '/cookies' },
+    { label: 'Contacto', href: '#' },
+  ]
+  const mobileLinks = [
+    { label: 'Generador', href: '#generador' },
+    { label: 'Tipos de QR', href: '#generador' },
+    { label: 'Preguntas', href: '#preguntas' },
+    { label: 'Privacidad', href: '/privacidad' },
+    { label: 'Términos', href: '/terminos' },
+  ]
+
   return (
-    <footer className="border-t border-border bg-background py-12">
-      <div className="mx-auto max-w-[1312px] px-6">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary">
-                <svg className="h-5 w-5 text-primary-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                  <rect width="18" height="18" x="3" y="3" rx="2" />
-                  <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
-                </svg>
+    <footer className="border-t border-border bg-secondary/50">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-8 md:gap-10 md:px-10 md:py-14 xl:px-20">
+        <div className="flex flex-col gap-8 md:flex-row md:justify-between">
+          <div className="flex flex-col gap-3 md:w-[320px] md:shrink-0">
+            <div className="flex items-center gap-2.5">
+              <BrandMark className="size-6 md:size-7" />
+              <span className="text-[13px] font-semibold text-foreground md:text-base md:tracking-[-0.16px]">
+                GenerarUnQR
               </span>
-              <span className="text-heading-md font-semibold text-foreground">GenerarUnQR</span>
             </div>
-            <p className="text-body-md text-muted-foreground max-w-xs">
-              Generador de códigos QR gratis, sin registro y sin límites. Crea códigos QR para URL, WiFi, WhatsApp, teléfono, texto, email y vCard.
+            <p className="hidden text-body-sm leading-5 text-muted-foreground md:block">
+              Códigos QR gratuitos, personalizables y sin marca de agua. Hecho para negocios
+              pequeños.
             </p>
+            <div className="hidden items-center gap-2">
+              <SocialIcon>
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+              </SocialIcon>
+              <SocialIcon>
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </SocialIcon>
+              <SocialIcon>
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </SocialIcon>
+            </div>
           </div>
 
-          <nav aria-label="Enlaces rápidos">
-            <h4 className="text-label-lg font-semibold text-foreground mb-4">Enlaces</h4>
-            <ul className="space-y-2">
-              <li><a href="#como-funciona" className="text-body-md text-muted-foreground hover:text-foreground transition-colors">Cómo funciona</a></li>
-              <li><a href="#ventajas" className="text-body-md text-muted-foreground hover:text-foreground transition-colors">Ventajas</a></li>
-              <li><a href="#preguntas" className="text-body-md text-muted-foreground hover:text-foreground transition-colors">Preguntas frecuentes</a></li>
-            </ul>
+          <nav aria-label="Enlaces del pie en móvil" className="flex flex-wrap gap-x-5 gap-y-3 md:hidden">
+            {mobileLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
 
-          <nav aria-label="Legal">
-            <h4 className="text-label-lg font-semibold text-foreground mb-4">Legal</h4>
-            <ul className="space-y-2">
-              <li><a href="/privacidad" className="text-body-md text-muted-foreground hover:text-foreground transition-colors">Política de privacidad</a></li>
-              <li><a href="/terminos" className="text-body-md text-muted-foreground hover:text-foreground transition-colors">Términos de uso</a></li>
-              <li><a href="/cookies" className="text-body-md text-muted-foreground hover:text-foreground transition-colors">Política de cookies</a></li>
-            </ul>
-          </nav>
+          <div className="hidden gap-10 xl:gap-16">
+            {[
+              { title: 'Producto', links: productLinks },
+              { title: 'Recursos', links: resourceLinks },
+              { title: 'Legal', links: legalLinks },
+            ].map((column) => (
+              <div key={column.title} className="flex w-[180px] flex-col gap-2.5">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.66px] text-foreground">
+                  {column.title}
+                </h4>
+                {column.links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="text-body-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="pt-8 border-t border-border">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-muted-foreground">
-              © {currentYear} GenerarUnQR. Todos los derechos reservados.
-            </p>
-            <div className="flex items-center gap-4 text-sm text-muted-foreground">
-              <span>Hecho con ❤️ en español</span>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
-                Código abierto
-              </a>
-            </div>
-          </div>
+        <div className="h-px w-full bg-border" aria-hidden="true" />
+
+        <div className="flex flex-col gap-2 text-[11px] text-muted-foreground md:flex-row md:items-center md:justify-between md:text-xs">
+          <p className="md:hidden">
+            © {currentYear} GenerarUnQR · Hecho para negocios pequeños.
+          </p>
+          <p className="hidden md:block">
+            © {currentYear} GenerarUnQR. Todos los derechos reservados.
+          </p>
+          <p className="hidden">Hecho en español, para todo el mundo.</p>
+          <p>Hecho por Damian Piazza</p>
         </div>
       </div>
     </footer>
@@ -365,28 +464,23 @@ export default function Home() {
       <Header />
 
       <main className="flex-1">
-        {/* Slot publicitario superior (opcional) */}
-        {config.adsEnabled && (
-          <AdSlot slotId="top-banner" adSize="728x90" className="mx-auto max-w-[1312px] px-6 mb-8" />
-        )}
-
         <Hero />
 
         {/* Generador (isla de cliente) */}
-        <section id="generador" className="py-8 md:py-16" aria-labelledby="generador-heading">
-          <div className="mx-auto max-w-[1312px] px-6">
-            <QrGenerator />
-          </div>
+        <section
+          id="generador"
+          className="border-y border-border bg-secondary/50 px-4 py-8 md:px-10 md:py-16 xl:px-20"
+          aria-labelledby="generador-heading"
+        >
+          <h2 id="generador-heading" className="sr-only">
+            Generador de códigos QR
+          </h2>
+          <QrGenerator />
         </section>
 
         <HowItWorks />
 
         <Benefits />
-
-        {/* Slot publicitario inferior (opcional) */}
-        {config.adsEnabled && (
-          <AdSlot slotId="bottom-banner" adSize="728x90" className="mx-auto max-w-[1312px] px-6 my-16" />
-        )}
 
         <FAQ />
       </main>

@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { DownloadIcon, Loader2Icon, CheckIcon, AlertCircleIcon, FileImageIcon, FileCodeIcon, FileTextIcon } from 'lucide-react'
+import { AlertCircleIcon, DownloadIcon, Loader2Icon } from 'lucide-react'
 import type { PreviewState, QrType, ExportFormat, PngSizePx, PdfSizeMm } from '../domain'
 import { pngSizes, pdfSizes } from '../domain/style'
 
@@ -27,19 +27,9 @@ const formatLabels: Record<ExportFormat, string> = {
   pdf: 'PDF',
 }
 
-const formatIcons: Record<ExportFormat, React.ReactNode> = {
-  png: <FileImageIcon className="h-4 w-4" aria-hidden="true" />,
-  svg: <FileCodeIcon className="h-4 w-4" aria-hidden="true" />,
-  pdf: <FileTextIcon className="h-4 w-4" aria-hidden="true" />,
-}
+const formats: ExportFormat[] = ['png', 'svg', 'pdf']
 
-const formatDescriptions: Record<ExportFormat, string> = {
-  png: 'Imagen rasterizada',
-  svg: 'Vectorial escalable',
-  pdf: 'Listo para imprimir A4',
-}
-
-export function DownloadBar({ preview, exporting, activeType, contrastValid, onDownload }: DownloadBarProps) {
+export function DownloadBar({ preview, exporting, contrastValid, onDownload }: DownloadBarProps) {
   const [selectedFormat, setSelectedFormat] = useState<ExportFormat>('png')
   const [pngSize, setPngSize] = useState<PngSizePx>(1024)
   const [pdfSize, setPdfSize] = useState<PdfSizeMm>(60)
@@ -64,7 +54,7 @@ export function DownloadBar({ preview, exporting, activeType, contrastValid, onD
   const getSizeOptions = (format: ExportFormat) => {
     switch (format) {
       case 'png':
-        return pngSizes.map((size) => ({ value: size, label: `${size} × ${size} px` }))
+        return pngSizes.map((size) => ({ value: size, label: `${size} × ${size}` }))
       case 'pdf':
         return pdfSizes.map((size) => ({ value: size, label: `${size} mm` }))
       default:
@@ -75,10 +65,6 @@ export function DownloadBar({ preview, exporting, activeType, contrastValid, onD
   const currentSizeOptions = getSizeOptions(selectedFormat)
   const currentSizeValue = selectedFormat === 'png' ? pngSize : selectedFormat === 'pdf' ? pdfSize : undefined
 
-  const handleFormatChange = (value: ExportFormat | null) => {
-    if (value) setSelectedFormat(value)
-  }
-
   const handleSizeChange = (value: string | null) => {
     if (!value) return
     if (selectedFormat === 'png') {
@@ -88,111 +74,108 @@ export function DownloadBar({ preview, exporting, activeType, contrastValid, onD
     }
   }
 
+  const mobileSizeSuffix =
+    selectedFormat === 'svg'
+      ? ''
+      : ` · ${currentSizeValue} ${selectedFormat === 'pdf' ? 'mm' : 'px'}`
+
   return (
     <div
       className={cn(
-        'space-y-3 rounded-xl border border-border p-4',
-        'bg-card',
+        'flex flex-col gap-3.5 rounded-2xl border border-border bg-card p-4 md:p-5',
         exporting.error && 'border-destructive/50 bg-destructive/5'
       )}
     >
-      <div className="flex items-center justify-between">
-        <h3 className="text-heading-sm font-semibold text-foreground">Descargar</h3>
-        {exporting.error && (
-          <span className="text-xs text-destructive flex items-center gap-1">
-            <AlertCircleIcon className="h-3 w-3" aria-hidden="true" />
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-[14px] font-semibold text-foreground md:text-[15px]">Descargar</h3>
+        {exporting.error ? (
+          <span className="flex items-center gap-1 text-[11px] text-destructive" role="alert">
+            <AlertCircleIcon className="size-3.5" aria-hidden="true" />
             {exporting.error}
           </span>
-        )}
+        ) : null}
       </div>
 
-      <div className="space-y-3">
-        {/* Selector de formato */}
-        <div>
-          <label htmlFor="format-select" className="text-label-sm font-medium text-foreground mb-1.5 block">
-            Formato
-          </label>
-          <Select value={selectedFormat} onValueChange={handleFormatChange} disabled={isExporting}>
-            <SelectTrigger id="format-select" className="w-full" disabled={isExporting}>
-              <SelectValue placeholder="Selecciona formato" />
-            </SelectTrigger>
-            <SelectContent>
-              {(['png', 'svg', 'pdf'] as ExportFormat[]).map((format) => (
-                <SelectItem key={format} value={format}>
-                  <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-lg flex items-center justify-center bg-muted">
-                      {formatIcons[format]}
-                    </div>
-                    <div className="text-left">
-                      <p className="font-medium">{formatLabels[format]}</p>
-                      <p className="text-xs text-muted-foreground">{formatDescriptions[format]}</p>
-                    </div>
-                  </div>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        {/* Selector de tamaño (según formato) */}
-        {currentSizeOptions.length > 0 && (
-          <div>
-            <label htmlFor="size-select" className="text-label-sm font-medium text-foreground mb-1.5 block">
-              Tamaño
-            </label>
-            <Select
-              value={currentSizeValue?.toString() || ''}
-              onValueChange={handleSizeChange}
+      <div
+        className="flex h-10 gap-1 rounded-lg bg-secondary p-1 md:h-9"
+        role="group"
+        aria-label="Formato de descarga"
+      >
+        {formats.map((format) => {
+          const isActive = selectedFormat === format
+          return (
+            <button
+              key={format}
+              type="button"
+              onClick={() => setSelectedFormat(format)}
               disabled={isExporting}
+              aria-pressed={isActive}
+              className={cn(
+                'flex flex-1 items-center justify-center rounded-md text-[13px] font-medium transition-colors md:text-xs',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
+                isActive
+                  ? 'border border-border bg-background text-foreground'
+                  : 'text-muted-foreground hover:text-foreground',
+                isExporting && 'pointer-events-none opacity-50'
+              )}
             >
-              <SelectTrigger id="size-select" className="w-full" disabled={isExporting}>
-                <SelectValue placeholder="Selecciona tamaño" />
-              </SelectTrigger>
-              <SelectContent>
-                {currentSizeOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value.toString()}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        )}
-
-        {/* Botón de descarga */}
-        <Button
-          onClick={handleDownload}
-          disabled={!canDownload || isExporting}
-          className="w-full justify-center gap-2"
-          size="lg"
-        >
-          {isExporting ? (
-            <>
-              <Loader2Icon className="h-5 w-5 animate-spin" aria-hidden="true" />
-              {exporting.format ? `Generando ${formatLabels[exporting.format]}...` : 'Generando...'}
-            </>
-          ) : (
-            <>
-              <DownloadIcon className="h-5 w-5" aria-hidden="true" />
-              Descargar {formatLabels[selectedFormat]}
-              {currentSizeValue && ` · ${currentSizeValue}${selectedFormat === 'pdf' ? ' mm' : ' px'}`}
-            </>
-          )}
-        </Button>
-
-        {/* Estados de contraste y advertencias */}
-        {!contrastValid && isReady && (
-          <p className="text-xs text-destructive text-center" role="alert">
-            Descarga bloqueada: contraste insuficiente. Ajusta los colores en el panel de personalización.
-          </p>
-        )}
-
-        {!isReady && (
-          <p className="text-xs text-muted-foreground text-center">
-            Completa el formulario para habilitar la descarga
-          </p>
-        )}
+              {formatLabels[format]}
+            </button>
+          )
+        })}
       </div>
+
+      {currentSizeOptions.length > 0 && (
+        <Select
+          value={currentSizeValue?.toString() ?? ''}
+          onValueChange={handleSizeChange}
+          disabled={isExporting}
+        >
+          <SelectTrigger
+            id="size-select"
+            aria-label="Tamaño de descarga"
+            className="h-[38px] w-full justify-center gap-1.5 rounded-lg border-border bg-background px-3.5 text-[13px] font-medium text-foreground"
+          >
+            <SelectValue placeholder="Selecciona tamaño" />
+          </SelectTrigger>
+          <SelectContent>
+            {currentSizeOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value.toString()}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
+
+      <Button
+        onClick={handleDownload}
+        disabled={!canDownload || isExporting}
+        className="h-12 w-full gap-2 rounded-lg text-sm font-medium md:h-10"
+      >
+        {isExporting ? (
+          <>
+            <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
+            {exporting.format ? `Generando ${formatLabels[exporting.format]}...` : 'Generando...'}
+          </>
+        ) : (
+          <>
+            <DownloadIcon className="size-4" aria-hidden="true" />
+            <span className="md:hidden">
+              Descargar {formatLabels[selectedFormat]}
+              {mobileSizeSuffix}
+            </span>
+            <span className="hidden md:inline">Descargar {formatLabels[selectedFormat]}</span>
+          </>
+        )}
+      </Button>
+
+      {!contrastValid && isReady && (
+        <p className="text-center text-xs text-destructive" role="alert">
+          Descarga bloqueada: contraste insuficiente. Ajusta los colores en el panel de
+          personalización.
+        </p>
+      )}
     </div>
   )
 }

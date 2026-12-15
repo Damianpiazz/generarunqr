@@ -1,68 +1,73 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
-import { QrCodeIcon } from 'lucide-react'
+import { MenuIcon, QrCodeIcon } from 'lucide-react'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 
 const navItems = [
   { href: '#generador', label: 'Generador' },
   { href: '#como-funciona', label: 'Cómo funciona' },
   { href: '#ventajas', label: 'Ventajas' },
-  { href: '#preguntas', label: 'Preguntas frecuentes' },
+  { href: '#preguntas', label: 'Preguntas' },
 ] as const
 
+const mobileNavItems = navItems.filter((item) => item.href !== '#ventajas')
+
 export function Header() {
+  const [open, setOpen] = useState(false)
+
   return (
     <header className="sticky top-0 z-10 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-16 max-w-[1312px] items-center justify-between px-6">
-        <Link href="/" className="flex items-center gap-2" aria-label="GenerarUnQR - Inicio">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary">
-            <QrCodeIcon className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
-          </span>
-          <span className="text-heading-md font-semibold text-foreground">GenerarUnQR</span>
-        </Link>
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 md:h-16 md:px-10 xl:px-20">
+        <div className="flex items-center gap-10">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="GenerarUnQR - Inicio">
+            <span className="flex size-6 items-center justify-center rounded-md bg-primary md:size-7">
+              <QrCodeIcon className="size-4 text-primary-foreground" aria-hidden="true" />
+            </span>
+            <span className="text-sm font-semibold tracking-[-0.16px] text-foreground md:text-base">
+              GenerarUnQR
+            </span>
+          </Link>
 
-        <nav className="hidden md:flex items-center gap-6" aria-label="Navegación principal">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-label-lg font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <a
-            href="#login"
-            className="hidden md:text-label-lg font-medium text-foreground transition-colors hover:text-muted-foreground"
-          >
-            Iniciar sesión
-          </a>
-          <Button size="default" className="hidden md:inline-flex">
-            <QrCodeIcon className="mr-2 h-4 w-4" aria-hidden="true" />
-            Crear QR
-          </Button>
-          <Button variant="ghost" size="icon" className="md:hidden" aria-label="Menú">
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </Button>
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Navegación principal">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
+
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger
+            className="flex size-8 items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
+            aria-label="Abrir menú"
+          >
+            <MenuIcon className="size-4" aria-hidden="true" />
+          </SheetTrigger>
+          <SheetContent side="right" className="w-64">
+            <SheetHeader>
+              <SheetTitle>Menú</SheetTitle>
+            </SheetHeader>
+            <nav className="flex flex-col px-4" aria-label="Navegación móvil">
+              {mobileNavItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="border-b border-border py-3 text-sm font-medium text-foreground transition-colors hover:text-muted-foreground"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   )

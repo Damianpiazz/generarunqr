@@ -1,11 +1,12 @@
 /**
  * GenerarUnQR - Slot publicitario aislado
- * Altura reservada, carga diferida, etiqueta "Publicidad", degradación limpia
+ * Muestra un marcador de posición etiquetado y carga AdSense solo si está activado
  */
 
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { MegaphoneIcon } from 'lucide-react'
 import { config } from '@/lib/config'
 import { cn } from '@/lib/utils'
 
@@ -14,27 +15,37 @@ interface AdSlotProps {
   slotId: string
   /** Tamaño del anuncio (ej: '728x90', '320x100', 'auto') */
   adSize?: string
-  /** Clases adicionales */
+  /** Tamaño alternativo para móvil (ej: '320x100') */
+  mobileAdSize?: string
+  /** Etiqueta visible del marcador */
+  label?: string
+  /** Clases adicionales (dimensiones responsive) */
   className?: string
 }
 
-export function AdSlot({ slotId, adSize = 'auto', className }: AdSlotProps) {
-  const [loaded, setLoaded] = useState(false)
-  const [error, setError] = useState(false)
+function formatSize(size: string) {
+  const [width, height] = size.split('x')
+  return width && height ? `${width} × ${height}` : size
+}
+
+export function AdSlot({
+  slotId,
+  adSize = 'auto',
+  mobileAdSize,
+  label = 'Publicidad',
+  className,
+}: AdSlotProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const adLoadedRef = useRef(false)
+  const [scriptReady, setScriptReady] = useState(false)
+  const [error, setError] = useState(false)
+  const adsEnabled = config.adsEnabled
 
-  // Cargar script de AdSense de forma diferida
   useEffect(() => {
-    if (!config.adsEnabled) return
+    if (!adsEnabled) return
 
-    // Cargar después de la primera interacción o en idle
     const loadAds = () => {
-      if (adLoadedRef.current) return
-
-      // Verificar si ya existe el script
       if (document.querySelector('script[src*="pagead2.googlesyndication.com"]')) {
-        adLoadedRef.current = true
+        setScriptReady(true)
         return
       }
 
@@ -42,22 +53,12 @@ export function AdSlot({ slotId, adSize = 'auto', className }: AdSlotProps) {
       script.async = true
       script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.adsClient}`
       script.crossOrigin = 'anonymous'
-      script.onload = () => {
-        adLoadedRef.current = true
-      }
-      script.onerror = () => {
-        setError(true)
-      }
+      script.onload = () => setScriptReady(true)
+      script.onerror = () => setError(true)
       document.head.appendChild(script)
     }
 
-    // Cargar en requestIdleCallback o después de interacción
-    const handleInteraction = () => {
-      loadAds()
-      document.removeEventListener('click', handleInteraction)
-      document.removeEventListener('keydown', handleInteraction)
-      document.removeEventListener('scroll', handleInteraction)
-    }
+    const handleInteraction = () => loadAds()
 
     if ('requestIdleCallback' in window) {
       ;(window as Window & { requestIdleCallback?: (callback: IdleRequestCallback, options?: IdleRequestOptions) => number }).requestIdleCallback?.(loadAds, { timeout: 3000 })
@@ -65,7 +66,6 @@ export function AdSlot({ slotId, adSize = 'auto', className }: AdSlotProps) {
       setTimeout(loadAds, 2000)
     }
 
-    // También cargar en primera interacción
     document.addEventListener('click', handleInteraction, { once: true, passive: true })
     document.addEventListener('keydown', handleInteraction, { once: true, passive: true })
     document.addEventListener('scroll', handleInteraction, { once: true, passive: true })
@@ -75,24 +75,21 @@ export function AdSlot({ slotId, adSize = 'auto', className }: AdSlotProps) {
       document.removeEventListener('keydown', handleInteraction)
       document.removeEventListener('scroll', handleInteraction)
     }
-  }, [slotId])
+  }, [adsEnabled])
 
-  // Intentar renderizar el anuncio cuando el script esté listo
   useEffect(() => {
-    if (!config.adsEnabled || !loaded) return
+    if (!adsEnabled || !scriptReady || error) return
 
     const container = containerRef.current
     if (!container) return
 
-    // Limpiar contenido anterior
     container.innerHTML = ''
 
-    // Crear elemento ins para AdSense
     const ins = document.createElement('ins')
     ins.className = 'adsbygoogle'
     ins.style.display = 'block'
     ins.style.width = '100%'
-    ins.style.height = adSize === 'auto' ? 'auto' : adSize.split('x')[1] + 'px'
+    ins.style.height = '100%'
     ins.dataset.adClient = config.adsClient || ''
     ins.dataset.adSlot = slotId
     ins.dataset.adFormat = adSize === 'auto' ? 'auto' : adSize
@@ -100,67 +97,44 @@ export function AdSlot({ slotId, adSize = 'auto', className }: AdSlotProps) {
 
     container.appendChild(ins)
 
-    // Intentar empujar el anuncio
     try {
       ;(window as Window & { adsbygoogle?: unknown[] }).adsbygoogle = (window as Window & { adsbygoogle?: unknown[] }).adsbygoogle || []
       ;(window as Window & { adsbygoogle?: unknown[] }).adsbygoogle?.push({})
-      // Use setTimeout to avoid synchronous setState in effect
-      setTimeout(() => setLoaded(true), 0)
     } catch {
       setTimeout(() => setError(true), 0)
     }
-  }, [loaded, slotId, adSize])
+  }, [adsEnabled, scriptReady, error, slotId, adSize])
 
-  // Altura reservada según tamaño
-  const getReservedHeight = () => {
-    if (adSize === 'auto') return 'min-h-[90px]'
-    const height = adSize.split('x')[1]
-    return `min-h-[${height}px]`
-  }
+  const showAd = adsEnabled && scriptReady && !error
 
   return (
     <div
-      ref={containerRef}
+      role="complementary"
+      aria-label={label}
       className={cn(
-        'relative w-full rounded-lg border border-border-subtle bg-muted/30',
-        'overflow-hidden transition-colors',
-        getReservedHeight(),
+        'relative flex flex-col items-center justify-center gap-1.5 overflow-hidden rounded-lg border border-border-strong bg-secondary text-muted-foreground',
         className
       )}
-      role="complementary"
-      aria-label="Espacio publicitario"
     >
-      {/* Etiqueta "Publicidad" siempre visible */}
-      <div className="absolute top-1 left-1 z-10 px-2 py-0.5 text-xs font-medium text-muted-foreground bg-background/80 rounded border border-border-subtle">
-        Publicidad
-      </div>
-
-      {/* Contenido del anuncio o placeholder */}
-      <div className="w-full h-full flex items-center justify-center">
-        {loaded && !error ? (
-          <div className="w-full h-full" aria-live="polite" />
-        ) : (
-          <div className="text-center text-muted-foreground p-4">
-            {config.adsEnabled ? (
-              <>
-                <div className="h-6 w-6 rounded-full border-2 border-primary border-t-transparent animate-spin mx-auto mb-2" />
-                <p className="text-xs">Cargando anuncio...</p>
-              </>
-            ) : (
-              <p className="text-xs">Publicidad desactivada</p>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Fallback si hay error o bloqueador */}
-      {error && (
-        <div className="absolute inset-0 flex items-center justify-center p-4 bg-muted/50">
-          <div className="text-center text-sm text-muted-foreground">
-            <p>No se pudo cargar el anuncio</p>
-            <p className="text-xs mt-1">El espacio permanece reservado</p>
-          </div>
-        </div>
+      {showAd ? (
+        <div ref={containerRef} className="h-full w-full" />
+      ) : (
+        <>
+          <MegaphoneIcon className="size-[18px] text-muted-foreground/60" aria-hidden="true" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.88px]">{label}</p>
+          {adSize !== 'auto' && (
+            <p className="text-[11px]">
+              {mobileAdSize ? (
+                <>
+                  <span className="md:hidden">{formatSize(mobileAdSize)}</span>
+                  <span className="hidden md:inline">{formatSize(adSize)}</span>
+                </>
+              ) : (
+                formatSize(adSize)
+              )}
+            </p>
+          )}
+        </>
       )}
     </div>
   )

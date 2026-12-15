@@ -8,8 +8,8 @@
 import type { QrContent, WhatsappInput } from '../types'
 
 function normalizePhone(phone: string): string {
-  // Eliminar espacios, guiones y paréntesis
-  return phone.replace(/[\s\-()]/g, '')
+  // Eliminar espacios, guiones, paréntesis y prefijo +
+  return phone.replace(/[\s\-()+]/g, '')
 }
 
 function percentEncode(str: string): string {

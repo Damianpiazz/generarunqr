@@ -7,7 +7,7 @@
  * - Rechaza SVG (riesgo de scripts) y GIF (animación)
  * - Valida firma de bytes (magic numbers)
  * - Recodifica en canvas a PNG data: URI
- * - Área ≤ 20 % del QR
+ * - El área ≤ 20 % del QR se garantiza al renderizar (el renderizador escala el logo)
  * - Fuerza ECC H
  */
 
@@ -34,7 +34,6 @@ export type LogoValidationError =
   | { code: 'FILE_TOO_LARGE'; message: string }
   | { code: 'DIMENSIONS_TOO_LARGE'; message: string }
   | { code: 'DECODE_FAILED'; message: string }
-  | { code: 'AREA_TOO_LARGE'; message: string; qrModuleCount: number; logoArea: number }
 
 /**
  * Valida el tipo MIME declarado
@@ -120,8 +119,7 @@ function recodeToPng(image: HTMLImageElement): string {
  * Valida y procesa un archivo de logotipo
  */
 export async function validateAndProcessLogo(
-  file: File,
-  qrModuleCount: number
+  file: File
 ): Promise<LogoValidationResult> {
   // 1. Validar tipo MIME declarado
   const kind = validateMimeType(file)
@@ -182,25 +180,8 @@ export async function validateAndProcessLogo(
     }
   }
 
-  // 5. Recodificar a PNG en canvas
+  // 5. Recodificar a PNG en canvas (el renderizador lo escala para caber dentro del QR)
   const dataUrl = recodeToPng(image)
-
-  // 6. Validar área (≤ 20% del QR)
-  const qrArea = qrModuleCount * qrModuleCount
-  const logoArea = image.width * image.height
-  const areaRatio = logoArea / qrArea
-
-  if (areaRatio > MAX_AREA_RATIO) {
-    return {
-      valid: false,
-      error: {
-        code: 'AREA_TOO_LARGE',
-        message: `El logotipo ocupa el ${(areaRatio * 100).toFixed(0)}% del QR (máximo 20%)`,
-        qrModuleCount,
-        logoArea,
-      },
-    }
-  }
 
   // Éxito: retornar asset procesado
   return {
