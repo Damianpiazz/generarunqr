@@ -42,7 +42,7 @@ export function normalizeUrl(raw: string): string {
     return trimmed
   }
 
-  // 3. Rechazar esquemas no admitidos (detección léxica de esquema con ://)
+  // 3. Rechazar esquemas no admitidos (con ://)
   const schemeMatch = trimmed.match(/^([a-z][a-z0-9+.-]*):\/\//i)
   if (schemeMatch) {
     const scheme = schemeMatch[1].toLowerCase()
@@ -53,10 +53,19 @@ export function normalizeUrl(raw: string): string {
     throw new Error(`Esquema no admitido: ${scheme}`)
   }
 
-  // 4. En cualquier otro caso, anteponer https:// y volver a validar
+  // 4. Rechazar esquemas bloqueados sin :// (javascript:, data:, mailto:, tel:)
+  const simpleSchemeMatch = trimmed.match(/^([a-z][a-z0-9+.-]*):/i)
+  if (simpleSchemeMatch) {
+    const scheme = simpleSchemeMatch[1].toLowerCase()
+    if (BLOCKED_SCHEMES.includes(`${scheme}:`)) {
+      throw new Error(`Esquema no admitido: ${scheme}`)
+    }
+  }
+
+  // 5. En cualquier otro caso, anteponer https:// y volver a validar
   const withScheme = `https://${trimmed}`
 
-  // 5. Validar la URL resultante y su longitud (≤ 2048)
+  // 6. Validar la URL resultante y su longitud (≤ 2048)
   if (withScheme.length > 2048) {
     throw new Error('La URL excede el máximo de 2048 caracteres')
   }
