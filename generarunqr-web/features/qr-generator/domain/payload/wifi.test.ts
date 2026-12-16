@@ -111,66 +111,78 @@ describe('WiFi Payload', () => {
     })
 
     it('should throw for empty SSID', () => {
-      expect(() => buildWifiPayload({
-        type: 'wifi',
-        ssid: '',
-        security: 'WPA',
-        password: 'password123',
-        hidden: false,
-      })).toThrow('El SSID debe tener entre 1 y 32 bytes')
+      expect(() =>
+        buildWifiPayload({
+          type: 'wifi',
+          ssid: '',
+          security: 'WPA',
+          password: 'password123',
+          hidden: false,
+        }),
+      ).toThrow('El SSID debe tener entre 1 y 32 bytes')
     })
 
     it('should throw for SSID exceeding 32 bytes', () => {
       const longSsid = 'a'.repeat(33)
-      expect(() => buildWifiPayload({
-        type: 'wifi',
-        ssid: longSsid,
-        security: 'WPA',
-        password: 'password123',
-        hidden: false,
-      })).toThrow('El SSID debe tener entre 1 y 32 bytes')
+      expect(() =>
+        buildWifiPayload({
+          type: 'wifi',
+          ssid: longSsid,
+          security: 'WPA',
+          password: 'password123',
+          hidden: false,
+        }),
+      ).toThrow('El SSID debe tener entre 1 y 32 bytes')
     })
 
     it('should throw for WPA password shorter than 8 characters', () => {
-      expect(() => buildWifiPayload({
-        type: 'wifi',
-        ssid: 'MiWiFi',
-        security: 'WPA',
-        password: 'short',
-        hidden: false,
-      })).toThrow('La contraseña WPA debe tener entre 8 y 63 caracteres')
+      expect(() =>
+        buildWifiPayload({
+          type: 'wifi',
+          ssid: 'MiWiFi',
+          security: 'WPA',
+          password: 'short',
+          hidden: false,
+        }),
+      ).toThrow('La contraseña WPA debe tener entre 8 y 63 caracteres')
     })
 
     it('should throw for WPA password longer than 63 characters', () => {
       const longPass = 'a'.repeat(64)
-      expect(() => buildWifiPayload({
-        type: 'wifi',
-        ssid: 'MiWiFi',
-        security: 'WPA',
-        password: longPass,
-        hidden: false,
-      })).toThrow('La contraseña WPA debe tener entre 8 y 63 caracteres')
+      expect(() =>
+        buildWifiPayload({
+          type: 'wifi',
+          ssid: 'MiWiFi',
+          security: 'WPA',
+          password: longPass,
+          hidden: false,
+        }),
+      ).toThrow('La contraseña WPA debe tener entre 8 y 63 caracteres')
     })
 
     it('should throw for empty WEP password', () => {
-      expect(() => buildWifiPayload({
-        type: 'wifi',
-        ssid: 'MiWiFi',
-        security: 'WEP',
-        password: '',
-        hidden: false,
-      })).toThrow('La contraseña WEP no puede estar vacía y debe tener máximo 63 caracteres')
+      expect(() =>
+        buildWifiPayload({
+          type: 'wifi',
+          ssid: 'MiWiFi',
+          security: 'WEP',
+          password: '',
+          hidden: false,
+        }),
+      ).toThrow('La contraseña WEP no puede estar vacía y debe tener máximo 63 caracteres')
     })
 
     it('should throw for WEP password longer than 63 characters', () => {
       const longPass = 'a'.repeat(64)
-      expect(() => buildWifiPayload({
-        type: 'wifi',
-        ssid: 'MiWiFi',
-        security: 'WEP',
-        password: longPass,
-        hidden: false,
-      })).toThrow('La contraseña WEP no puede estar vacía y debe tener máximo 63 caracteres')
+      expect(() =>
+        buildWifiPayload({
+          type: 'wifi',
+          ssid: 'MiWiFi',
+          security: 'WEP',
+          password: longPass,
+          hidden: false,
+        }),
+      ).toThrow('La contraseña WEP no puede estar vacía y debe tener máximo 63 caracteres')
     })
   })
 

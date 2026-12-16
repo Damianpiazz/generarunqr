@@ -3,14 +3,7 @@
  * TypeScript puro: sin React, sin DOM, sin Next, sin librería de render
  */
 
-export type QrType =
-  | 'url'
-  | 'wifi'
-  | 'whatsapp'
-  | 'phone'
-  | 'text'
-  | 'email'
-  | 'vcard'
+export type QrType = 'url' | 'wifi' | 'whatsapp' | 'phone' | 'text' | 'email' | 'vcard'
 
 /** Contenido listo para codificar. `payload` es texto opaco: nunca HTML. */
 export type QrContent = {
@@ -101,13 +94,7 @@ export type VcardInput = {
 }
 
 export type QrInput =
-  | UrlInput
-  | WifiInput
-  | WhatsappInput
-  | PhoneInput
-  | TextInput
-  | EmailInput
-  | VcardInput
+  UrlInput | WifiInput | WhatsappInput | PhoneInput | TextInput | EmailInput | VcardInput
 
 /** Métricas del QR para cálculo de margen y capacidad */
 export type QrMetrics = {
@@ -169,8 +156,7 @@ export type ExportResult = {
 }
 
 /** Regla derivada: ECC H con logotipo, M sin logotipo */
-export const errorCorrectionFor = (style: QrStyle): ErrorCorrectionLevel =>
-  style.logo ? 'H' : 'M'
+export const errorCorrectionFor = (style: QrStyle): ErrorCorrectionLevel => (style.logo ? 'H' : 'M')
 
 /** Valores por defecto del estilo */
 export const defaultQrStyle: QrStyle = {

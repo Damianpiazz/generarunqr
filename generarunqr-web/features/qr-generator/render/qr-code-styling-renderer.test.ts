@@ -1,6 +1,6 @@
 /**
  * GenerarUnQR - Tests para el renderizador QR
- * 
+ *
  * NOTE: These tests require browser APIs (createElementNS, Image, Canvas)
  * that are not fully supported in jsdom. They are skipped here and
  * should be run in a real browser environment (e.g., Playwright) as

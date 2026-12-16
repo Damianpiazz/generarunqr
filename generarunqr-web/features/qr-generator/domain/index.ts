@@ -37,10 +37,7 @@ export type {
   ExportResult,
 } from './types'
 
-export {
-  errorCorrectionFor,
-  defaultQrStyle,
-} from './types'
+export { errorCorrectionFor, defaultQrStyle } from './types'
 
 // Registro de tipos QR
 export {

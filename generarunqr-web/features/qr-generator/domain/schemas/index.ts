@@ -44,11 +44,7 @@ export const whatsappInputSchema = z.object({
     .max(15, 'El número no puede exceder 15 dígitos')
     .regex(/^[\d\s\-()+]{7,20}$/, 'Formato de teléfono inválido')
     .transform((val) => val.replace(/[\s\-()]/g, '')),
-  message: z
-    .string()
-    .max(500, 'El mensaje no puede exceder 500 caracteres')
-    .optional()
-    .default(''),
+  message: z.string().max(500, 'El mensaje no puede exceder 500 caracteres').optional().default(''),
 })
 
 // Esquema Teléfono
@@ -92,19 +88,23 @@ export const vcardInputSchema = z.object({
     .string()
     .min(1, 'El nombre es obligatorio')
     .max(100, 'El nombre no puede exceder 100 caracteres'),
-  lastName: z.string().max(100, 'El apellido no puede exceder 100 caracteres').optional().default(''),
-  phone: z
+  lastName: z
     .string()
-    .max(200, 'El teléfono no puede exceder 200 caracteres')
+    .max(100, 'El apellido no puede exceder 100 caracteres')
     .optional()
     .default(''),
+  phone: z.string().max(200, 'El teléfono no puede exceder 200 caracteres').optional().default(''),
   email: z
     .string()
     .email('Email inválido')
     .max(200, 'El email no puede exceder 200 caracteres')
     .optional()
     .default(''),
-  organization: z.string().max(200, 'La organización no puede exceder 200 caracteres').optional().default(''),
+  organization: z
+    .string()
+    .max(200, 'La organización no puede exceder 200 caracteres')
+    .optional()
+    .default(''),
   jobTitle: z.string().max(200, 'El cargo no puede exceder 200 caracteres').optional().default(''),
   website: z
     .string()
@@ -112,7 +112,11 @@ export const vcardInputSchema = z.object({
     .max(200, 'El sitio web no puede exceder 200 caracteres')
     .optional()
     .default(''),
-  address: z.string().max(200, 'La dirección no puede exceder 200 caracteres').optional().default(''),
+  address: z
+    .string()
+    .max(200, 'La dirección no puede exceder 200 caracteres')
+    .optional()
+    .default(''),
 })
 
 // Unión discriminada de todos los esquemas de entrada

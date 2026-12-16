@@ -24,9 +24,7 @@ export function GeneratorProvider({ children }: GeneratorProviderProps) {
   const [state, dispatch] = useReducer(generatorReducer, initialState)
 
   return (
-    <GeneratorContext.Provider value={{ state, dispatch }}>
-      {children}
-    </GeneratorContext.Provider>
+    <GeneratorContext.Provider value={{ state, dispatch }}>{children}</GeneratorContext.Provider>
   )
 }
 

@@ -27,9 +27,7 @@ export function buildPhonePayload(input: PhoneInput): QrContent {
   // Usamos + si el número no parece ser local (no empieza con 0)
   const hasInternationalPrefix = !normalizedPhone.startsWith('0')
 
-  const payload = hasInternationalPrefix
-    ? `tel:+${normalizedPhone}`
-    : `tel:${normalizedPhone}`
+  const payload = hasInternationalPrefix ? `tel:+${normalizedPhone}` : `tel:${normalizedPhone}`
 
   return {
     type: 'phone',

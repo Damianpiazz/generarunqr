@@ -29,7 +29,9 @@ describe('Filename Generation', () => {
       const date = new Date('2026-12-15T14:30:00')
       expect(generateFilename('url', 'png', date)).toBe('generarunqr-url-20261215-1430.png')
       expect(generateFilename('wifi', 'svg', date)).toBe('generarunqr-wifi-20261215-1430.svg')
-      expect(generateFilename('whatsapp', 'pdf', date)).toBe('generarunqr-whatsapp-20261215-1430.pdf')
+      expect(generateFilename('whatsapp', 'pdf', date)).toBe(
+        'generarunqr-whatsapp-20261215-1430.pdf',
+      )
       expect(generateFilename('phone', 'png', date)).toBe('generarunqr-phone-20261215-1430.png')
       expect(generateFilename('text', 'svg', date)).toBe('generarunqr-text-20261215-1430.svg')
       expect(generateFilename('email', 'pdf', date)).toBe('generarunqr-email-20261215-1430.pdf')

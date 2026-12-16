@@ -42,24 +42,20 @@ export function StatusRegion() {
   }, [exporting.inProgress, exporting.error, exporting.format])
 
   // Solo renderizar si hay algo que anunciar
-  if (
-    preview.status === 'idle' &&
-    !exporting.inProgress &&
-    !exporting.error &&
-    !exporting.format
-  ) {
+  if (preview.status === 'idle' && !exporting.inProgress && !exporting.error && !exporting.format) {
     return null
   }
 
-  const message = preview.status !== 'idle'
-    ? statusMessages[preview.status]
-    : exporting.inProgress
-    ? `Generando ${exporting.format}...`
-    : exporting.error
-    ? `Error al descargar: ${exporting.error}`
-    : exporting.format
-    ? `${exporting.format.toUpperCase()} descargado correctamente`
-    : ''
+  const message =
+    preview.status !== 'idle'
+      ? statusMessages[preview.status]
+      : exporting.inProgress
+        ? `Generando ${exporting.format}...`
+        : exporting.error
+          ? `Error al descargar: ${exporting.error}`
+          : exporting.format
+            ? `${exporting.format.toUpperCase()} descargado correctamente`
+            : ''
 
   if (!message) return null
 
@@ -67,10 +63,10 @@ export function StatusRegion() {
     <div
       className={cn(
         'sr-only',
-        'fixed bottom-4 right-4 z-50',
-        'min-w-[200px] max-w-[400px]',
+        'fixed right-4 bottom-4 z-50',
+        'max-w-[400px] min-w-[200px]',
         'rounded-lg border p-3',
-        'bg-background text-foreground shadow-elevation-2'
+        'bg-background text-foreground shadow-elevation-2',
       )}
       role="status"
       aria-live="polite"

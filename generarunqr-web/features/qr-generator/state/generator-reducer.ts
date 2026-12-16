@@ -76,10 +76,7 @@ export type GeneratorAction =
   | { type: 'RESET_GENERATOR' }
 
 // Reducer puro
-export function generatorReducer(
-  state: GeneratorState,
-  action: GeneratorAction
-): GeneratorState {
+export function generatorReducer(state: GeneratorState, action: GeneratorAction): GeneratorState {
   switch (action.type) {
     case 'SET_ACTIVE_TYPE': {
       const newType = action.payload

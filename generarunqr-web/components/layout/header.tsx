@@ -18,14 +18,14 @@ export function Header() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-10 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="border-border bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10 w-full border-b backdrop-blur">
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 md:h-16 md:px-10 xl:px-20">
         <div className="flex items-center gap-10">
           <Link href="/" className="flex items-center gap-2.5" aria-label="GenerarUnQR - Inicio">
-            <span className="flex size-6 items-center justify-center rounded-md bg-primary md:size-7">
-              <QrCodeIcon className="size-4 text-primary-foreground" aria-hidden="true" />
+            <span className="bg-primary flex size-6 items-center justify-center rounded-md md:size-7">
+              <QrCodeIcon className="text-primary-foreground size-4" aria-hidden="true" />
             </span>
-            <span className="text-sm font-semibold tracking-[-0.16px] text-foreground md:text-base">
+            <span className="text-foreground text-sm font-semibold tracking-[-0.16px] md:text-base">
               GenerarUnQR
             </span>
           </Link>
@@ -35,7 +35,7 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors"
               >
                 {item.label}
               </a>
@@ -45,7 +45,7 @@ export function Header() {
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
-            className="flex size-8 items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
+            className="border-border text-foreground flex size-8 items-center justify-center rounded-lg border lg:hidden"
             aria-label="Abrir menú"
           >
             <MenuIcon className="size-4" aria-hidden="true" />
@@ -60,7 +60,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="border-b border-border py-3 text-sm font-medium text-foreground transition-colors hover:text-muted-foreground"
+                  className="border-border text-foreground hover:text-muted-foreground border-b py-3 text-sm font-medium transition-colors"
                 >
                   {item.label}
                 </a>

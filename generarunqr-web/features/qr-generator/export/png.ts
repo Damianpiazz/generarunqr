@@ -10,7 +10,7 @@ import { qrCodeStylingRenderer } from '../render'
 export async function exportPng(
   content: QrContent,
   style: QrStyle,
-  sizePx: PngSizePx
+  sizePx: PngSizePx,
 ): Promise<ExportResult> {
   const blob = await qrCodeStylingRenderer.renderPng({
     content,

@@ -17,7 +17,15 @@ import { DownloadBar } from './download-bar'
 import { exportSvg, exportPng, exportPdf, downloadWithRetry, checkPdfLegibility } from '../export'
 import { validateAndProcessLogo } from '../domain'
 import { analytics } from '../analytics'
-import type { QrType, QrInput, QrContent, QrStyle, ExportFormat, PngSizePx, PdfSizeMm } from '../domain'
+import type {
+  QrType,
+  QrInput,
+  QrContent,
+  QrStyle,
+  ExportFormat,
+  PngSizePx,
+  PdfSizeMm,
+} from '../domain'
 import { schemasByType } from '../domain'
 import { measureQrCapacity } from '../domain'
 import { validateContrast } from '../domain'
@@ -29,7 +37,17 @@ const defaultDrafts: Record<QrType, QrInput> = {
   phone: { type: 'phone', phone: '' },
   text: { type: 'text', text: '' },
   email: { type: 'email', to: '', subject: '', body: '' },
-  vcard: { type: 'vcard', firstName: '', lastName: '', phone: '', email: '', organization: '', jobTitle: '', website: '', address: '' },
+  vcard: {
+    type: 'vcard',
+    firstName: '',
+    lastName: '',
+    phone: '',
+    email: '',
+    organization: '',
+    jobTitle: '',
+    website: '',
+    address: '',
+  },
 }
 
 function QrGeneratorInner() {
@@ -44,7 +62,10 @@ function QrGeneratorInner() {
 
   useEffect(() => {
     if (!state.drafts[state.activeType]) {
-      dispatch({ type: 'REPLACE_DRAFT', payload: { type: state.activeType, data: defaultDrafts[state.activeType] } })
+      dispatch({
+        type: 'REPLACE_DRAFT',
+        payload: { type: state.activeType, data: defaultDrafts[state.activeType] },
+      })
     }
     // Reset touched fields when type changes - defer to avoid cascading renders
     setTimeout(() => {
@@ -73,7 +94,15 @@ function QrGeneratorInner() {
       return
     }
 
-    const { buildUrlPayload, buildWifiPayload, buildWhatsappPayload, buildPhonePayload, buildTextPayload, buildEmailPayload, buildVcardPayload } = await import('../domain')
+    const {
+      buildUrlPayload,
+      buildWifiPayload,
+      buildWhatsappPayload,
+      buildPhonePayload,
+      buildTextPayload,
+      buildEmailPayload,
+      buildVcardPayload,
+    } = await import('../domain')
 
     let content: QrContent
     try {
@@ -83,10 +112,20 @@ function QrGeneratorInner() {
           content = buildUrlPayload(data as { type: 'url'; url: string })
           break
         case 'wifi':
-          content = buildWifiPayload(data as { type: 'wifi'; ssid: string; security: 'WPA' | 'WEP' | 'OPEN'; password: string; hidden: boolean })
+          content = buildWifiPayload(
+            data as {
+              type: 'wifi'
+              ssid: string
+              security: 'WPA' | 'WEP' | 'OPEN'
+              password: string
+              hidden: boolean
+            },
+          )
           break
         case 'whatsapp':
-          content = buildWhatsappPayload(data as { type: 'whatsapp'; phone: string; message: string })
+          content = buildWhatsappPayload(
+            data as { type: 'whatsapp'; phone: string; message: string },
+          )
           break
         case 'phone':
           content = buildPhonePayload(data as { type: 'phone'; phone: string })
@@ -95,10 +134,24 @@ function QrGeneratorInner() {
           content = buildTextPayload(data as { type: 'text'; text: string })
           break
         case 'email':
-          content = buildEmailPayload(data as { type: 'email'; to: string; subject: string; body: string })
+          content = buildEmailPayload(
+            data as { type: 'email'; to: string; subject: string; body: string },
+          )
           break
         case 'vcard':
-          content = buildVcardPayload(data as { type: 'vcard'; firstName: string; lastName: string; phone: string; email: string; organization: string; jobTitle: string; website: string; address: string })
+          content = buildVcardPayload(
+            data as {
+              type: 'vcard'
+              firstName: string
+              lastName: string
+              phone: string
+              email: string
+              organization: string
+              jobTitle: string
+              website: string
+              address: string
+            },
+          )
           break
       }
     } catch (error) {
@@ -106,7 +159,10 @@ function QrGeneratorInner() {
         type: 'SET_PREVIEW',
         payload: {
           status: 'error',
-          error: { code: 'PAYLOAD_NOT_ENCODABLE', message: error instanceof Error ? error.message : 'Error al construir el payload' },
+          error: {
+            code: 'PAYLOAD_NOT_ENCODABLE',
+            message: error instanceof Error ? error.message : 'Error al construir el payload',
+          },
         },
       })
       return
@@ -123,7 +179,8 @@ function QrGeneratorInner() {
             status: 'error',
             error: {
               code: 'CAPACITY_EXCEEDED',
-              message: 'El contenido es demasiado largo para este QR. Reduce el texto o quita el logotipo.',
+              message:
+                'El contenido es demasiado largo para este QR. Reduce el texto o quita el logotipo.',
             },
           },
         })
@@ -200,7 +257,10 @@ function QrGeneratorInner() {
     const nextValue = field === 'hidden' ? value === 'true' : value
     dispatch({
       type: 'UPDATE_DRAFT',
-      payload: { type: state.activeType, data: { type: state.activeType, [field]: nextValue } as Partial<QrInput> },
+      payload: {
+        type: state.activeType,
+        data: { type: state.activeType, [field]: nextValue } as Partial<QrInput>,
+      },
     })
   }
 
@@ -262,7 +322,11 @@ function QrGeneratorInner() {
           break
         case 'pdf':
           if (size) {
-            const legibility = await checkPdfLegibility(state.preview.content, state.style, size as PdfSizeMm)
+            const legibility = await checkPdfLegibility(
+              state.preview.content,
+              state.style,
+              size as PdfSizeMm,
+            )
             if (legibility.warning) {
               // Warning logged internally, not exposed to user console
             }
@@ -278,7 +342,10 @@ function QrGeneratorInner() {
       dispatch({ type: 'EXPORT_SUCCESS' })
       analytics.qrDownloaded(format, state.activeType)
     } catch (error) {
-      dispatch({ type: 'EXPORT_ERROR', payload: error instanceof Error ? error.message : 'Error al descargar' })
+      dispatch({
+        type: 'EXPORT_ERROR',
+        payload: error instanceof Error ? error.message : 'Error al descargar',
+      })
     }
   }
 
@@ -292,23 +359,23 @@ function QrGeneratorInner() {
     <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-5 lg:grid-cols-[minmax(0,760px)_488px] lg:justify-center lg:gap-8">
       {/* Columna de configuración */}
       <div className="flex min-w-0 flex-col gap-5">
-        <section className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-4 md:p-7">
+        <section className="border-border bg-card flex flex-col gap-6 rounded-2xl border p-4 md:p-7">
           <div className="flex items-center gap-3">
-            <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-secondary text-[11px] font-semibold text-foreground">
+            <span className="bg-secondary text-foreground flex size-[22px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold">
               1
             </span>
-            <h2 className="text-[15px] font-semibold text-foreground">Elige el tipo de QR</h2>
+            <h2 className="text-foreground text-[15px] font-semibold">Elige el tipo de QR</h2>
           </div>
 
           <QrTypeSelector selectedType={state.activeType} onTypeChange={handleTypeChange} />
 
-          <div className="h-px w-full bg-border" aria-hidden="true" />
+          <div className="bg-border h-px w-full" aria-hidden="true" />
 
           <div className="flex items-center gap-3">
-            <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-secondary text-[11px] font-semibold text-foreground">
+            <span className="bg-secondary text-foreground flex size-[22px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold">
               2
             </span>
-            <h2 className="text-[15px] font-semibold text-foreground">Completa el contenido</h2>
+            <h2 className="text-foreground text-[15px] font-semibold">Completa el contenido</h2>
           </div>
 
           <QrForm
@@ -343,7 +410,7 @@ function QrGeneratorInner() {
           <section
             id="style-panel"
             aria-label="Personalizar diseño"
-            className="rounded-2xl border border-border bg-card p-4 md:p-7"
+            className="border-border bg-card rounded-2xl border p-4 md:p-7"
           >
             <StylePanel
               style={state.style}
@@ -352,7 +419,11 @@ function QrGeneratorInner() {
               onLogoUpload={handleLogoUpload}
               onLogoRemove={handleLogoRemove}
               onReset={handleStyleReset}
-              contrastWarning={state.preview.status === 'ready' ? validateContrast(state.style.foreground, state.style.background) : null}
+              contrastWarning={
+                state.preview.status === 'ready'
+                  ? validateContrast(state.style.foreground, state.style.background)
+                  : null
+              }
             />
           </section>
         )}
@@ -367,7 +438,11 @@ function QrGeneratorInner() {
             preview={state.preview}
             exporting={state.exporting}
             activeType={state.activeType}
-            contrastValid={state.preview.status === 'ready' ? validateContrast(state.style.foreground, state.style.background).passesAA : false}
+            contrastValid={
+              state.preview.status === 'ready'
+                ? validateContrast(state.style.foreground, state.style.background).passesAA
+                : false
+            }
             onDownload={handleDownload}
           />
         </div>

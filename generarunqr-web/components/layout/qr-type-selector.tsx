@@ -13,14 +13,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-export type QrType =
-  | 'url'
-  | 'wifi'
-  | 'whatsapp'
-  | 'phone'
-  | 'text'
-  | 'email'
-  | 'vcard'
+export type QrType = 'url' | 'wifi' | 'whatsapp' | 'phone' | 'text' | 'email' | 'vcard'
 
 interface QrTypeConfig {
   type: QrType
@@ -61,19 +54,15 @@ export function QrTypeSelector({ selectedType, onTypeChange }: QrTypeSelectorPro
             role="radio"
             aria-checked={isSelected}
             className={cn(
-              'relative flex h-[68px] flex-col justify-between rounded-lg border-2 bg-background p-3 text-left transition-colors md:h-[76px]',
-              isSelected
-                ? 'border-primary'
-                : 'border-border hover:border-border-strong',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
+              'bg-background relative flex h-[68px] flex-col justify-between rounded-lg border-2 p-3 text-left transition-colors md:h-[76px]',
+              isSelected ? 'border-primary' : 'border-border hover:border-border-strong',
+              'focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
             )}
           >
             <span
               className={cn(
                 'flex size-7 items-center justify-center rounded-md transition-colors',
-                isSelected
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-secondary text-foreground'
+                isSelected ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground',
               )}
               aria-hidden="true"
             >
@@ -82,7 +71,7 @@ export function QrTypeSelector({ selectedType, onTypeChange }: QrTypeSelectorPro
             <span className="text-label-md text-foreground">{qrType.label}</span>
             {isSelected && (
               <CircleCheckIcon
-                className="absolute right-3 top-3 size-3.5 text-primary"
+                className="text-primary absolute top-3 right-3 size-3.5"
                 aria-hidden="true"
               />
             )}

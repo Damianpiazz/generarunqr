@@ -88,10 +88,7 @@ export type ContrastResult = {
  * - Bloquea descarga por debajo de 3:1 o si primer plano más claro que fondo
  * - El aviso no depende solo del color
  */
-export function validateContrast(
-  foreground: HexColor,
-  background: HexColor
-): ContrastResult {
+export function validateContrast(foreground: HexColor, background: HexColor): ContrastResult {
   const ratio = getContrastRatio(foreground, background)
   const foregroundLighter = isForegroundLighter(foreground, background)
   const passesAA = ratio >= 4.5

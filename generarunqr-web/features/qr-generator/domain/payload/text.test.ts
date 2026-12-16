@@ -41,24 +41,30 @@ describe('Text Payload', () => {
     })
 
     it('should throw for empty text', () => {
-      expect(() => buildTextPayload({
-        type: 'text',
-        text: '',
-      })).toThrow('El texto no puede estar vacío')
+      expect(() =>
+        buildTextPayload({
+          type: 'text',
+          text: '',
+        }),
+      ).toThrow('El texto no puede estar vacío')
     })
 
     it('should throw for whitespace-only text', () => {
-      expect(() => buildTextPayload({
-        type: 'text',
-        text: '   \n\t  ',
-      })).toThrow('El texto no puede estar vacío')
+      expect(() =>
+        buildTextPayload({
+          type: 'text',
+          text: '   \n\t  ',
+        }),
+      ).toThrow('El texto no puede estar vacío')
     })
 
     it('should throw for text exceeding 1000 characters', () => {
-      expect(() => buildTextPayload({
-        type: 'text',
-        text: 'a'.repeat(1001),
-      })).toThrow('El texto no puede exceder 1000 caracteres')
+      expect(() =>
+        buildTextPayload({
+          type: 'text',
+          text: 'a'.repeat(1001),
+        }),
+      ).toThrow('El texto no puede exceder 1000 caracteres')
     })
 
     it('should accept text at exactly 1000 characters', () => {

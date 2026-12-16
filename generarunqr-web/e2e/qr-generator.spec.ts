@@ -25,7 +25,10 @@ async function gotoGenerator(page: Page) {
 
 async function selectType(page: Page, label: string) {
   await page.getByRole('radio', { name: label, exact: true }).click()
-  await expect(page.getByRole('radio', { name: label, exact: true })).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByRole('radio', { name: label, exact: true })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
 }
 
 async function expectPreviewReady(page: Page, typeLabel: string) {
@@ -43,7 +46,9 @@ async function openStylePanel(page: Page) {
   if (await panel.isVisible()) return
   // El botón tiene nombre accesible concatenado "Generar y personalizarPersonalizar diseño" cuando está cerrado
   // y "Ocultar personalización" cuando está abierto
-  const btn = page.locator('#generador').getByRole('button', { name: /personalizar|generar y personalizar/i })
+  const btn = page
+    .locator('#generador')
+    .getByRole('button', { name: /personalizar|generar y personalizar/i })
   await expect(btn).toBeVisible()
   await btn.click()
   await expect(panel).toBeVisible()
@@ -68,7 +73,9 @@ test.describe('GenerarUnQR - flujos principales', () => {
     expect(pageErrors, `Errores de página: ${pageErrors.join('\n')}`).toEqual([])
   })
 
-  test('flujo URL: válido genera QR y habilita descarga; inválido muestra error', async ({ page }) => {
+  test('flujo URL: válido genera QR y habilita descarga; inválido muestra error', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorCollectors(page)
     await gotoGenerator(page)
     await selectType(page, 'Enlace')
@@ -181,7 +188,9 @@ test.describe('GenerarUnQR - flujos principales', () => {
     await expectPreviewInvalid(page)
   })
 
-  test('personalización: abrir panel, cambiar preset/patrón/esquina/margen y resetear', async ({ page }) => {
+  test('personalización: abrir panel, cambiar preset/patrón/esquina/margen y resetear', async ({
+    page,
+  }) => {
     await gotoGenerator(page)
     await page.getByLabel('Enlace de destino *').fill('https://ejemplo.com')
     await expectPreviewReady(page, 'Enlace')
@@ -222,7 +231,9 @@ test.describe('GenerarUnQR - flujos principales', () => {
     await fg.fill('#ffffff')
     await page.getByLabel('Color de fondo *').fill('#ffffff')
 
-    await expect(page.getByText(/Contraste crítico|Contraste insuficiente/i).first()).toBeVisible({ timeout: 5000 })
+    await expect(page.getByText(/Contraste crítico|Contraste insuficiente/i).first()).toBeVisible({
+      timeout: 5000,
+    })
     await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeDisabled()
   })
 
@@ -248,7 +259,9 @@ test.describe('GenerarUnQR - flujos principales', () => {
     expect(download.suggestedFilename()).toMatch(/\.png$/i)
   })
 
-  test('preview sticky en desktop: se mantiene visible al scrollear dentro del generador y se suelta al salir', async ({ page }, testInfo) => {
+  test('preview sticky en desktop: se mantiene visible al scrollear dentro del generador y se suelta al salir', async ({
+    page,
+  }, testInfo) => {
     test.skip(testInfo.project.name.includes('mobile'), 'Sticky solo aplica en layout desktop (lg)')
 
     await gotoGenerator(page)

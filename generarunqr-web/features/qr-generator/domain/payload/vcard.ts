@@ -48,16 +48,7 @@ function buildVCardLine(name: string, value: string): string {
 }
 
 export function buildVcardPayload(input: VcardInput): QrContent {
-  const {
-    firstName,
-    lastName,
-    phone,
-    email,
-    organization,
-    jobTitle,
-    website,
-    address,
-  } = input
+  const { firstName, lastName, phone, email, organization, jobTitle, website, address } = input
 
   // Validar nombre obligatorio
   if (!firstName || !firstName.trim()) {
@@ -95,10 +86,7 @@ export function buildVcardPayload(input: VcardInput): QrContent {
     throw new Error('El sitio web debe ser una URL válida con http:// o https://')
   }
 
-  const lines: string[] = [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-  ]
+  const lines: string[] = ['BEGIN:VCARD', 'VERSION:3.0']
 
   // N: Apellido;Nombre;;;
   const nValue = `${escapeVCardValue(lastName)};${escapeVCardValue(firstName)};;;`

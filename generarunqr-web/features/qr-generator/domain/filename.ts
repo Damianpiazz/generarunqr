@@ -29,7 +29,7 @@ const extensionByFormat: Record<ExportFormat, string> = {
 export function generateFilename(
   type: QrType,
   exportFormat: ExportFormat,
-  date: Date = new Date()
+  date: Date = new Date(),
 ): string {
   const typeSlug = typeSlugs[type]
   const timestamp = formatDate(date, 'yyyyMMdd-HHmm')

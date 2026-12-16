@@ -7,10 +7,7 @@ import type { ExportResult, QrContent, QrStyle } from '../domain'
 import { generateFilename } from '../domain'
 import { qrCodeStylingRenderer } from '../render'
 
-export async function exportSvg(
-  content: QrContent,
-  style: QrStyle
-): Promise<ExportResult> {
+export async function exportSvg(content: QrContent, style: QrStyle): Promise<ExportResult> {
   // Usar tamaño de presentación (512px) para el SVG canónico
   // El SVG es vectorial, el tamaño no importa para la calidad
   const svgString = await qrCodeStylingRenderer.renderSvg({

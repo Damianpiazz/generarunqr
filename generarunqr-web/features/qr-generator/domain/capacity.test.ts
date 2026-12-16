@@ -17,7 +17,7 @@ describe('Capacity Calculation', () => {
     it('should return metrics for short URL', () => {
       const result = measureQrCapacity(
         { type: 'url', payload: 'https://ejemplo.com' } as QrContent,
-        'M'
+        'M',
       )
       expect(result.moduleCount).toBeGreaterThan(0)
       expect(result.version).toBeGreaterThanOrEqual(1)
@@ -27,17 +27,20 @@ describe('Capacity Calculation', () => {
     it('should return higher version for longer payload', () => {
       const shortResult = measureQrCapacity(
         { type: 'url', payload: 'https://a.com' } as QrContent,
-        'M'
+        'M',
       )
       const longResult = measureQrCapacity(
         { type: 'url', payload: 'https://ejemplo.com/' + 'a'.repeat(500) } as QrContent,
-        'M'
+        'M',
       )
       expect(longResult.version).toBeGreaterThanOrEqual(shortResult.version)
     })
 
     it('should return higher moduleCount for H error correction vs M', () => {
-      const payload = { type: 'url', payload: 'https://ejemplo.com/' + 'a'.repeat(200) } as QrContent
+      const payload = {
+        type: 'url',
+        payload: 'https://ejemplo.com/' + 'a'.repeat(200),
+      } as QrContent
       const mResult = measureQrCapacity(payload, 'M')
       const hResult = measureQrCapacity(payload, 'H')
       expect(hResult.moduleCount).toBeGreaterThanOrEqual(mResult.moduleCount)
@@ -48,26 +51,20 @@ describe('Capacity Calculation', () => {
     it('should return true for payload within capacity', () => {
       const result = checkCapacity(
         { type: 'url', payload: 'https://ejemplo.com' } as QrContent,
-        'M'
+        'M',
       )
       expect(result).toBe(true)
     })
 
     it('should return true for payload at capacity limit', () => {
       // Payload que cabe en versión 40 M
-      const result = checkCapacity(
-        { type: 'text', payload: 'a'.repeat(2000) } as QrContent,
-        'M'
-      )
+      const result = checkCapacity({ type: 'text', payload: 'a'.repeat(2000) } as QrContent, 'M')
       expect(result).toBe(true)
     })
 
     it('should return false for payload exceeding capacity', () => {
       // Payload muy largo que excede versión 40
-      const result = checkCapacity(
-        { type: 'text', payload: 'a'.repeat(3000) } as QrContent,
-        'M'
-      )
+      const result = checkCapacity({ type: 'text', payload: 'a'.repeat(3000) } as QrContent, 'M')
       expect(result).toBe(false)
     })
 
@@ -129,7 +126,7 @@ describe('Capacity Calculation', () => {
     it('should return detailed capacity info', () => {
       const info = getCapacityInfo(
         { type: 'url', payload: 'https://ejemplo.com' } as QrContent,
-        'M'
+        'M',
       )
       expect(info).toHaveProperty('fits')
       expect(info).toHaveProperty('version')
@@ -142,10 +139,7 @@ describe('Capacity Calculation', () => {
     })
 
     it('should show high usage for large payload', () => {
-      const info = getCapacityInfo(
-        { type: 'text', payload: 'a'.repeat(2000) } as QrContent,
-        'M'
-      )
+      const info = getCapacityInfo({ type: 'text', payload: 'a'.repeat(2000) } as QrContent, 'M')
       // 2000 bytes / 2953 max ≈ 67%, may not be > 80
       expect(info.usagePercent).toBeGreaterThan(50)
     })

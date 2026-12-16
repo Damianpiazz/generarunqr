@@ -9,7 +9,10 @@ import type { QrContent, ErrorCorrectionLevel, QrMetrics } from './types'
 /**
  * Obtiene las métricas reales del QR (versión, moduleCount, capacidad)
  */
-export function measureQrCapacity(content: QrContent, errorCorrection: ErrorCorrectionLevel): QrMetrics {
+export function measureQrCapacity(
+  content: QrContent,
+  errorCorrection: ErrorCorrectionLevel,
+): QrMetrics {
   try {
     const typeNumber = 0 // auto-determine version
     const qr = qrcode(typeNumber, errorCorrection)
@@ -58,7 +61,10 @@ export function getMaxCapacityBytes(errorCorrection: ErrorCorrectionLevel): numb
 /**
  * Estima si un payload podría exceder la capacidad basado en longitud
  */
-export function estimateCapacityExceeded(payload: string, errorCorrection: ErrorCorrectionLevel): boolean {
+export function estimateCapacityExceeded(
+  payload: string,
+  errorCorrection: ErrorCorrectionLevel,
+): boolean {
   const maxBytes = getMaxCapacityBytes(errorCorrection)
   const payloadBytes = new TextEncoder().encode(payload).length
   return payloadBytes > maxBytes
@@ -67,7 +73,10 @@ export function estimateCapacityExceeded(payload: string, errorCorrection: Error
 /**
  * Obtiene información detallada de capacidad para mensajes de error
  */
-export function getCapacityInfo(content: QrContent, errorCorrection: ErrorCorrectionLevel): {
+export function getCapacityInfo(
+  content: QrContent,
+  errorCorrection: ErrorCorrectionLevel,
+): {
   fits: boolean
   version: number
   moduleCount: number

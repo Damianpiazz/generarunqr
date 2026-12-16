@@ -14,14 +14,24 @@ import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
+import { Field, FieldLabel, FieldError, FieldGroup } from '@/components/ui/field'
+import type {
+  QrStyle,
+  HexColor,
+  ModulePattern,
+  CornerStyle,
+  MarginModules,
+} from '@/features/qr-generator/domain'
 import {
-  Field,
-  FieldLabel,
-  FieldError,
-  FieldGroup,
-} from '@/components/ui/field'
-import type { QrStyle, HexColor, ModulePattern, CornerStyle, MarginModules } from '@/features/qr-generator/domain'
-import { modulePatterns, modulePatternLabels, cornerStyles, cornerStyleLabels, marginOptions, colorPresets, presetIds, defaultQrStyle } from '@/features/qr-generator/domain'
+  modulePatterns,
+  modulePatternLabels,
+  cornerStyles,
+  cornerStyleLabels,
+  marginOptions,
+  colorPresets,
+  presetIds,
+  defaultQrStyle,
+} from '@/features/qr-generator/domain'
 import { validateContrast, type ContrastResult } from '@/features/qr-generator/domain'
 import { ImageIcon, RotateCcwIcon, AlertTriangleIcon } from 'lucide-react'
 
@@ -48,7 +58,7 @@ function StyleOptionPreview({
           style: { ...defaultQrStyle, foreground, background, pattern, corner, logo: null },
           errorCorrection: 'M',
           targetSizePx: 96,
-        })
+        }),
       )
       .then((svg) => {
         if (!cancelled) {
@@ -180,7 +190,7 @@ export function StylePanel({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-heading-sm font-semibold text-foreground">Personalizar diseño</h3>
+        <h3 className="text-heading-sm text-foreground font-semibold">Personalizar diseño</h3>
         <Button variant="ghost" size="sm" onClick={handleResetClick}>
           <RotateCcwIcon className="mr-1.5 h-4 w-4" aria-hidden="true" />
           Restablecer
@@ -190,20 +200,22 @@ export function StylePanel({
       {contrastWarning && (contrastWarning.showsWarning || contrastWarning.blocksDownload) && (
         <div
           className={cn(
-            'relative p-3 rounded-lg border text-sm',
+            'relative rounded-lg border p-3 text-sm',
             contrastWarning.blocksDownload
               ? 'bg-destructive/10 border-destructive/50 text-destructive'
-              : 'bg-muted/50 border-border text-muted-foreground'
+              : 'bg-muted/50 border-border text-muted-foreground',
           )}
           role="alert"
         >
           <div className="flex items-start gap-2">
-            <AlertTriangleIcon className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <div>
               {contrastWarning.blocksDownload ? (
                 <>
-                  <p className="font-medium">Contraste crítico: {contrastWarning.ratio.toFixed(1)}:1</p>
-                  <p className="text-xs mt-0.5">
+                  <p className="font-medium">
+                    Contraste crítico: {contrastWarning.ratio.toFixed(1)}:1
+                  </p>
+                  <p className="mt-0.5 text-xs">
                     {contrastWarning.foregroundLighter
                       ? 'El primer plano es más claro que el fondo.'
                       : 'Ratio por debajo de 3:1. La descarga está bloqueada.'}
@@ -211,8 +223,12 @@ export function StylePanel({
                 </>
               ) : (
                 <>
-                  <p className="font-medium">Contraste bajo: {contrastWarning.ratio.toFixed(1)}:1</p>
-                  <p className="text-xs mt-0.5">No cumple WCAG AA (4.5:1). Verifica la legibilidad antes de imprimir.</p>
+                  <p className="font-medium">
+                    Contraste bajo: {contrastWarning.ratio.toFixed(1)}:1
+                  </p>
+                  <p className="mt-0.5 text-xs">
+                    No cumple WCAG AA (4.5:1). Verifica la legibilidad antes de imprimir.
+                  </p>
                 </>
               )}
             </div>
@@ -223,10 +239,14 @@ export function StylePanel({
       <Separator />
 
       <section className="space-y-4">
-        <h4 className="text-label-lg font-medium text-foreground">Colores</h4>
+        <h4 className="text-label-lg text-foreground font-medium">Colores</h4>
 
         <div className="space-y-2">
-          <div className="flex items-center gap-2 flex-wrap" role="group" aria-label="Presets de color">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Presets de color"
+          >
             {presetIds.map((presetId) => {
               const preset = colorPresets[presetId]
               const isActive = style.presetId === presetId
@@ -237,8 +257,10 @@ export function StylePanel({
                   onClick={() => handlePresetClick(presetId)}
                   className={cn(
                     'relative h-8 w-8 rounded-lg border-2 transition-all',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    isActive ? 'border-primary ring-2 ring-primary/20' : 'border-border hover:border-border-strong'
+                    'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',
+                    isActive
+                      ? 'border-primary ring-primary/20 ring-2'
+                      : 'border-border hover:border-border-strong',
                   )}
                   style={{ backgroundColor: preset.background }}
                   aria-pressed={isActive}
@@ -251,7 +273,13 @@ export function StylePanel({
                   />
                   {isActive && (
                     <span className="relative flex h-full w-full items-center justify-center">
-                      <svg className="h-4 w-4 text-primary-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3}>
+                      <svg
+                        className="text-primary-foreground h-4 w-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={3}
+                      >
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </span>
@@ -276,13 +304,15 @@ export function StylePanel({
                 pattern="#[0-9a-fA-F]{6}"
                 className="w-28 font-mono text-sm"
                 aria-invalid={!!contrastWarning?.blocksDownload}
-                aria-describedby={!!contrastWarning?.blocksDownload ? `${foregroundId}-error` : undefined}
+                aria-describedby={
+                  !!contrastWarning?.blocksDownload ? `${foregroundId}-error` : undefined
+                }
               />
               <input
                 type="color"
                 value={style.foreground}
                 onChange={(e) => handleColorChange('foreground', e.target.value)}
-                className="h-8 w-8 rounded-lg border border-border cursor-pointer"
+                className="border-border h-8 w-8 cursor-pointer rounded-lg border"
                 aria-label="Selector de color primer plano"
               />
             </div>
@@ -306,13 +336,15 @@ export function StylePanel({
                 pattern="#[0-9a-fA-F]{6}"
                 className="w-28 font-mono text-sm"
                 aria-invalid={!!contrastWarning?.blocksDownload}
-                aria-describedby={!!contrastWarning?.blocksDownload ? `${backgroundId}-error` : undefined}
+                aria-describedby={
+                  !!contrastWarning?.blocksDownload ? `${backgroundId}-error` : undefined
+                }
               />
               <input
                 type="color"
                 value={style.background}
                 onChange={(e) => handleColorChange('background', e.target.value)}
-                className="h-8 w-8 rounded-lg border border-border cursor-pointer"
+                className="border-border h-8 w-8 cursor-pointer rounded-lg border"
                 aria-label="Selector de color fondo"
               />
             </div>
@@ -328,7 +360,7 @@ export function StylePanel({
       <Separator />
 
       <section className="space-y-4">
-        <h4 className="text-label-lg font-medium text-foreground">Forma de los módulos</h4>
+        <h4 className="text-label-lg text-foreground font-medium">Forma de los módulos</h4>
 
         <FieldGroup>
           <Field>
@@ -348,11 +380,9 @@ export function StylePanel({
                     aria-checked={isSelected}
                     onClick={() => onStyleChange({ pattern })}
                     className={cn(
-                      'flex flex-col items-center gap-2 rounded-lg border-2 bg-background p-2 transition-colors',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-                      isSelected
-                        ? 'border-primary'
-                        : 'border-border hover:border-border-strong'
+                      'bg-background flex flex-col items-center gap-2 rounded-lg border-2 p-2 transition-colors',
+                      'focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+                      isSelected ? 'border-primary' : 'border-border hover:border-border-strong',
                     )}
                   >
                     <StyleOptionPreview
@@ -361,9 +391,7 @@ export function StylePanel({
                       foreground={style.foreground}
                       background={style.background}
                     />
-                    <span className="text-xs text-foreground">
-                      {modulePatternLabels[pattern]}
-                    </span>
+                    <span className="text-foreground text-xs">{modulePatternLabels[pattern]}</span>
                   </button>
                 )
               })}
@@ -387,11 +415,9 @@ export function StylePanel({
                     aria-checked={isSelected}
                     onClick={() => onStyleChange({ corner })}
                     className={cn(
-                      'flex flex-col items-center gap-2 rounded-lg border-2 bg-background p-2 transition-colors',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-                      isSelected
-                        ? 'border-primary'
-                        : 'border-border hover:border-border-strong'
+                      'bg-background flex flex-col items-center gap-2 rounded-lg border-2 p-2 transition-colors',
+                      'focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+                      isSelected ? 'border-primary' : 'border-border hover:border-border-strong',
                     )}
                   >
                     <StyleOptionPreview
@@ -400,9 +426,7 @@ export function StylePanel({
                       foreground={style.foreground}
                       background={style.background}
                     />
-                    <span className="text-xs text-foreground">
-                      {cornerStyleLabels[corner]}
-                    </span>
+                    <span className="text-foreground text-xs">{cornerStyleLabels[corner]}</span>
                   </button>
                 )
               })}
@@ -414,7 +438,7 @@ export function StylePanel({
       <Separator />
 
       <section className="space-y-4">
-        <h4 className="text-label-lg font-medium text-foreground">Zona de silencio</h4>
+        <h4 className="text-label-lg text-foreground font-medium">Zona de silencio</h4>
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor={marginId}>Margen</FieldLabel>
@@ -429,7 +453,7 @@ export function StylePanel({
                 className="flex-1"
                 aria-valuetext={`${style.marginModules} módulos`}
               />
-              <div className="w-8 text-right text-sm font-mono text-muted-foreground">
+              <div className="text-muted-foreground w-8 text-right font-mono text-sm">
                 {style.marginModules}
               </div>
             </div>
@@ -440,13 +464,13 @@ export function StylePanel({
       <Separator />
 
       <section className="space-y-4">
-        <h4 className="text-label-lg font-medium text-foreground">Logotipo</h4>
+        <h4 className="text-label-lg text-foreground font-medium">Logotipo</h4>
 
         {logo ? (
           <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-muted/50">
+            <div className="border-border bg-muted/50 flex items-center justify-between rounded-lg border p-3">
               <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-lg border border-border bg-background flex items-center justify-center overflow-hidden">
+                <div className="border-border bg-background flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg border">
                   <img
                     src={logo.dataUrl}
                     alt=""
@@ -455,9 +479,10 @@ export function StylePanel({
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-foreground">Logotipo cargado</p>
-                  <p className="text-xs text-muted-foreground">
-                    {logo.width}×{logo.height} px · {logo.kind.toUpperCase()} · {(logo.bytes / 1024).toFixed(1)} KB
+                  <p className="text-foreground text-sm font-medium">Logotipo cargado</p>
+                  <p className="text-muted-foreground text-xs">
+                    {logo.width}×{logo.height} px · {logo.kind.toUpperCase()} ·{' '}
+                    {(logo.bytes / 1024).toFixed(1)} KB
                   </p>
                 </div>
               </div>
@@ -470,23 +495,28 @@ export function StylePanel({
           <>
             {logoError && (
               <div
-                className="relative rounded-lg border-2 p-4 text-center transition-colors border-destructive/50 bg-destructive/5"
+                className="border-destructive/50 bg-destructive/5 relative rounded-lg border-2 p-4 text-center transition-colors"
                 role="alert"
               >
                 <div className="flex flex-col items-center gap-2">
-                  <div className="h-10 w-10 rounded-lg border border-destructive/20 bg-destructive/10 flex items-center justify-center">
-                    <ImageIcon className="h-5 w-5 text-destructive" aria-hidden="true" />
+                  <div className="border-destructive/20 bg-destructive/10 flex h-10 w-10 items-center justify-center rounded-lg border">
+                    <ImageIcon className="text-destructive h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-destructive">
-                      {logoError.code === 'INVALID_TYPE' ? 'Formato no compatible' :
-                       logoError.code === 'FILE_TOO_LARGE' ? 'Archivo demasiado grande' :
-                       logoError.code === 'INVALID_SIGNATURE' ? 'Firma inválida' :
-                       logoError.code === 'DIMENSIONS_TOO_LARGE' ? 'Dimensiones excesivas' :
-                       logoError.code === 'DECODE_FAILED' ? 'No se pudo decodificar' :
-                       'Error al subir el logotipo'}
+                    <p className="text-destructive text-sm font-medium">
+                      {logoError.code === 'INVALID_TYPE'
+                        ? 'Formato no compatible'
+                        : logoError.code === 'FILE_TOO_LARGE'
+                          ? 'Archivo demasiado grande'
+                          : logoError.code === 'INVALID_SIGNATURE'
+                            ? 'Firma inválida'
+                            : logoError.code === 'DIMENSIONS_TOO_LARGE'
+                              ? 'Dimensiones excesivas'
+                              : logoError.code === 'DECODE_FAILED'
+                                ? 'No se pudo decodificar'
+                                : 'Error al subir el logotipo'}
                     </p>
-                    <p className="text-xs text-destructive/80 mt-0.5">{logoError.message}</p>
+                    <p className="text-destructive/80 mt-0.5 text-xs">{logoError.message}</p>
                   </div>
                 </div>
               </div>
@@ -495,8 +525,10 @@ export function StylePanel({
               className={cn(
                 'relative rounded-lg border-2 p-6 text-center transition-colors',
                 'border-dashed',
-                isDragActive ? 'border-primary bg-primary/5' : 'border-border hover:border-border-strong',
-                logoError ? 'border-destructive/50' : ''
+                isDragActive
+                  ? 'border-primary bg-primary/5'
+                  : 'border-border hover:border-border-strong',
+                logoError ? 'border-destructive/50' : '',
               )}
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
@@ -507,22 +539,31 @@ export function StylePanel({
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
                 onChange={handleFileChange}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                 aria-label="Seleccionar archivo de logotipo"
                 aria-invalid={!!logoError}
               />
               <div className="relative flex flex-col items-center gap-3">
-                <ImageIcon className={cn('h-12 w-12', logoError ? 'text-destructive' : 'text-muted-foreground')} aria-hidden="true" />
+                <ImageIcon
+                  className={cn(
+                    'h-12 w-12',
+                    logoError ? 'text-destructive' : 'text-muted-foreground',
+                  )}
+                  aria-hidden="true"
+                />
                 <div>
-                  <p className="text-label-lg font-medium text-foreground">Arrastra tu logotipo aquí</p>
-                  <p className="text-sm text-muted-foreground">o haz clic para seleccionar</p>
+                  <p className="text-label-lg text-foreground font-medium">
+                    Arrastra tu logotipo aquí
+                  </p>
+                  <p className="text-muted-foreground text-sm">o haz clic para seleccionar</p>
                 </div>
-                <p className="text-xs text-muted-foreground">PNG, JPEG o WebP · se ajusta automáticamente al QR</p>
+                <p className="text-muted-foreground text-xs">
+                  PNG, JPEG o WebP · se ajusta automáticamente al QR
+                </p>
               </div>
             </div>
           </>
         )}
-
       </section>
     </div>
   )

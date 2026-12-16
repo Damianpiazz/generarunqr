@@ -18,7 +18,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'GenerarUnQR — Generador de códigos QR gratis',
-  description: 'Crea códigos QR personalizados gratis y sin registro. Elige URL, WiFi, WhatsApp, teléfono, texto, email o vCard y descarga en PNG, SVG o PDF.',
+  description:
+    'Crea códigos QR personalizados gratis y sin registro. Elige URL, WiFi, WhatsApp, teléfono, texto, email o vCard y descarga en PNG, SVG o PDF.',
   metadataBase: new URL('https://generarunqr.com'),
   alternates: {
     canonical: '/',
@@ -54,7 +55,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-background text-foreground">{children}</body>
+      <body className="bg-background text-foreground flex min-h-full flex-col">{children}</body>
     </html>
   )
 }

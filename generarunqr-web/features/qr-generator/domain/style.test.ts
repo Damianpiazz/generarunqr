@@ -20,7 +20,14 @@ import {
   defaultPngSize,
   defaultPdfSize,
 } from './style'
-import type { QrStyle, ModulePattern, CornerStyle, MarginModules, PresetId, HexColor } from './types'
+import type {
+  QrStyle,
+  ModulePattern,
+  CornerStyle,
+  MarginModules,
+  PresetId,
+  HexColor,
+} from './types'
 
 describe('Style Presets', () => {
   describe('defaultQrStyle', () => {
@@ -117,7 +124,11 @@ describe('Style Presets', () => {
 
   describe('applyPreset', () => {
     it('should apply preset colors and presetId', () => {
-      const style: QrStyle = { ...defaultQrStyle, foreground: '#ff0000' as HexColor, background: '#00ff00' as HexColor }
+      const style: QrStyle = {
+        ...defaultQrStyle,
+        foreground: '#ff0000' as HexColor,
+        background: '#00ff00' as HexColor,
+      }
       const result = applyPreset(style, 'brand-blue')
       expect(result.foreground).toBe(colorPresets['brand-blue'].foreground)
       expect(result.background).toBe(colorPresets['brand-blue'].background)
@@ -125,7 +136,12 @@ describe('Style Presets', () => {
     })
 
     it('should preserve other style properties', () => {
-      const style: QrStyle = { ...defaultQrStyle, pattern: 'dots' as ModulePattern, corner: 'circle' as CornerStyle, marginModules: 6 as MarginModules }
+      const style: QrStyle = {
+        ...defaultQrStyle,
+        pattern: 'dots' as ModulePattern,
+        corner: 'circle' as CornerStyle,
+        marginModules: 6 as MarginModules,
+      }
       const result = applyPreset(style, 'classic')
       expect(result.pattern).toBe('dots')
       expect(result.corner).toBe('circle')
@@ -147,7 +163,11 @@ describe('Style Presets', () => {
     })
 
     it('should preserve colors', () => {
-      const style: QrStyle = { ...defaultQrStyle, foreground: '#ff0000' as HexColor, presetId: 'classic' }
+      const style: QrStyle = {
+        ...defaultQrStyle,
+        foreground: '#ff0000' as HexColor,
+        presetId: 'classic',
+      }
       const result = removePreset(style)
       expect(result.foreground).toBe('#ff0000')
     })

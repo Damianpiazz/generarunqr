@@ -23,7 +23,8 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'GenerarUnQR — Generador de códigos QR gratis',
-  description: 'Crea códigos QR personalizados gratis y sin registro. Elige URL, WiFi, WhatsApp, teléfono, texto, email o vCard y descarga en PNG, SVG o PDF.',
+  description:
+    'Crea códigos QR personalizados gratis y sin registro. Elige URL, WiFi, WhatsApp, teléfono, texto, email o vCard y descarga en PNG, SVG o PDF.',
   metadataBase: new URL(config.appUrl),
   alternates: {
     canonical: '/',
@@ -44,8 +45,8 @@ export const metadata: Metadata = {
 
 function BrandMark({ className = 'size-7' }: { className?: string }) {
   return (
-    <span className={`flex ${className} items-center justify-center rounded-md bg-primary`}>
-      <QrCodeIcon className="size-4 text-primary-foreground" aria-hidden="true" />
+    <span className={`flex ${className} bg-primary items-center justify-center rounded-md`}>
+      <QrCodeIcon className="text-primary-foreground size-4" aria-hidden="true" />
     </span>
   )
 }
@@ -58,8 +59,7 @@ function HowItWorks() {
       title: 'Elige el tipo',
       description:
         'Enlace, WiFi, WhatsApp, teléfono, texto, email o vCard. Siete tipos, un mismo flujo.',
-      mobileDescription:
-        'Siete tipos: enlace, WiFi, WhatsApp, teléfono, texto, email y vCard.',
+      mobileDescription: 'Siete tipos: enlace, WiFi, WhatsApp, teléfono, texto, email y vCard.',
     },
     {
       icon: PencilLineIcon,
@@ -80,17 +80,14 @@ function HowItWorks() {
   ]
 
   return (
-    <section
-      id="como-funciona"
-      className="bg-background px-4 py-9 md:px-10 md:py-24 xl:px-20"
-    >
+    <section id="como-funciona" className="bg-background px-4 py-9 md:px-10 md:py-24 xl:px-20">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-8 md:gap-10">
         <header className="flex flex-col items-center gap-3 text-center">
           <p className="text-overline text-muted-foreground">Cómo funciona</p>
-          <h2 className="text-[24px] leading-7 font-semibold tracking-[-0.24px] text-foreground md:text-[30px] md:leading-[34px] md:tracking-[-0.3px] xl:text-display-md xl:tracking-[-0.6px]">
+          <h2 className="text-foreground xl:text-display-md text-[24px] leading-7 font-semibold tracking-[-0.24px] md:text-[30px] md:leading-[34px] md:tracking-[-0.3px] xl:tracking-[-0.6px]">
             Tres pasos, sin fricción
           </h2>
-          <p className="hidden max-w-[620px] text-body-lg text-muted-foreground md:block">
+          <p className="text-body-lg text-muted-foreground hidden max-w-[620px] md:block">
             Nada de cuentas ni asistentes. El generador hace una cosa y la hace bien.
           </p>
         </header>
@@ -101,22 +98,22 @@ function HowItWorks() {
             return (
               <article
                 key={step.title}
-                className="flex flex-row items-start gap-3 rounded-xl border border-border bg-card p-4 md:flex-col md:gap-3.5 md:rounded-2xl md:p-6"
+                className="border-border bg-card flex flex-row items-start gap-3 rounded-xl border p-4 md:flex-col md:gap-3.5 md:rounded-2xl md:p-6"
               >
                 <div className="flex w-full items-center justify-between">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary md:size-10 md:rounded-xl">
-                    <Icon className="size-[18px] text-foreground md:size-5" aria-hidden="true" />
+                  <span className="bg-secondary flex size-9 shrink-0 items-center justify-center rounded-lg md:size-10 md:rounded-xl">
+                    <Icon className="text-foreground size-[18px] md:size-5" aria-hidden="true" />
                   </span>
-                  <span className="hidden font-mono text-label-md font-semibold text-muted-foreground md:inline">
+                  <span className="text-label-md text-muted-foreground hidden font-mono font-semibold md:inline">
                     {step.number}
                   </span>
                 </div>
                 <div className="flex flex-col gap-1 md:gap-1.5">
-                  <h3 className="text-sm font-semibold text-foreground md:text-[17px]">
+                  <h3 className="text-foreground text-sm font-semibold md:text-[17px]">
                     <span className="md:hidden">{step.mobileTitle ?? step.title}</span>
                     <span className="hidden md:inline">{step.title}</span>
                   </h3>
-                  <p className="text-xs leading-4 text-muted-foreground md:text-body-md">
+                  <p className="text-muted-foreground md:text-body-md text-xs leading-4">
                     <span className="md:hidden">{step.mobileDescription}</span>
                     <span className="hidden md:inline">{step.description}</span>
                   </p>
@@ -135,14 +132,12 @@ function Benefits() {
     {
       icon: InfinityIcon,
       title: 'Sin caducidad',
-      description:
-        'Tus códigos funcionan para siempre, sin límite de escaneos ni suscripción.',
+      description: 'Tus códigos funcionan para siempre, sin límite de escaneos ni suscripción.',
     },
     {
       icon: PaletteIcon,
       title: 'Personalización real',
-      description:
-        'Colores, patrones, estilos de esquina y tu logo en el centro del código.',
+      description: 'Colores, patrones, estilos de esquina y tu logo en el centro del código.',
     },
     {
       icon: FileDownIcon,
@@ -160,15 +155,15 @@ function Benefits() {
   return (
     <section
       id="ventajas"
-      className="hidden border-y border-border bg-secondary/50 px-10 py-24 md:block xl:px-20"
+      className="border-border bg-secondary/50 hidden border-y px-10 py-24 md:block xl:px-20"
     >
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-10">
         <header className="flex flex-col items-center gap-3 text-center">
           <p className="text-overline text-muted-foreground">Ventajas</p>
-          <h2 className="text-[30px] leading-[34px] font-semibold tracking-[-0.3px] text-foreground xl:text-display-md xl:tracking-[-0.6px]">
+          <h2 className="text-foreground xl:text-display-md text-[30px] leading-[34px] font-semibold tracking-[-0.3px] xl:tracking-[-0.6px]">
             Todo lo que necesitas, nada que estorbe
           </h2>
-          <p className="max-w-[620px] text-body-lg text-muted-foreground">
+          <p className="text-body-lg text-muted-foreground max-w-[620px]">
             Un generador gratuito que no te pide la tarjeta ni te limita los escaneos.
           </p>
         </header>
@@ -179,13 +174,13 @@ function Benefits() {
             return (
               <article
                 key={benefit.title}
-                className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6"
+                className="border-border bg-card flex flex-col gap-3 rounded-xl border p-6"
               >
-                <span className="flex size-9 items-center justify-center rounded-lg bg-secondary">
-                  <Icon className="size-[18px] text-foreground" aria-hidden="true" />
+                <span className="bg-secondary flex size-9 items-center justify-center rounded-lg">
+                  <Icon className="text-foreground size-[18px]" aria-hidden="true" />
                 </span>
-                <h3 className="text-[15px] font-semibold text-foreground">{benefit.title}</h3>
-                <p className="text-body-sm leading-5 text-muted-foreground">
+                <h3 className="text-foreground text-[15px] font-semibold">{benefit.title}</h3>
+                <p className="text-body-sm text-muted-foreground leading-5">
                   {benefit.description}
                 </p>
               </article>
@@ -237,39 +232,39 @@ function FAQ() {
     <section id="preguntas" className="bg-background px-4 py-9 md:px-10 md:py-24 xl:px-20">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-8 md:gap-9">
         <header className="flex flex-col items-center gap-3 text-center">
-          <p className="hidden text-overline text-muted-foreground md:block">
+          <p className="text-overline text-muted-foreground hidden md:block">
             Preguntas frecuentes
           </p>
-          <h2 className="text-[24px] leading-7 font-semibold tracking-[-0.24px] text-foreground md:text-[30px] md:leading-[34px] md:tracking-[-0.3px] xl:text-display-md xl:tracking-[-0.6px]">
+          <h2 className="text-foreground xl:text-display-md text-[24px] leading-7 font-semibold tracking-[-0.24px] md:text-[30px] md:leading-[34px] md:tracking-[-0.3px] xl:tracking-[-0.6px]">
             <span className="md:hidden">Preguntas frecuentes</span>
             <span className="hidden md:inline">Lo que todos preguntan</span>
           </h2>
-          <p className="hidden max-w-[620px] text-body-lg text-muted-foreground md:block">
+          <p className="text-body-lg text-muted-foreground hidden max-w-[620px] md:block">
             Si falta algo, escríbenos y lo añadimos a esta lista.
           </p>
         </header>
 
-        <div className="w-full max-w-[800px] border-t border-border">
+        <div className="border-border w-full max-w-[800px] border-t">
           {faqs.map((faq, index) => (
             <details
               key={faq.question}
               open={index === 0}
               className={
                 faq.desktopOnly
-                  ? 'group hidden border-b border-border py-[18px] md:block'
-                  : 'group border-b border-border py-[18px]'
+                  ? 'group border-border hidden border-b py-[18px] md:block'
+                  : 'group border-border border-b py-[18px]'
               }
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-sm font-medium text-foreground md:text-[15px]">
+                <h3 className="text-foreground text-sm font-medium md:text-[15px]">
                   {faq.question}
                 </h3>
-                <span className="shrink-0 text-muted-foreground">
+                <span className="text-muted-foreground shrink-0">
                   <PlusIcon className="size-4 group-open:hidden" aria-hidden="true" />
                   <MinusIcon className="hidden size-4 group-open:block" aria-hidden="true" />
                 </span>
               </summary>
-              <p className="mt-2.5 max-w-[720px] text-xs leading-4 text-muted-foreground md:text-body-md">
+              <p className="text-muted-foreground md:text-body-md mt-2.5 max-w-[720px] text-xs leading-4">
                 {faq.mobileAnswer ? (
                   <>
                     <span className="md:hidden">{faq.mobileAnswer}</span>
@@ -291,7 +286,7 @@ function SocialIcon({ children }: { children: React.ReactNode }) {
   return (
     <a
       href="#"
-      className="flex size-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:text-foreground"
+      className="border-border text-muted-foreground hover:text-foreground flex size-8 items-center justify-center rounded-lg border transition-colors"
       aria-label="Red social"
     >
       <svg
@@ -340,17 +335,17 @@ function Footer() {
   ]
 
   return (
-    <footer className="border-t border-border bg-secondary/50">
+    <footer className="border-border bg-secondary/50 border-t">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-8 md:gap-10 md:px-10 md:py-14 xl:px-20">
         <div className="flex flex-col gap-8 md:flex-row md:justify-between">
           <div className="flex flex-col gap-3 md:w-[320px] md:shrink-0">
             <div className="flex items-center gap-2.5">
               <BrandMark className="size-6 md:size-7" />
-              <span className="text-[13px] font-semibold text-foreground md:text-base md:tracking-[-0.16px]">
+              <span className="text-foreground text-[13px] font-semibold md:text-base md:tracking-[-0.16px]">
                 GenerarUnQR
               </span>
             </div>
-            <p className="hidden text-body-sm leading-5 text-muted-foreground md:block">
+            <p className="text-body-sm text-muted-foreground hidden leading-5 md:block">
               Códigos QR gratuitos, personalizables y sin marca de agua. Hecho para negocios
               pequeños.
             </p>
@@ -370,12 +365,15 @@ function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Enlaces del pie en móvil" className="flex flex-wrap gap-x-5 gap-y-3 md:hidden">
+          <nav
+            aria-label="Enlaces del pie en móvil"
+            className="flex flex-wrap gap-x-5 gap-y-3 md:hidden"
+          >
             {mobileLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground text-xs transition-colors"
               >
                 {link.label}
               </a>
@@ -389,14 +387,14 @@ function Footer() {
               { title: 'Legal', links: legalLinks },
             ].map((column) => (
               <div key={column.title} className="flex w-[180px] flex-col gap-2.5">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.66px] text-foreground">
+                <h4 className="text-foreground text-xs font-semibold tracking-[0.66px] uppercase">
                   {column.title}
                 </h4>
                 {column.links.map((link) => (
                   <a
                     key={link.label}
                     href={link.href}
-                    className="text-body-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-body-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {link.label}
                   </a>
@@ -406,12 +404,10 @@ function Footer() {
           </div>
         </div>
 
-        <div className="h-px w-full bg-border" aria-hidden="true" />
+        <div className="bg-border h-px w-full" aria-hidden="true" />
 
-        <div className="flex flex-col gap-2 text-[11px] text-muted-foreground md:flex-row md:items-center md:justify-between md:text-xs">
-          <p className="md:hidden">
-            © {currentYear} GenerarUnQR · Hecho para negocios pequeños.
-          </p>
+        <div className="text-muted-foreground flex flex-col gap-2 text-[11px] md:flex-row md:items-center md:justify-between md:text-xs">
+          <p className="md:hidden">© {currentYear} GenerarUnQR · Hecho para negocios pequeños.</p>
           <p className="hidden md:block">
             © {currentYear} GenerarUnQR. Todos los derechos reservados.
           </p>
@@ -428,7 +424,8 @@ function JsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'GenerarUnQR',
-    description: 'Generador de códigos QR gratis, sin registro y sin límites. Crea códigos QR para URL, WiFi, WhatsApp, teléfono, texto, email y vCard.',
+    description:
+      'Generador de códigos QR gratis, sin registro y sin límites. Crea códigos QR para URL, WiFi, WhatsApp, teléfono, texto, email y vCard.',
     url: config.appUrl,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Web',
@@ -459,7 +456,7 @@ function JsonLd() {
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="bg-background text-foreground flex min-h-screen flex-col">
       <JsonLd />
       <Header />
 
@@ -469,7 +466,7 @@ export default function Home() {
         {/* Generador (isla de cliente) */}
         <section
           id="generador"
-          className="border-y border-border bg-secondary/50 px-4 py-8 md:px-10 md:py-16 xl:px-20"
+          className="border-border bg-secondary/50 border-y px-4 py-8 md:px-10 md:py-16 xl:px-20"
           aria-labelledby="generador-heading"
         >
           <h2 id="generador-heading" className="sr-only">

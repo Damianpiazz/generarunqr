@@ -23,7 +23,9 @@ describe('WhatsApp Payload', () => {
         phone: '+34 600 123 456',
         message: 'Hola, vi tu código QR',
       })
-      expect(result.payload).toBe('https://wa.me/34600123456?text=Hola%2C%20vi%20tu%20c%C3%B3digo%20QR')
+      expect(result.payload).toBe(
+        'https://wa.me/34600123456?text=Hola%2C%20vi%20tu%20c%C3%B3digo%20QR',
+      )
     })
 
     it('should normalize phone by removing spaces, dashes, parentheses', () => {
@@ -45,27 +47,33 @@ describe('WhatsApp Payload', () => {
     })
 
     it('should throw for phone with less than 7 digits', () => {
-      expect(() => buildWhatsappPayload({
-        type: 'whatsapp',
-        phone: '123456',
-        message: '',
-      })).toThrow('El número debe tener entre 7 y 15 dígitos')
+      expect(() =>
+        buildWhatsappPayload({
+          type: 'whatsapp',
+          phone: '123456',
+          message: '',
+        }),
+      ).toThrow('El número debe tener entre 7 y 15 dígitos')
     })
 
     it('should throw for phone with more than 15 digits', () => {
-      expect(() => buildWhatsappPayload({
-        type: 'whatsapp',
-        phone: '1234567890123456',
-        message: '',
-      })).toThrow('El número debe tener entre 7 y 15 dígitos')
+      expect(() =>
+        buildWhatsappPayload({
+          type: 'whatsapp',
+          phone: '1234567890123456',
+          message: '',
+        }),
+      ).toThrow('El número debe tener entre 7 y 15 dígitos')
     })
 
     it('should throw for message exceeding 500 characters', () => {
-      expect(() => buildWhatsappPayload({
-        type: 'whatsapp',
-        phone: '34600123456',
-        message: 'a'.repeat(501),
-      })).toThrow('El mensaje no puede exceder 500 caracteres')
+      expect(() =>
+        buildWhatsappPayload({
+          type: 'whatsapp',
+          phone: '34600123456',
+          message: 'a'.repeat(501),
+        }),
+      ).toThrow('El mensaje no puede exceder 500 caracteres')
     })
 
     it('should handle empty message', () => {

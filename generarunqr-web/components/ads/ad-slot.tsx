@@ -61,7 +61,14 @@ export function AdSlot({
     const handleInteraction = () => loadAds()
 
     if ('requestIdleCallback' in window) {
-      ;(window as Window & { requestIdleCallback?: (callback: IdleRequestCallback, options?: IdleRequestOptions) => number }).requestIdleCallback?.(loadAds, { timeout: 3000 })
+      ;(
+        window as Window & {
+          requestIdleCallback?: (
+            callback: IdleRequestCallback,
+            options?: IdleRequestOptions,
+          ) => number
+        }
+      ).requestIdleCallback?.(loadAds, { timeout: 3000 })
     } else {
       setTimeout(loadAds, 2000)
     }
@@ -98,7 +105,8 @@ export function AdSlot({
     container.appendChild(ins)
 
     try {
-      ;(window as Window & { adsbygoogle?: unknown[] }).adsbygoogle = (window as Window & { adsbygoogle?: unknown[] }).adsbygoogle || []
+      ;(window as Window & { adsbygoogle?: unknown[] }).adsbygoogle =
+        (window as Window & { adsbygoogle?: unknown[] }).adsbygoogle || []
       ;(window as Window & { adsbygoogle?: unknown[] }).adsbygoogle?.push({})
     } catch {
       setTimeout(() => setError(true), 0)
@@ -112,16 +120,16 @@ export function AdSlot({
       role="complementary"
       aria-label={label}
       className={cn(
-        'relative flex flex-col items-center justify-center gap-1.5 overflow-hidden rounded-lg border border-border-strong bg-secondary text-muted-foreground',
-        className
+        'border-border-strong bg-secondary text-muted-foreground relative flex flex-col items-center justify-center gap-1.5 overflow-hidden rounded-lg border',
+        className,
       )}
     >
       {showAd ? (
         <div ref={containerRef} className="h-full w-full" />
       ) : (
         <>
-          <MegaphoneIcon className="size-[18px] text-muted-foreground/60" aria-hidden="true" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.88px]">{label}</p>
+          <MegaphoneIcon className="text-muted-foreground/60 size-[18px]" aria-hidden="true" />
+          <p className="text-[11px] font-semibold tracking-[0.88px] uppercase">{label}</p>
           {adSize !== 'auto' && (
             <p className="text-[11px]">
               {mobileAdSize ? (

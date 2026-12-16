@@ -59,7 +59,9 @@ describe('URL Payload', () => {
     })
 
     it('should preserve query parameters and fragments', () => {
-      expect(normalizeUrl('ejemplo.com/path?param=value#fragment')).toBe('https://ejemplo.com/path?param=value#fragment')
+      expect(normalizeUrl('ejemplo.com/path?param=value#fragment')).toBe(
+        'https://ejemplo.com/path?param=value#fragment',
+      )
     })
   })
 

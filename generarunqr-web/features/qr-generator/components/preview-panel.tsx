@@ -40,19 +40,19 @@ function StateMessage({
       <span
         className={
           destructive
-            ? 'flex size-10 items-center justify-center rounded-xl bg-destructive/10 text-destructive'
-            : 'flex size-10 items-center justify-center rounded-xl bg-secondary text-muted-foreground'
+            ? 'bg-destructive/10 text-destructive flex size-10 items-center justify-center rounded-xl'
+            : 'bg-secondary text-muted-foreground flex size-10 items-center justify-center rounded-xl'
         }
         aria-hidden="true"
       >
         {icon}
       </span>
-      <h3 className="text-body-md font-semibold text-foreground">{title}</h3>
+      <h3 className="text-body-md text-foreground font-semibold">{title}</h3>
       <p
         className={
           destructive
-            ? 'max-w-xs text-xs text-destructive'
-            : 'max-w-xs text-xs text-muted-foreground'
+            ? 'text-destructive max-w-xs text-xs'
+            : 'text-muted-foreground max-w-xs text-xs'
         }
       >
         {description}
@@ -69,7 +69,7 @@ export function PreviewPanel({ preview, activeType }: PreviewPanelProps) {
       case 'ready':
         return (
           <div className="flex flex-col items-center gap-3 md:gap-4">
-            <div className="h-[240px] w-[240px] bg-background md:h-[200px] md:w-[200px]">
+            <div className="bg-background h-[240px] w-[240px] md:h-[200px] md:w-[200px]">
               <img
                 src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(preview.svg)}`}
                 alt={`Código QR tipo ${label}`}
@@ -104,9 +104,7 @@ export function PreviewPanel({ preview, activeType }: PreviewPanelProps) {
           />
         )
       case 'stale':
-        return (
-          <Skeleton className="h-[240px] w-[240px] rounded-xl md:h-[200px] md:w-[200px]" />
-        )
+        return <Skeleton className="h-[240px] w-[240px] rounded-xl md:h-[200px] md:w-[200px]" />
       case 'error':
         return (
           <StateMessage
@@ -122,12 +120,12 @@ export function PreviewPanel({ preview, activeType }: PreviewPanelProps) {
   return (
     <section
       aria-labelledby="preview-heading"
-      className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 md:p-5"
+      className="border-border bg-card flex flex-col gap-4 rounded-2xl border p-4 md:p-5"
     >
       <div className="flex items-center justify-between gap-2">
         <h2
           id="preview-heading"
-          className="text-[14px] font-semibold text-foreground md:text-[13px]"
+          className="text-foreground text-[14px] font-semibold md:text-[13px]"
         >
           <span className="md:hidden">Tu código QR</span>
           <span className="hidden md:inline">Vista previa</span>
@@ -135,13 +133,12 @@ export function PreviewPanel({ preview, activeType }: PreviewPanelProps) {
       </div>
 
       <div
-        className="flex w-full flex-col items-center justify-center rounded-xl bg-secondary/50 p-4 md:p-6"
+        className="bg-secondary/50 flex w-full flex-col items-center justify-center rounded-xl p-4 md:p-6"
         role="img"
         aria-label={`Vista previa del código QR ${label}`}
       >
         {renderStageContent()}
       </div>
-
     </section>
   )
 }

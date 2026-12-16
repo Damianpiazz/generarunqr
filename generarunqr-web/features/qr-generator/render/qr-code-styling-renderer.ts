@@ -5,7 +5,14 @@
 
 import QRCodeStyling from 'qr-code-styling'
 import qrcode from 'qrcode-generator'
-import type { QrRenderer, QrRenderOptions, QrMetrics, QrContent, QrStyle, ErrorCorrectionLevel } from '../domain'
+import type {
+  QrRenderer,
+  QrRenderOptions,
+  QrMetrics,
+  QrContent,
+  QrStyle,
+  ErrorCorrectionLevel,
+} from '../domain'
 
 // Tipos válidos para qr-code-styling
 type DotType = 'square' | 'dots' | 'rounded' | 'classy' | 'classy-rounded' | 'extra-rounded'
@@ -14,29 +21,42 @@ type CornerDotType = 'square' | 'dot'
 
 function mapDotType(pattern: QrStyle['pattern']): DotType {
   switch (pattern) {
-    case 'square': return 'square'
-    case 'rounded': return 'rounded'
-    case 'dots': return 'dots'
-    case 'smooth': return 'classy-rounded'
-    default: return 'square'
+    case 'square':
+      return 'square'
+    case 'rounded':
+      return 'rounded'
+    case 'dots':
+      return 'dots'
+    case 'smooth':
+      return 'classy-rounded'
+    default:
+      return 'square'
   }
 }
 
 function mapCornerSquareType(corner: QrStyle['corner']): CornerSquareType {
   switch (corner) {
-    case 'square': return 'square'
-    case 'rounded': return 'extra-rounded'
-    case 'circle': return 'dot'
-    default: return 'square'
+    case 'square':
+      return 'square'
+    case 'rounded':
+      return 'extra-rounded'
+    case 'circle':
+      return 'dot'
+    default:
+      return 'square'
   }
 }
 
 function mapCornerDotType(corner: QrStyle['corner']): CornerDotType {
   switch (corner) {
-    case 'square': return 'square'
-    case 'rounded': return 'dot'
-    case 'circle': return 'dot'
-    default: return 'square'
+    case 'square':
+      return 'square'
+    case 'rounded':
+      return 'dot'
+    case 'circle':
+      return 'dot'
+    default:
+      return 'square'
   }
 }
 
@@ -98,7 +118,11 @@ function calculateModules(payload: string, errorCorrection: ErrorCorrectionLevel
   }
 }
 
-function calculateMarginPx(targetSizePx: number, moduleCount: number, marginModules: number): number {
+function calculateMarginPx(
+  targetSizePx: number,
+  moduleCount: number,
+  marginModules: number,
+): number {
   return Math.round((marginModules * targetSizePx) / (moduleCount + 2 * marginModules))
 }
 

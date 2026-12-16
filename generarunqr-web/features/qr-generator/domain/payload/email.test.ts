@@ -60,40 +60,48 @@ describe('Email Payload', () => {
     })
 
     it('should throw for invalid email format', () => {
-      expect(() => buildEmailPayload({
-        type: 'email',
-        to: 'correo-invalido',
-        subject: '',
-        body: '',
-      })).toThrow('Introduce un email válido')
+      expect(() =>
+        buildEmailPayload({
+          type: 'email',
+          to: 'correo-invalido',
+          subject: '',
+          body: '',
+        }),
+      ).toThrow('Introduce un email válido')
     })
 
     it('should throw for email exceeding 254 characters', () => {
       const longEmail = 'a'.repeat(250) + '@ejemplo.com'
-      expect(() => buildEmailPayload({
-        type: 'email',
-        to: longEmail,
-        subject: '',
-        body: '',
-      })).toThrow('El email no puede exceder 254 caracteres')
+      expect(() =>
+        buildEmailPayload({
+          type: 'email',
+          to: longEmail,
+          subject: '',
+          body: '',
+        }),
+      ).toThrow('El email no puede exceder 254 caracteres')
     })
 
     it('should throw for subject exceeding 100 characters', () => {
-      expect(() => buildEmailPayload({
-        type: 'email',
-        to: 'test@ejemplo.com',
-        subject: 'a'.repeat(101),
-        body: '',
-      })).toThrow('El asunto no puede exceder 100 caracteres')
+      expect(() =>
+        buildEmailPayload({
+          type: 'email',
+          to: 'test@ejemplo.com',
+          subject: 'a'.repeat(101),
+          body: '',
+        }),
+      ).toThrow('El asunto no puede exceder 100 caracteres')
     })
 
     it('should throw for body exceeding 500 characters', () => {
-      expect(() => buildEmailPayload({
-        type: 'email',
-        to: 'test@ejemplo.com',
-        subject: '',
-        body: 'a'.repeat(501),
-      })).toThrow('El cuerpo no puede exceder 500 caracteres')
+      expect(() =>
+        buildEmailPayload({
+          type: 'email',
+          to: 'test@ejemplo.com',
+          subject: '',
+          body: 'a'.repeat(501),
+        }),
+      ).toThrow('El cuerpo no puede exceder 500 caracteres')
     })
 
     it('should omit empty subject and body parameters', () => {

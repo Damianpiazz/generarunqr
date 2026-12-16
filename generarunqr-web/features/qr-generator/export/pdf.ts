@@ -12,7 +12,7 @@ import { qrCodeStylingRenderer } from '../render'
 export async function exportPdf(
   content: QrContent,
   style: QrStyle,
-  sizeMm: PdfSizeMm
+  sizeMm: PdfSizeMm,
 ): Promise<ExportResult> {
   // 1. Generar el SVG canónico
   const svgString = await qrCodeStylingRenderer.renderSvg({
@@ -70,7 +70,7 @@ export async function exportPdf(
 export async function checkPdfLegibility(
   content: QrContent,
   style: QrStyle,
-  sizeMm: PdfSizeMm
+  sizeMm: PdfSizeMm,
 ): Promise<{ ok: boolean; warning?: string }> {
   const svgString = await qrCodeStylingRenderer.renderSvg({
     content,
@@ -84,7 +84,7 @@ export async function checkPdfLegibility(
   const rects = svgDoc.querySelectorAll('rect[fill="' + style.foreground + '"]')
 
   // Estimación conservadora: v40 = 177 módulos, módulo mínimo ~0.3mm para impresión
-  const moduleSizeMm = sizeMm / 177 * 2
+  const moduleSizeMm = (sizeMm / 177) * 2
 
   if (moduleSizeMm < 0.3) {
     return {

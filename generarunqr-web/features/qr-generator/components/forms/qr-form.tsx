@@ -10,15 +10,25 @@ import { useId } from 'react'
 import { LinkIcon } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
-  Field,
-  FieldLabel,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-} from '@/components/ui/field'
-import type { QrType, QrInput, UrlInput, WifiInput, WhatsappInput, PhoneInput, TextInput, EmailInput, VcardInput } from '@/features/qr-generator/domain'
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup } from '@/components/ui/field'
+import type {
+  QrType,
+  QrInput,
+  UrlInput,
+  WifiInput,
+  WhatsappInput,
+  PhoneInput,
+  TextInput,
+  EmailInput,
+  VcardInput,
+} from '@/features/qr-generator/domain'
 
 interface QrFormProps {
   type: QrType
@@ -62,7 +72,12 @@ function getError(errors: QrFormProps['errors'], field: string) {
   return errors?.find((e) => e.field === field)
 }
 
-function hasError(errors: QrFormProps['errors'], field: string, touchedFields: Set<string> | undefined, submitted?: boolean): boolean {
+function hasError(
+  errors: QrFormProps['errors'],
+  field: string,
+  touchedFields: Set<string> | undefined,
+  submitted?: boolean,
+): boolean {
   const error = getError(errors, field)
   if (!error) return false
   // Mostrar error si: el campo fue tocado (blur) O se intentó generar (submitted)
@@ -73,7 +88,15 @@ function errorMessage(errors: QrFormProps['errors'], field: string) {
   return getError(errors, field)?.message
 }
 
-export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, submitted }: QrFormProps) {
+export function QrForm({
+  type,
+  data,
+  onChange,
+  onBlur,
+  errors,
+  touchedFields,
+  submitted,
+}: QrFormProps) {
   const urlId = useId()
   const wifiSsidId = useId()
   const wifiPasswordId = useId()
@@ -102,7 +125,7 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           <FieldLabel htmlFor={urlId}>Enlace de destino *</FieldLabel>
           <div className="relative">
             <LinkIcon
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
               aria-hidden="true"
             />
             <Input
@@ -122,7 +145,9 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           {fieldHasError ? (
             <FieldError id={`${urlId}-error`}>{errorMessage(errors, 'url')}</FieldError>
           ) : (
-            <FieldDescription id={`${urlId}-help`}>El código se actualiza mientras escribes.</FieldDescription>
+            <FieldDescription id={`${urlId}-help`}>
+              El código se actualiza mientras escribes.
+            </FieldDescription>
           )}
         </Field>
       </FieldGroup>
@@ -153,7 +178,9 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           {ssidError ? (
             <FieldError id={`${wifiSsidId}-error`}>{errorMessage(errors, 'ssid')}</FieldError>
           ) : (
-            <FieldDescription id={`${wifiSsidId}-help`}>1-32 caracteres. Se escapan automáticamente caracteres especiales.</FieldDescription>
+            <FieldDescription id={`${wifiSsidId}-help`}>
+              1-32 caracteres. Se escapan automáticamente caracteres especiales.
+            </FieldDescription>
           )}
         </Field>
 
@@ -161,11 +188,17 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           <FieldLabel htmlFor={wifiSsidId + '-security'}>Seguridad *</FieldLabel>
           <Select
             value={wifiData?.security || 'WPA'}
-            onValueChange={(value) => { if (value) onChange('security', value) }}
+            onValueChange={(value) => {
+              if (value) onChange('security', value)
+            }}
             aria-invalid={securityError as boolean}
             aria-describedby={securityError ? `${wifiSsidId}-security-error` : undefined}
           >
-            <SelectTrigger id={`${wifiSsidId}-security`} className="w-full" onBlur={() => onBlur('security')}>
+            <SelectTrigger
+              id={`${wifiSsidId}-security`}
+              className="w-full"
+              onBlur={() => onBlur('security')}
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -175,7 +208,9 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             </SelectContent>
           </Select>
           {securityError && (
-            <FieldError id={`${wifiSsidId}-security-error`}>{errorMessage(errors, 'security')}</FieldError>
+            <FieldError id={`${wifiSsidId}-security-error`}>
+              {errorMessage(errors, 'security')}
+            </FieldError>
           )}
         </Field>
 
@@ -186,7 +221,13 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           <Input
             id={wifiPasswordId}
             type="password"
-            placeholder={wifiData?.security === 'WPA' ? 'Mínimo 8 caracteres' : wifiData?.security === 'WEP' ? 'Requerida para WEP' : 'No se usa en redes abiertas'}
+            placeholder={
+              wifiData?.security === 'WPA'
+                ? 'Mínimo 8 caracteres'
+                : wifiData?.security === 'WEP'
+                  ? 'Requerida para WEP'
+                  : 'No se usa en redes abiertas'
+            }
             value={wifiData?.password || ''}
             onChange={(e) => onChange('password', e.target.value)}
             onBlur={() => onBlur('password')}
@@ -197,14 +238,16 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             maxLength={63}
           />
           {passwordError ? (
-            <FieldError id={`${wifiPasswordId}-error`}>{errorMessage(errors, 'password')}</FieldError>
+            <FieldError id={`${wifiPasswordId}-error`}>
+              {errorMessage(errors, 'password')}
+            </FieldError>
           ) : (
             <FieldDescription id={`${wifiPasswordId}-help`}>
               {wifiData?.security === 'WPA'
                 ? '8-63 caracteres. Se escapan automáticamente caracteres especiales.'
                 : wifiData?.security === 'WEP'
-                ? 'Requerida para WEP, máximo 63 caracteres.'
-                : 'No se incluye en el QR para redes abiertas.'}
+                  ? 'Requerida para WEP, máximo 63 caracteres.'
+                  : 'No se incluye en el QR para redes abiertas.'}
             </FieldDescription>
           )}
         </Field>
@@ -218,9 +261,12 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
               checked={wifiData?.hidden || false}
               onChange={(e) => onChange('hidden', String(e.target.checked))}
               onBlur={() => onBlur('hidden')}
-              className="h-4 w-4 rounded border-input bg-transparent text-primary focus-visible:ring-2 focus-visible:ring-ring"
+              className="border-input text-primary focus-visible:ring-ring h-4 w-4 rounded bg-transparent focus-visible:ring-2"
             />
-            <label htmlFor={`${wifiSsidId}-hidden`} className="text-sm text-foreground cursor-pointer">
+            <label
+              htmlFor={`${wifiSsidId}-hidden`}
+              className="text-foreground cursor-pointer text-sm"
+            >
               Esta red no emite su SSID (hidden network)
             </label>
           </div>
@@ -256,7 +302,9 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           {phoneError ? (
             <FieldError id={`${whatsappPhoneId}-error`}>{errorMessage(errors, 'phone')}</FieldError>
           ) : (
-            <FieldDescription id={`${whatsappPhoneId}-help`}>7-15 dígitos. Se eliminan espacios, guiones y paréntesis automáticamente.</FieldDescription>
+            <FieldDescription id={`${whatsappPhoneId}-help`}>
+              7-15 dígitos. Se eliminan espacios, guiones y paréntesis automáticamente.
+            </FieldDescription>
           )}
         </Field>
 
@@ -269,14 +317,20 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             onChange={(e) => onChange('message', e.target.value)}
             onBlur={() => onBlur('message')}
             aria-invalid={messageError as boolean}
-            aria-describedby={messageError ? `${whatsappMessageId}-error` : `${whatsappMessageId}-help`}
+            aria-describedby={
+              messageError ? `${whatsappMessageId}-error` : `${whatsappMessageId}-help`
+            }
             maxLength={500}
             rows={3}
           />
           {messageError ? (
-            <FieldError id={`${whatsappMessageId}-error`}>{errorMessage(errors, 'message')}</FieldError>
+            <FieldError id={`${whatsappMessageId}-error`}>
+              {errorMessage(errors, 'message')}
+            </FieldError>
           ) : (
-            <FieldDescription id={`${whatsappMessageId}-help`}>Opcional, máximo 500 caracteres. Se codifica automáticamente.</FieldDescription>
+            <FieldDescription id={`${whatsappMessageId}-help`}>
+              Opcional, máximo 500 caracteres. Se codifica automáticamente.
+            </FieldDescription>
           )}
         </Field>
       </FieldGroup>
@@ -306,7 +360,9 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           {phoneError ? (
             <FieldError id={`${phoneId}-error`}>{errorMessage(errors, 'phone')}</FieldError>
           ) : (
-            <FieldDescription id={`${phoneId}-help`}>7-15 dígitos. Se recomienda incluir prefijo internacional (ej: +34).</FieldDescription>
+            <FieldDescription id={`${phoneId}-help`}>
+              7-15 dígitos. Se recomienda incluir prefijo internacional (ej: +34).
+            </FieldDescription>
           )}
         </Field>
       </FieldGroup>
@@ -336,7 +392,7 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           ) : (
             <FieldDescription id={`${textId}-help`}>
               Máximo 1000 caracteres. Se conservan saltos de línea, acentos y emojis.
-              <span className="ml-2 text-muted-foreground">{(textData?.text?.length || 0)}/1000</span>
+              <span className="text-muted-foreground ml-2">{textData?.text?.length || 0}/1000</span>
             </FieldDescription>
           )}
         </Field>
@@ -387,9 +443,13 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             maxLength={100}
           />
           {subjectError ? (
-            <FieldError id={`${emailSubjectId}-error`}>{errorMessage(errors, 'subject')}</FieldError>
+            <FieldError id={`${emailSubjectId}-error`}>
+              {errorMessage(errors, 'subject')}
+            </FieldError>
           ) : (
-            <FieldDescription id={`${emailSubjectId}-help`}>Opcional, máximo 100 caracteres.</FieldDescription>
+            <FieldDescription id={`${emailSubjectId}-help`}>
+              Opcional, máximo 100 caracteres.
+            </FieldDescription>
           )}
         </Field>
 
@@ -409,7 +469,9 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           {bodyError ? (
             <FieldError id={`${emailBodyId}-error`}>{errorMessage(errors, 'body')}</FieldError>
           ) : (
-            <FieldDescription id={`${emailBodyId}-help`}>Opcional, máximo 500 caracteres.</FieldDescription>
+            <FieldDescription id={`${emailBodyId}-help`}>
+              Opcional, máximo 500 caracteres.
+            </FieldDescription>
           )}
         </Field>
       </FieldGroup>
@@ -438,14 +500,20 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             onChange={(e) => onChange('firstName', e.target.value)}
             onBlur={() => onBlur('firstName')}
             aria-invalid={firstNameError as boolean}
-            aria-describedby={firstNameError ? `${vcardFirstNameId}-error` : `${vcardFirstNameId}-help`}
+            aria-describedby={
+              firstNameError ? `${vcardFirstNameId}-error` : `${vcardFirstNameId}-help`
+            }
             maxLength={100}
             autoComplete="given-name"
           />
           {firstNameError ? (
-            <FieldError id={`${vcardFirstNameId}-error`}>{errorMessage(errors, 'firstName')}</FieldError>
+            <FieldError id={`${vcardFirstNameId}-error`}>
+              {errorMessage(errors, 'firstName')}
+            </FieldError>
           ) : (
-            <FieldDescription id={`${vcardFirstNameId}-help`}>Obligatorio, máximo 100 caracteres.</FieldDescription>
+            <FieldDescription id={`${vcardFirstNameId}-help`}>
+              Obligatorio, máximo 100 caracteres.
+            </FieldDescription>
           )}
         </Field>
 
@@ -459,14 +527,20 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             onChange={(e) => onChange('lastName', e.target.value)}
             onBlur={() => onBlur('lastName')}
             aria-invalid={lastNameError as boolean}
-            aria-describedby={lastNameError ? `${vcardLastNameId}-error` : `${vcardLastNameId}-help`}
+            aria-describedby={
+              lastNameError ? `${vcardLastNameId}-error` : `${vcardLastNameId}-help`
+            }
             maxLength={100}
             autoComplete="family-name"
           />
           {lastNameError ? (
-            <FieldError id={`${vcardLastNameId}-error`}>{errorMessage(errors, 'lastName')}</FieldError>
+            <FieldError id={`${vcardLastNameId}-error`}>
+              {errorMessage(errors, 'lastName')}
+            </FieldError>
           ) : (
-            <FieldDescription id={`${vcardLastNameId}-help`}>Opcional, máximo 100 caracteres.</FieldDescription>
+            <FieldDescription id={`${vcardLastNameId}-help`}>
+              Opcional, máximo 100 caracteres.
+            </FieldDescription>
           )}
         </Field>
 
@@ -487,7 +561,9 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           {phoneError ? (
             <FieldError id={`${vcardPhoneId}-error`}>{errorMessage(errors, 'phone')}</FieldError>
           ) : (
-            <FieldDescription id={`${vcardPhoneId}-help`}>Opcional, máximo 200 caracteres.</FieldDescription>
+            <FieldDescription id={`${vcardPhoneId}-help`}>
+              Opcional, máximo 200 caracteres.
+            </FieldDescription>
           )}
         </Field>
 
@@ -508,7 +584,9 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
           {emailError ? (
             <FieldError id={`${vcardEmailId}-error`}>{errorMessage(errors, 'email')}</FieldError>
           ) : (
-            <FieldDescription id={`${vcardEmailId}-help`}>Opcional, máximo 200 caracteres.</FieldDescription>
+            <FieldDescription id={`${vcardEmailId}-help`}>
+              Opcional, máximo 200 caracteres.
+            </FieldDescription>
           )}
         </Field>
 
@@ -527,9 +605,13 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             autoComplete="organization"
           />
           {organizationError ? (
-            <FieldError id={`${vcardOrgId}-error`}>{errorMessage(errors, 'organization')}</FieldError>
+            <FieldError id={`${vcardOrgId}-error`}>
+              {errorMessage(errors, 'organization')}
+            </FieldError>
           ) : (
-            <FieldDescription id={`${vcardOrgId}-help`}>Opcional, máximo 200 caracteres.</FieldDescription>
+            <FieldDescription id={`${vcardOrgId}-help`}>
+              Opcional, máximo 200 caracteres.
+            </FieldDescription>
           )}
         </Field>
 
@@ -543,14 +625,20 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             onChange={(e) => onChange('jobTitle', e.target.value)}
             onBlur={() => onBlur('jobTitle')}
             aria-invalid={jobTitleError as boolean}
-            aria-describedby={jobTitleError ? `${vcardJobTitleId}-error` : `${vcardJobTitleId}-help`}
+            aria-describedby={
+              jobTitleError ? `${vcardJobTitleId}-error` : `${vcardJobTitleId}-help`
+            }
             maxLength={200}
             autoComplete="organization-title"
           />
           {jobTitleError ? (
-            <FieldError id={`${vcardJobTitleId}-error`}>{errorMessage(errors, 'jobTitle')}</FieldError>
+            <FieldError id={`${vcardJobTitleId}-error`}>
+              {errorMessage(errors, 'jobTitle')}
+            </FieldError>
           ) : (
-            <FieldDescription id={`${vcardJobTitleId}-help`}>Opcional, máximo 200 caracteres.</FieldDescription>
+            <FieldDescription id={`${vcardJobTitleId}-help`}>
+              Opcional, máximo 200 caracteres.
+            </FieldDescription>
           )}
         </Field>
 
@@ -569,9 +657,13 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             autoComplete="url"
           />
           {websiteError ? (
-            <FieldError id={`${vcardWebsiteId}-error`}>{errorMessage(errors, 'website')}</FieldError>
+            <FieldError id={`${vcardWebsiteId}-error`}>
+              {errorMessage(errors, 'website')}
+            </FieldError>
           ) : (
-            <FieldDescription id={`${vcardWebsiteId}-help`}>Opcional, máximo 200 caracteres. Debe incluir http:// o https://.</FieldDescription>
+            <FieldDescription id={`${vcardWebsiteId}-help`}>
+              Opcional, máximo 200 caracteres. Debe incluir http:// o https://.
+            </FieldDescription>
           )}
         </Field>
 
@@ -589,9 +681,13 @@ export function QrForm({ type, data, onChange, onBlur, errors, touchedFields, su
             rows={2}
           />
           {addressError ? (
-            <FieldError id={`${vcardAddressId}-error`}>{errorMessage(errors, 'address')}</FieldError>
+            <FieldError id={`${vcardAddressId}-error`}>
+              {errorMessage(errors, 'address')}
+            </FieldError>
           ) : (
-            <FieldDescription id={`${vcardAddressId}-help`}>Opcional, máximo 200 caracteres.</FieldDescription>
+            <FieldDescription id={`${vcardAddressId}-help`}>
+              Opcional, máximo 200 caracteres.
+            </FieldDescription>
           )}
         </Field>
       </FieldGroup>

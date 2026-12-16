@@ -8,7 +8,13 @@
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { AlertCircleIcon, DownloadIcon, Loader2Icon } from 'lucide-react'
 import type { PreviewState, QrType, ExportFormat, PngSizePx, PdfSizeMm } from '../domain'
 import { pngSizes, pdfSizes } from '../domain/style'
@@ -63,7 +69,8 @@ export function DownloadBar({ preview, exporting, contrastValid, onDownload }: D
   }
 
   const currentSizeOptions = getSizeOptions(selectedFormat)
-  const currentSizeValue = selectedFormat === 'png' ? pngSize : selectedFormat === 'pdf' ? pdfSize : undefined
+  const currentSizeValue =
+    selectedFormat === 'png' ? pngSize : selectedFormat === 'pdf' ? pdfSize : undefined
 
   const handleSizeChange = (value: string | null) => {
     if (!value) return
@@ -82,14 +89,14 @@ export function DownloadBar({ preview, exporting, contrastValid, onDownload }: D
   return (
     <div
       className={cn(
-        'flex flex-col gap-3.5 rounded-2xl border border-border bg-card p-4 md:p-5',
-        exporting.error && 'border-destructive/50 bg-destructive/5'
+        'border-border bg-card flex flex-col gap-3.5 rounded-2xl border p-4 md:p-5',
+        exporting.error && 'border-destructive/50 bg-destructive/5',
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-[14px] font-semibold text-foreground md:text-[15px]">Descargar</h3>
+        <h3 className="text-foreground text-[14px] font-semibold md:text-[15px]">Descargar</h3>
         {exporting.error ? (
-          <span className="flex items-center gap-1 text-[11px] text-destructive" role="alert">
+          <span className="text-destructive flex items-center gap-1 text-[11px]" role="alert">
             <AlertCircleIcon className="size-3.5" aria-hidden="true" />
             {exporting.error}
           </span>
@@ -97,7 +104,7 @@ export function DownloadBar({ preview, exporting, contrastValid, onDownload }: D
       </div>
 
       <div
-        className="flex h-10 gap-1 rounded-lg bg-secondary p-1 md:h-9"
+        className="bg-secondary flex h-10 gap-1 rounded-lg p-1 md:h-9"
         role="group"
         aria-label="Formato de descarga"
       >
@@ -112,11 +119,11 @@ export function DownloadBar({ preview, exporting, contrastValid, onDownload }: D
               aria-pressed={isActive}
               className={cn(
                 'flex flex-1 items-center justify-center rounded-md text-[13px] font-medium transition-colors md:text-xs',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
+                'focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:outline-none',
                 isActive
-                  ? 'border border-border bg-background text-foreground'
+                  ? 'border-border bg-background text-foreground border'
                   : 'text-muted-foreground hover:text-foreground',
-                isExporting && 'pointer-events-none opacity-50'
+                isExporting && 'pointer-events-none opacity-50',
               )}
             >
               {formatLabels[format]}
@@ -134,7 +141,7 @@ export function DownloadBar({ preview, exporting, contrastValid, onDownload }: D
           <SelectTrigger
             id="size-select"
             aria-label="Tamaño de descarga"
-            className="h-[38px] w-full justify-center gap-1.5 rounded-lg border-border bg-background px-3.5 text-[13px] font-medium text-foreground"
+            className="border-border bg-background text-foreground h-[38px] w-full justify-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium"
           >
             <SelectValue placeholder="Selecciona tamaño" />
           </SelectTrigger>
@@ -171,7 +178,7 @@ export function DownloadBar({ preview, exporting, contrastValid, onDownload }: D
       </Button>
 
       {!contrastValid && isReady && (
-        <p className="text-center text-xs text-destructive" role="alert">
+        <p className="text-destructive text-center text-xs" role="alert">
           Descarga bloqueada: contraste insuficiente. Ajusta los colores en el panel de
           personalización.
         </p>

@@ -36,7 +36,7 @@ export function downloadBlob(result: ExportResult): void {
  */
 export async function downloadWithRetry(
   downloadFn: () => Promise<ExportResult>,
-  maxRetries = 2
+  maxRetries = 2,
 ): Promise<{ success: boolean; error?: string }> {
   let lastError: Error | undefined
 

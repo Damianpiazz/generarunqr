@@ -100,108 +100,122 @@ describe('vCard Payload', () => {
       })
       // Verificar que las líneas largas se pliegan
       const lines = result.payload.split('\r\n')
-      const orgLine = lines.find(l => l.startsWith('ORG:'))
+      const orgLine = lines.find((l) => l.startsWith('ORG:'))
       expect(orgLine).toBeDefined()
       // La primera línea de ORG no debe exceder 75 caracteres
       expect(orgLine!.length).toBeLessThanOrEqual(75)
     })
 
     it('should throw for empty firstName', () => {
-      expect(() => buildVcardPayload({
-        type: 'vcard',
-        firstName: '',
-        lastName: 'García',
-        phone: '',
-        email: '',
-        organization: '',
-        jobTitle: '',
-        website: '',
-        address: '',
-      })).toThrow('El nombre es obligatorio')
+      expect(() =>
+        buildVcardPayload({
+          type: 'vcard',
+          firstName: '',
+          lastName: 'García',
+          phone: '',
+          email: '',
+          organization: '',
+          jobTitle: '',
+          website: '',
+          address: '',
+        }),
+      ).toThrow('El nombre es obligatorio')
     })
 
     it('should throw for firstName exceeding 100 characters', () => {
-      expect(() => buildVcardPayload({
-        type: 'vcard',
-        firstName: 'A'.repeat(101),
-        lastName: 'García',
-        phone: '',
-        email: '',
-        organization: '',
-        jobTitle: '',
-        website: '',
-        address: '',
-      })).toThrow('El nombre no puede exceder 100 caracteres')
+      expect(() =>
+        buildVcardPayload({
+          type: 'vcard',
+          firstName: 'A'.repeat(101),
+          lastName: 'García',
+          phone: '',
+          email: '',
+          organization: '',
+          jobTitle: '',
+          website: '',
+          address: '',
+        }),
+      ).toThrow('El nombre no puede exceder 100 caracteres')
     })
 
     it('should throw for lastName exceeding 100 characters', () => {
-      expect(() => buildVcardPayload({
-        type: 'vcard',
-        firstName: 'Juan',
-        lastName: 'A'.repeat(101),
-        phone: '',
-        email: '',
-        organization: '',
-        jobTitle: '',
-        website: '',
-        address: '',
-      })).toThrow('El apellido no puede exceder 100 caracteres')
+      expect(() =>
+        buildVcardPayload({
+          type: 'vcard',
+          firstName: 'Juan',
+          lastName: 'A'.repeat(101),
+          phone: '',
+          email: '',
+          organization: '',
+          jobTitle: '',
+          website: '',
+          address: '',
+        }),
+      ).toThrow('El apellido no puede exceder 100 caracteres')
     })
 
     it('should throw for optional fields exceeding 200 characters', () => {
-      expect(() => buildVcardPayload({
-        type: 'vcard',
-        firstName: 'Juan',
-        lastName: 'García',
-        phone: 'A'.repeat(201),
-        email: '',
-        organization: '',
-        jobTitle: '',
-        website: '',
-        address: '',
-      })).toThrow('El campo phone no puede exceder 200 caracteres')
+      expect(() =>
+        buildVcardPayload({
+          type: 'vcard',
+          firstName: 'Juan',
+          lastName: 'García',
+          phone: 'A'.repeat(201),
+          email: '',
+          organization: '',
+          jobTitle: '',
+          website: '',
+          address: '',
+        }),
+      ).toThrow('El campo phone no puede exceder 200 caracteres')
     })
 
     it('should throw for invalid email format', () => {
-      expect(() => buildVcardPayload({
-        type: 'vcard',
-        firstName: 'Juan',
-        lastName: 'García',
-        phone: '',
-        email: 'correo-invalido',
-        organization: '',
-        jobTitle: '',
-        website: '',
-        address: '',
-      })).toThrow('El email no tiene un formato válido')
+      expect(() =>
+        buildVcardPayload({
+          type: 'vcard',
+          firstName: 'Juan',
+          lastName: 'García',
+          phone: '',
+          email: 'correo-invalido',
+          organization: '',
+          jobTitle: '',
+          website: '',
+          address: '',
+        }),
+      ).toThrow('El email no tiene un formato válido')
     })
 
     it('should throw for invalid phone format', () => {
-      expect(() => buildVcardPayload({
-        type: 'vcard',
-        firstName: 'Juan',
-        lastName: 'García',
-        phone: 'abc',
-        email: '',
-        organization: '',
-        jobTitle: '',
-        website: '',
-        address: '',
-      })).toThrow('El teléfono no tiene un formato válido')
+      expect(() =>
+        buildVcardPayload({
+          type: 'vcard',
+          firstName: 'Juan',
+          lastName: 'García',
+          phone: 'abc',
+          email: '',
+          organization: '',
+          jobTitle: '',
+          website: '',
+          address: '',
+        }),
+      ).toThrow('El teléfono no tiene un formato válido')
     })
 
     it('should throw for invalid website format', () => {
-      expect(() => buildVcardPayload({
-        type: 'vcard',
-        firstName: 'Juan',
-        lastName: 'García',
-        phone: '',
-        email: '',
-        organization: '',
-        jobTitle: '',
-        website: 'no-es-url',
-        address: '',
-      })).toThrow('El sitio web debe ser una URL válida con http:// o https://')
+      expect(() =>
+        buildVcardPayload({
+          type: 'vcard',
+          firstName: 'Juan',
+          lastName: 'García',
+          phone: '',
+          email: '',
+          organization: '',
+          jobTitle: '',
+          website: 'no-es-url',
+          address: '',
+        }),
+      ).toThrow('El sitio web debe ser una URL válida con http:// o https://')
     })
 
     it('should use CRLF line endings per RFC 2426', () => {

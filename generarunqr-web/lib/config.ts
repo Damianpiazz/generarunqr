@@ -19,7 +19,8 @@ const configSchema = z.object({
 
 // Defaults for build time (CI) when env vars are not set
 const isCI = process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true'
-const defaultAppUrl = process.env.NEXT_PUBLIC_APP_URL ?? (isCI ? 'https://generarunqr.com' : 'http://localhost:3000')
+const defaultAppUrl =
+  process.env.NEXT_PUBLIC_APP_URL ?? (isCI ? 'https://generarunqr.com' : 'http://localhost:3000')
 const defaultAppEnv = process.env.NEXT_PUBLIC_APP_ENV ?? (isCI ? 'production' : 'local')
 
 export const config = configSchema.parse({

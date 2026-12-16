@@ -33,24 +33,30 @@ describe('Phone Payload', () => {
     })
 
     it('should throw for phone with less than 7 digits', () => {
-      expect(() => buildPhonePayload({
-        type: 'phone',
-        phone: '123456',
-      })).toThrow('El número debe tener entre 7 y 15 dígitos')
+      expect(() =>
+        buildPhonePayload({
+          type: 'phone',
+          phone: '123456',
+        }),
+      ).toThrow('El número debe tener entre 7 y 15 dígitos')
     })
 
     it('should throw for phone with more than 15 digits', () => {
-      expect(() => buildPhonePayload({
-        type: 'phone',
-        phone: '1234567890123456',
-      })).toThrow('El número debe tener entre 7 y 15 dígitos')
+      expect(() =>
+        buildPhonePayload({
+          type: 'phone',
+          phone: '1234567890123456',
+        }),
+      ).toThrow('El número debe tener entre 7 y 15 dígitos')
     })
 
     it('should throw for phone with letters', () => {
-      expect(() => buildPhonePayload({
-        type: 'phone',
-        phone: 'abc123',
-      })).toThrow('El número debe tener entre 7 y 15 dígitos')
+      expect(() =>
+        buildPhonePayload({
+          type: 'phone',
+          phone: 'abc123',
+        }),
+      ).toThrow('El número debe tener entre 7 y 15 dígitos')
     })
   })
 })

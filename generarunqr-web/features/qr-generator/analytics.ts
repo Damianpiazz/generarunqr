@@ -14,12 +14,25 @@ declare global {
 
 // Tipos de eventos permitidos (copia literal del PRD 5.5)
 export type AnalyticsEvent =
-  | { name: 'qr_type_selected'; params: { qr_type: string; device_category: 'mobile' | 'tablet' | 'desktop' } }
-  | { name: 'qr_generated'; params: { qr_type: string; device_category: 'mobile' | 'tablet' | 'desktop' } }
+  | {
+      name: 'qr_type_selected'
+      params: { qr_type: string; device_category: 'mobile' | 'tablet' | 'desktop' }
+    }
+  | {
+      name: 'qr_generated'
+      params: { qr_type: string; device_category: 'mobile' | 'tablet' | 'desktop' }
+    }
   | { name: 'qr_customized'; params: { customization_type: string; qr_type: string } }
   | { name: 'logo_uploaded'; params: { file_type: string; qr_type: string } }
   | { name: 'download_format_selected'; params: { format: 'png' | 'svg' | 'pdf'; qr_type: string } }
-  | { name: 'qr_downloaded'; params: { format: 'png' | 'svg' | 'pdf'; qr_type: string; device_category: 'mobile' | 'tablet' | 'desktop' } }
+  | {
+      name: 'qr_downloaded'
+      params: {
+        format: 'png' | 'svg' | 'pdf'
+        qr_type: string
+        device_category: 'mobile' | 'tablet' | 'desktop'
+      }
+    }
 
 type EventName = AnalyticsEvent['name']
 
@@ -30,7 +43,11 @@ type EventParams = {
   qr_customized: { customization_type: string; qr_type: string }
   logo_uploaded: { file_type: string; qr_type: string }
   download_format_selected: { format: 'png' | 'svg' | 'pdf'; qr_type: string }
-  qr_downloaded: { format: 'png' | 'svg' | 'pdf'; qr_type: string; device_category: 'mobile' | 'tablet' | 'desktop' }
+  qr_downloaded: {
+    format: 'png' | 'svg' | 'pdf'
+    qr_type: string
+    device_category: 'mobile' | 'tablet' | 'desktop'
+  }
 }
 
 // Detectar categoría de dispositivo
@@ -72,10 +89,16 @@ export function track<K extends EventName>(eventName: K, params: EventParams[K])
 
 // Funciones de conveniencia para cada evento
 export const analytics = {
-  qrTypeSelected: (qrType: string) => track('qr_type_selected', { qr_type: qrType, device_category: getDeviceCategory() }),
-  qrGenerated: (qrType: string) => track('qr_generated', { qr_type: qrType, device_category: getDeviceCategory() }),
-  qrCustomized: (customizationType: string, qrType: string) => track('qr_customized', { customization_type: customizationType, qr_type: qrType }),
-  logoUploaded: (fileType: string, qrType: string) => track('logo_uploaded', { file_type: fileType, qr_type: qrType }),
-  downloadFormatSelected: (format: 'png' | 'svg' | 'pdf', qrType: string) => track('download_format_selected', { format, qr_type: qrType }),
-  qrDownloaded: (format: 'png' | 'svg' | 'pdf', qrType: string) => track('qr_downloaded', { format, qr_type: qrType, device_category: getDeviceCategory() }),
+  qrTypeSelected: (qrType: string) =>
+    track('qr_type_selected', { qr_type: qrType, device_category: getDeviceCategory() }),
+  qrGenerated: (qrType: string) =>
+    track('qr_generated', { qr_type: qrType, device_category: getDeviceCategory() }),
+  qrCustomized: (customizationType: string, qrType: string) =>
+    track('qr_customized', { customization_type: customizationType, qr_type: qrType }),
+  logoUploaded: (fileType: string, qrType: string) =>
+    track('logo_uploaded', { file_type: fileType, qr_type: qrType }),
+  downloadFormatSelected: (format: 'png' | 'svg' | 'pdf', qrType: string) =>
+    track('download_format_selected', { format, qr_type: qrType }),
+  qrDownloaded: (format: 'png' | 'svg' | 'pdf', qrType: string) =>
+    track('qr_downloaded', { format, qr_type: qrType, device_category: getDeviceCategory() }),
 }

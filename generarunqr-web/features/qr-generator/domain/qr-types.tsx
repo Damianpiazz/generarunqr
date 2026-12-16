@@ -3,13 +3,7 @@
  * Asocia cada tipo con su etiqueta, icono, esquema y constructor de payload
  */
 
-import type {
-  QrType,
-  QrInput,
-  QrContent,
-  QrStyle,
-  defaultQrStyle,
-} from './types'
+import type { QrType, QrInput, QrContent, QrStyle, defaultQrStyle } from './types'
 import { buildUrlPayload } from './payload/url'
 import { buildWifiPayload } from './payload/wifi'
 import { buildWhatsappPayload } from './payload/whatsapp'
@@ -124,15 +118,7 @@ export const qrTypeRegistry: Record<QrType, QrTypeRegistryEntry> = {
   },
 }
 
-export const qrTypeOrder: QrType[] = [
-  'url',
-  'wifi',
-  'whatsapp',
-  'phone',
-  'text',
-  'email',
-  'vcard',
-]
+export const qrTypeOrder: QrType[] = ['url', 'wifi', 'whatsapp', 'phone', 'text', 'email', 'vcard']
 
 export const getQrTypeEntry = (type: QrType) => qrTypeRegistry[type]
 

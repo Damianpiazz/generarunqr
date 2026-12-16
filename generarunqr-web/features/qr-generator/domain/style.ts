@@ -3,7 +3,14 @@
  * Los colores se toman del Design System y cada combinación debe pasar la matriz de escaneo
  */
 
-import type { QrStyle, PresetId, HexColor, ModulePattern, CornerStyle, MarginModules } from './types'
+import type {
+  QrStyle,
+  PresetId,
+  HexColor,
+  ModulePattern,
+  CornerStyle,
+  MarginModules,
+} from './types'
 
 // Valores por defecto
 export const defaultQrStyle: QrStyle = {
@@ -40,7 +47,10 @@ export const marginOptions: readonly MarginModules[] = [4, 5, 6, 7, 8, 9, 10]
 
 // Presets de color con contraste verificado
 // Cada preset define foreground y background que superan la matriz de escaneo
-export const colorPresets: Record<PresetId, { foreground: HexColor; background: HexColor; name: string }> = {
+export const colorPresets: Record<
+  PresetId,
+  { foreground: HexColor; background: HexColor; name: string }
+> = {
   classic: {
     foreground: '#0a0a0a',
     background: '#ffffff',

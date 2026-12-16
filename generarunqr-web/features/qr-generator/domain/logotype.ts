@@ -25,8 +25,7 @@ const MAX_DIMENSION = 1024
 const MAX_AREA_RATIO = 0.2 // 20%
 
 export type LogoValidationResult =
-  | { valid: true; asset: LogoAsset }
-  | { valid: false; error: LogoValidationError }
+  { valid: true; asset: LogoAsset } | { valid: false; error: LogoValidationError }
 
 export type LogoValidationError =
   | { code: 'INVALID_TYPE'; message: string }
@@ -118,9 +117,7 @@ function recodeToPng(image: HTMLImageElement): string {
 /**
  * Valida y procesa un archivo de logotipo
  */
-export async function validateAndProcessLogo(
-  file: File
-): Promise<LogoValidationResult> {
+export async function validateAndProcessLogo(file: File): Promise<LogoValidationResult> {
   // 1. Validar tipo MIME declarado
   const kind = validateMimeType(file)
   if (!kind) {
