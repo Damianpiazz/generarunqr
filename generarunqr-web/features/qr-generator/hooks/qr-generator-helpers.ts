@@ -70,11 +70,14 @@ export async function buildPreview(
   try {
     content = qrTypeRegistry[activeType].buildPayload(result.data as QrInput)
   } catch (error) {
+    const domainErr = error as { message?: string }
     return {
       status: 'error',
       error: {
         code: 'PAYLOAD_NOT_ENCODABLE',
-        message: error instanceof Error ? error.message : 'Error al construir el payload',
+        message:
+          domainErr.message ??
+          (error instanceof Error ? error.message : 'Error al construir el payload'),
       },
     }
   }

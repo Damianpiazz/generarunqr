@@ -4,6 +4,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { wifiInputSchema } from './index'
+import { buildWifiPayload } from '../payload/wifi'
 
 function parse(input: unknown) {
   return wifiInputSchema.safeParse(input)
@@ -80,7 +81,7 @@ describe('wifiInputSchema', () => {
       expect(result.success).toBe(true)
     })
 
-    it('should reject WPA with password shorter than 8 chars', () => {
+    it('should accept WPA with password shorter than 8 chars (validated in payload)', () => {
       const result = parse({
         type: 'wifi',
         ssid: 'MiWiFi',
@@ -88,14 +89,10 @@ describe('wifiInputSchema', () => {
         password: 'short',
         hidden: false,
       })
-      expect(result.success).toBe(false)
-      if (!result.success) {
-        const pwdIssue = result.error.issues.find((i) => i.path.includes('password'))
-        expect(pwdIssue).toBeDefined()
-      }
+      expect(result.success).toBe(true)
     })
 
-    it('should reject WPA with empty password', () => {
+    it('should accept WPA with empty password (validated in payload)', () => {
       const result = parse({
         type: 'wifi',
         ssid: 'MiWiFi',
@@ -103,11 +100,7 @@ describe('wifiInputSchema', () => {
         password: '',
         hidden: false,
       })
-      expect(result.success).toBe(false)
-      if (!result.success) {
-        const pwdIssue = result.error.issues.find((i) => i.path.includes('password'))
-        expect(pwdIssue).toBeDefined()
-      }
+      expect(result.success).toBe(true)
     })
 
     it('should accept WEP with non-empty password ≤ 63 chars', () => {
@@ -121,7 +114,7 @@ describe('wifiInputSchema', () => {
       expect(result.success).toBe(true)
     })
 
-    it('should reject WEP with empty password', () => {
+    it('should accept WEP with empty password (validated in payload)', () => {
       const result = parse({
         type: 'wifi',
         ssid: 'OldWiFi',
@@ -129,11 +122,7 @@ describe('wifiInputSchema', () => {
         password: '',
         hidden: false,
       })
-      expect(result.success).toBe(false)
-      if (!result.success) {
-        const pwdIssue = result.error.issues.find((i) => i.path.includes('password'))
-        expect(pwdIssue).toBeDefined()
-      }
+      expect(result.success).toBe(true)
     })
 
     it('should accept OPEN without password', () => {
@@ -171,7 +160,7 @@ describe('wifiInputSchema', () => {
       expect(schemaResult.success).toBe(false)
     })
 
-    it('should match builder: WPA password < 8 rejected by both', () => {
+    it('should match builder: WPA password < 8 accepted by schema, rejected by payload builder', () => {
       const schemaResult = parse({
         type: 'wifi',
         ssid: 'MiWiFi',
@@ -179,7 +168,16 @@ describe('wifiInputSchema', () => {
         password: 'short',
         hidden: false,
       })
-      expect(schemaResult.success).toBe(false)
+      expect(schemaResult.success).toBe(true)
+      expect(() =>
+        buildWifiPayload({
+          type: 'wifi',
+          ssid: 'MiWiFi',
+          security: 'WPA',
+          password: 'short',
+          hidden: false,
+        }),
+      ).toThrow()
     })
   })
 })
