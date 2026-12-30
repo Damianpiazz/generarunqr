@@ -43,7 +43,15 @@ export function AdSlot({
   useEffect(() => {
     if (!adsEnabled) return
 
+    let cancelled = false
+    let idleId: number | null = null
+    let timeoutId: ReturnType<typeof setTimeout> | null = null
+
     const loadAds = () => {
+      idleId = null
+      timeoutId = null
+      if (cancelled) return
+
       if (document.querySelector('script[src*="pagead2.googlesyndication.com"]')) {
         setScriptReady(true)
         return
@@ -53,24 +61,29 @@ export function AdSlot({
       script.async = true
       script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.adsClient}`
       script.crossOrigin = 'anonymous'
-      script.onload = () => setScriptReady(true)
-      script.onerror = () => setError(true)
+      script.onload = () => {
+        if (!cancelled) setScriptReady(true)
+      }
+      script.onerror = () => {
+        if (!cancelled) setError(true)
+      }
       document.head.appendChild(script)
     }
 
     const handleInteraction = () => loadAds()
 
     if ('requestIdleCallback' in window) {
-      ;(
-        window as Window & {
-          requestIdleCallback?: (
-            callback: IdleRequestCallback,
-            options?: IdleRequestOptions,
-          ) => number
-        }
-      ).requestIdleCallback?.(loadAds, { timeout: 3000 })
+      idleId =
+        (
+          window as Window & {
+            requestIdleCallback?: (
+              callback: IdleRequestCallback,
+              options?: IdleRequestOptions,
+            ) => number
+          }
+        ).requestIdleCallback?.(loadAds, { timeout: 3000 }) ?? null
     } else {
-      setTimeout(loadAds, 2000)
+      timeoutId = setTimeout(loadAds, 2000)
     }
 
     document.addEventListener('click', handleInteraction, { once: true, passive: true })
@@ -78,6 +91,17 @@ export function AdSlot({
     document.addEventListener('scroll', handleInteraction, { once: true, passive: true })
 
     return () => {
+      cancelled = true
+      if (idleId !== null) {
+        ;(
+          window as Window & {
+            cancelIdleCallback?: (handle: number) => void
+          }
+        ).cancelIdleCallback?.(idleId)
+      }
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId)
+      }
       document.removeEventListener('click', handleInteraction)
       document.removeEventListener('keydown', handleInteraction)
       document.removeEventListener('scroll', handleInteraction)
@@ -104,20 +128,27 @@ export function AdSlot({
 
     container.appendChild(ins)
 
+    let timeoutId: ReturnType<typeof setTimeout> | null = null
     try {
       ;(window as Window & { adsbygoogle?: unknown[] }).adsbygoogle =
         (window as Window & { adsbygoogle?: unknown[] }).adsbygoogle || []
       ;(window as Window & { adsbygoogle?: unknown[] }).adsbygoogle?.push({})
     } catch {
-      setTimeout(() => setError(true), 0)
+      timeoutId = setTimeout(() => setError(true), 0)
+    }
+
+    return () => {
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId)
+      }
+      ins.remove()
     }
   }, [adsEnabled, scriptReady, error, slotId, adSize])
 
   const showAd = adsEnabled && scriptReady && !error
 
   return (
-    <div
-      role="complementary"
+    <aside
       aria-label={label}
       className={cn(
         'border-border-strong bg-secondary text-muted-foreground relative flex flex-col items-center justify-center gap-1.5 overflow-hidden rounded-lg border',
@@ -144,6 +175,6 @@ export function AdSlot({
           )}
         </>
       )}
-    </div>
+    </aside>
   )
 }
