@@ -66,6 +66,29 @@ npm run test:run -- --passWithNoTests
 npm run build
 ```
 
+## Variables de entorno
+
+Antes de ejecutar la app, copia `.env.example` a `.env.local` y ajusta los valores:
+
+```bash
+cd generarunqr-web
+cp .env.example .env.local
+```
+
+| Variable | Requerida | Valor por defecto | Descripción |
+|---|---|---|---|
+| `NEXT_PUBLIC_APP_URL` | Sí | `http://localhost:3000` | URL pública de la app (desarrollo/CI) |
+| `NEXT_PUBLIC_APP_ENV` | Sí | `local` | `local` \| `preview` \| `production` |
+| `NEXT_PUBLIC_ANALYTICS_ENABLED` | No | `false` | Habilitar analytics |
+| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | No | `""` | Dominio para analytics |
+| `NEXT_PUBLIC_ADS_ENABLED` | No | `false` | Habilitar publicidad |
+| `NEXT_PUBLIC_ADS_CLIENT` | No | `""` | ID de cliente de publicidad |
+| `NEXT_PUBLIC_SENTRY_DSN` | No | `""` | DSN de Sentry para reportes de error |
+| `NEXT_PUBLIC_API_BASE_URL` | No | `""` | URL base de la API |
+| `NEXT_PUBLIC_SHORT_DOMAIN` | No | `""` | Dominio corto (reservado Fase 2) |
+
+Las variables opcionales pueden dejarse vacías; `lib/config.ts` las valida con zod y aplica valores por defecto seguros.
+
 E2E (requiere dev server o que Playwright lo levante):
 
 ```bash
