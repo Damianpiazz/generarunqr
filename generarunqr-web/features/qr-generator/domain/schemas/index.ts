@@ -94,10 +94,16 @@ export const vcardInputSchema = z.object({
     .optional()
     .default(''),
   phone: z.string().max(200, 'El teléfono no puede exceder 200 caracteres').optional().default(''),
+  // Campos opcionales con formato: la UI los marca "Opcional" y el payload
+  // builder (vcard.ts) omite los vacíos, así que el schema acepta '' y
+  // valida el formato solo cuando hay valor (mantiene el error inline).
   email: z
     .string()
-    .email('Email inválido')
     .max(200, 'El email no puede exceder 200 caracteres')
+    .refine(
+      (value) => value === '' || z.string().email('Email inválido').safeParse(value).success,
+      { error: 'Email inválido' },
+    )
     .optional()
     .default(''),
   organization: z
@@ -108,8 +114,10 @@ export const vcardInputSchema = z.object({
   jobTitle: z.string().max(200, 'El cargo no puede exceder 200 caracteres').optional().default(''),
   website: z
     .string()
-    .url('URL inválida')
     .max(200, 'El sitio web no puede exceder 200 caracteres')
+    .refine((value) => value === '' || z.string().url('URL inválida').safeParse(value).success, {
+      error: 'URL inválida',
+    })
     .optional()
     .default(''),
   address: z

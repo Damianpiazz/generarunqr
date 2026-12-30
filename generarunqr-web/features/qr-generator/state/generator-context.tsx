@@ -5,7 +5,7 @@
 
 'use client'
 
-import { createContext, useContext, useReducer, ReactNode } from 'react'
+import { createContext, useContext, useMemo, useReducer, ReactNode } from 'react'
 import type { GeneratorState, GeneratorAction } from './generator-reducer'
 import { generatorReducer, initialState } from './generator-reducer'
 
@@ -22,10 +22,9 @@ interface GeneratorProviderProps {
 
 export function GeneratorProvider({ children }: GeneratorProviderProps) {
   const [state, dispatch] = useReducer(generatorReducer, initialState)
+  const contextValue = useMemo(() => ({ state, dispatch }), [state, dispatch])
 
-  return (
-    <GeneratorContext.Provider value={{ state, dispatch }}>{children}</GeneratorContext.Provider>
-  )
+  return <GeneratorContext.Provider value={contextValue}>{children}</GeneratorContext.Provider>
 }
 
 export function useGenerator() {
