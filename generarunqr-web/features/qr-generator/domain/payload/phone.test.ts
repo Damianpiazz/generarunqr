@@ -41,36 +41,61 @@ describe('Phone Payload', () => {
       expect(result.payload).toBe('tel:+34600123456')
     })
 
+    it('should preserve explicit + prefix from user input', () => {
+      const result = buildPhonePayload({
+        type: 'phone',
+        phone: '+5491112345678',
+      })
+      expect(result.payload).toBe('tel:+5491112345678')
+    })
+
+    it('should not add + when user did not type it', () => {
+      const result = buildPhonePayload({
+        type: 'phone',
+        phone: '01155551234',
+      })
+      expect(result.payload).toBe('tel:01155551234')
+    })
+
+    it('should not double + when user typed it', () => {
+      const result = buildPhonePayload({
+        type: 'phone',
+        phone: '+34 600 123 456',
+      })
+      expect(result.payload).not.toBe('tel:++34600123456')
+      expect(result.payload).toBe('tel:+34600123456')
+    })
+
     it('should throw FIELD_INVALID_FORMAT for phone with less than 7 digits', () => {
       expect(
-        thrownCode(() =>
+        thrownCode(() => {
           buildPhonePayload({
             type: 'phone',
             phone: '123456',
-          }),
-        ),
+          })
+        }),
       ).toBe('FIELD_INVALID_FORMAT')
     })
 
     it('should throw FIELD_INVALID_FORMAT for phone with more than 15 digits', () => {
       expect(
-        thrownCode(() =>
+        thrownCode(() => {
           buildPhonePayload({
             type: 'phone',
             phone: '1234567890123456',
-          }),
-        ),
+          })
+        }),
       ).toBe('FIELD_INVALID_FORMAT')
     })
 
     it('should throw FIELD_INVALID_FORMAT for phone with letters', () => {
       expect(
-        thrownCode(() =>
+        thrownCode(() => {
           buildPhonePayload({
             type: 'phone',
             phone: 'abc123',
-          }),
-        ),
+          })
+        }),
       ).toBe('FIELD_INVALID_FORMAT')
     })
   })

@@ -42,7 +42,7 @@ export function PhoneForm({
           maxLength={20}
         />
         <FormFieldFeedback id={phoneId} hasError={phoneError} error={errorMessage(errors, 'phone')}>
-          7-15 dígitos. Se recomienda incluir prefijo internacional (ej: +34).
+          7-15 dígitos. El `+` se conserva si lo tipeás; sin `+` no se agrega automáticamente.
         </FormFieldFeedback>
       </Field>
     </FieldGroup>
