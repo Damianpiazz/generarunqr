@@ -54,6 +54,22 @@ describe('URL Payload', () => {
       expect(() => normalizeUrl(longUrl)).toThrow('La URL excede el máximo de 2048 caracteres')
     })
 
+    it('should reject explicit http(s):// URLs exceeding 2048 characters', () => {
+      const longUrl = 'https://ejemplo.com/' + 'a'.repeat(2040)
+      expect(() => normalizeUrl(longUrl)).toThrow('La URL excede el máximo de 2048 caracteres')
+    })
+
+    it('should reject malformed explicit http:// URLs', () => {
+      expect(() => normalizeUrl('http://')).toThrow('URL inválida')
+      expect(() => normalizeUrl('http:// ')).toThrow('URL inválida')
+    })
+
+    it('should reject explicit non-web schemes with ://', () => {
+      expect(() => normalizeUrl('javascript://alert(1)')).toThrow('Esquema no admitido: javascript')
+      expect(() => normalizeUrl('data://text/html')).toThrow('Esquema no admitido: data')
+      expect(() => normalizeUrl('ftp://ftp.ejemplo.com')).toThrow('Esquema no admitido: ftp')
+    })
+
     it('should reject invalid URL format', () => {
       expect(() => normalizeUrl('no-es-una-url-valida')).toThrow('URL inválida')
     })
