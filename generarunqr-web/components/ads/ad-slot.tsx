@@ -28,6 +28,12 @@ function formatSize(size: string) {
   return width && height ? `${width} × ${height}` : size
 }
 
+// Altura reservada para evitar CLS mientras el anuncio (o su marcador) carga.
+function reservedHeight(size: string): string | undefined {
+  const [, height] = size.split('x')
+  return height ? `${height}px` : undefined
+}
+
 export function AdSlot({
   slotId,
   adSize = 'auto',
@@ -147,11 +153,14 @@ export function AdSlot({
 
   const showAd = adsEnabled && scriptReady && !error
 
+  const height = reservedHeight(adSize)
+
   return (
     <aside
       aria-label={label}
+      style={height ? { minHeight: height } : undefined}
       className={cn(
-        'border-border-strong bg-secondary text-muted-foreground relative flex flex-col items-center justify-center gap-1.5 overflow-hidden rounded-lg border',
+        'border-border-strong bg-secondary text-muted-foreground relative flex flex-col items-center justify-center gap-1.5 overflow-hidden',
         className,
       )}
     >

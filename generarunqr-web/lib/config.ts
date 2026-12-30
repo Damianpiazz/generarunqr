@@ -8,6 +8,7 @@ const configSchema = z.object({
     .default('false')
     .transform((val) => val === 'true'),
   analyticsDomain: z.string().optional(),
+  analyticsWebsiteId: z.string().optional(),
   adsEnabled: z
     .string()
     .default('false')
@@ -28,6 +29,7 @@ export const config = configSchema.parse({
   appEnv: defaultAppEnv,
   analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED,
   analyticsDomain: process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN,
+  analyticsWebsiteId: process.env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID,
   adsEnabled: process.env.NEXT_PUBLIC_ADS_ENABLED,
   adsClient: process.env.NEXT_PUBLIC_ADS_CLIENT,
   sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN,

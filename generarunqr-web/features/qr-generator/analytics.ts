@@ -5,10 +5,12 @@
 
 import { config } from '@/lib/config'
 
-// Extender Window para Plausible
+// Extender Window para Umami
 declare global {
   interface Window {
-    plausible: (eventName: string, options?: { props: Record<string, unknown> }) => void
+    umami: {
+      track: (eventName: string, data?: Record<string, unknown>) => void
+    }
   }
 }
 
@@ -69,8 +71,8 @@ export function track<K extends EventName>(eventName: K, params: EventParams[K])
     return
   }
 
-  // Verificar si el script de analítica está disponible (Plausible)
-  if (typeof window === 'undefined' || !window.plausible) {
+  // Verificar si el script de analítica está disponible (Umami)
+  if (typeof window === 'undefined' || !window.umami) {
     return
   }
 
@@ -81,7 +83,7 @@ export function track<K extends EventName>(eventName: K, params: EventParams[K])
   }
 
   try {
-    window.plausible(eventName, { props: enrichedParams })
+    window.umami.track(eventName, enrichedParams)
   } catch {
     // Silencioso: nunca lanzar errores de analítica
   }

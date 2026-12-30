@@ -6,6 +6,7 @@
 import { Header } from '@/components/layout/header'
 import { Hero } from '@/components/layout/hero'
 import { QrComparison } from '@/components/layout/qr-comparison'
+import { AdSlot } from '@/components/ads'
 import { QrGenerator } from '@/features/qr-generator'
 import { config } from '@/lib/config'
 import {
@@ -464,6 +465,9 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
 
+        {/* Banner publicitario (fuera del generador y de la vista previa) */}
+        <AdSlot slotId="slot-banner" adSize="728x90" mobileAdSize="320x100" />
+
         {/* Generador (isla de cliente) */}
         <section
           id="generador"
@@ -475,6 +479,9 @@ export default function Home() {
           </h2>
           <QrGenerator />
         </section>
+
+        {/* Slot publicitario post-descarga (fuera del generador y de la vista previa) */}
+        <AdSlot slotId="slot-post-download" adSize="300x250" />
 
         <HowItWorks />
 

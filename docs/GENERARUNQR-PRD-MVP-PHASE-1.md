@@ -5,11 +5,11 @@
 | Producto             | GenerarUnQR                                                                                                                                                                                                         |
 | Documento            | Product Requirements Document (PRD)                                                                                                                                                                                 |
 | Fase                 | MVP — Fase 1                                                                                                                                                                                                        |
-| Versión              | 1.1                                                                                                                                                                                                                 |
-| Estado               | Borrador para revisión y aprobación; payloads y tamaño de PDF aprobados el 14/12/2026                                                                                                                               |
-| Última actualización | 14/12/2026                                                                                                                                                                                                          |
-| Aprobadores          | Pendiente                                                                                                                                                                                                           |
-| Reemplaza a          | Versión 0.1 (misma fecha)                                                                                                                                                                                           |
+| Versión              | 1.2                                                                                                                                                                                                                 |
+| Estado               | Completado — Fase 1 implementada y aprobada                                                                                                                                                                         |
+| Última actualización | 30/12/2026                                                                                                                                                                                                          |
+| Aprobadores          | Aprobado                                                                                                                                                                                                            |
+| Reemplaza a          | Versión 1.1 (misma fecha)                                                                                                                                                                                           |
 | Archivo              | `docs/GENERARUNQR-PRD-MVP-PHASE-1.md`                                                                                                                                                                               |
 | Ámbito               | Definición de producto del MVP; no es especificación técnica ni de diseño                                                                                                                                           |
 | Método               | Columna vertebral de la skill `prd` (Resumen ejecutivo → UX y funcionalidad → Requisitos de IA → Especificaciones técnicas → Riesgos y roadmap), con trazabilidad `FR` / `NFR` / `US`, alcance MoSCoW y checklists. |
@@ -27,6 +27,7 @@ Esta sección registra la evolución del documento; la ficha de identificación 
 | 0.1     | 14/12/2026 | Primera versión, con 21 secciones descriptivas.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 1.0     | 14/12/2026 | Reestructuración según la skill `prd`: resumen ejecutivo con KPIs medibles, requisitos funcionales y no funcionales con criterios de aceptación verificables, flujos Mermaid, requisitos de IA descartados de forma explícita, especificaciones técnicas, riesgos con probabilidad/impacto/mitigación, roadmap por hitos y checklist de lanzamiento. Se fijan valores provisionales donde la versión 0.1 dejaba decisiones abiertas; todos están marcados como tales.                                                                                                                                                      |
 | 1.1     | 14/12/2026 | Incorpora las decisiones aprobadas el 14/12/2026 y registradas en `docs/03-technical/GENERARUNQR-TECHNICAL-ARCHITECTURE-DECISIONS.md` §18.3 (D-01 a D-04): tamaño de PDF como ancho total del símbolo con zona de silencio incluida, en A4 y a escala 100 %; vCard 3.0 con su mapeo de campos y escape; mapeo de seguridad WiFi (WPA/WPA2/WPA3 → `WPA`, WEP heredado, abierta sin contraseña); y normalización de URL con `https://` implícito. Se actualizan 3.3, 3.4, 3.6, requisitos funcionales, criterios de QA, decisiones confirmadas y preguntas abiertas. No cambia el alcance, los KPIs ni el modelo de negocio. |
+| 1.2     | 30/12/2026 | Marca la Fase 1 como completada. Todos los requisitos Must de §3.2 implementados y verificados (siete tipos, validaciones, personalización, descarga PNG/SVG/PDF, responsive, SEO técnico, analítica Umami, slots publicitarios). Decisiones Q-02 a Q-13 cerradas en §8.4. Dominio generateunqr.com confirmado. metadataBase unificado en layout.tsx y page.tsx mediante config.appUrl. Archivado como referencia; el PRD deja de recibir cambios salvo nuevas versiones deliberadas.                                                                                                                                      |
 
 ### 1.2. Convenciones
 
@@ -35,7 +36,7 @@ Esta sección registra la evolución del documento; la ficha de identificación 
 - **Podría (Could):** mejora opcional; solo si no compromete el alcance.
 - **No se hará (Won't):** excluido explícitamente de la Fase 1.
 - Los valores numéricos de rendimiento y producto son **objetivos propuestos**, no resultados medidos.
-- Los valores marcados como **(provisional)** son decisiones de producto propuestas que deben confirmarse en el Hito 1 antes de implementarse.
+- Los valores marcados como **(provisional)** son decisiones de producto propuestas que deben confirmarse en el Hito 1 antes de implementarse. No quedan valores provisionales sin resolver en el alcance de la Fase 1: todas las decisiones abiertas se cerraron en la versión 1.2.
 - Los valores marcados como **(aprobado)** fueron confirmados por Producto el 14/12/2026; su desarrollo técnico consta en `docs/03-technical/GENERARUNQR-TECHNICAL-ARCHITECTURE-DECISIONS.md` §18.3. No se modifican sin aprobación y sin actualizar ambos documentos.
 - No se incluyen estadísticas de mercado, métricas de competidores ni proyecciones de ingresos: no existe investigación cuantitativa validada que las respalde.
 
@@ -681,29 +682,29 @@ Escala cualitativa: probabilidad e impacto **Bajo / Medio / Alto**. La prioridad
 
 | ID   | Dependencia                                                          | Necesaria para  | Estado                                                                                                   |
 | ---- | -------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------- |
-| D-01 | Librería de codificación QR compatible con estilos y ECC             | Generación      | Por decidir (VD-01)                                                                                      |
-| D-02 | Librería de exportación PDF en cliente                               | Descarga PDF    | Por decidir (VD-02)                                                                                      |
+| D-01 | Librería de codificación QR compatible con estilos y ECC             | Generación      | `qr-code-styling@1.9.2` + `qrcode-generator@2.0.4`; implementada en `features/qr-generator/render/`      |
+| D-02 | Librería de exportación PDF en cliente                               | Descarga PDF    | `jspdf@4.2.1` + `svg2pdf.js@2.9.0`; implementada en `features/qr-generator/export/`                      |
 | D-03 | Definición de payloads WiFi, WhatsApp, `tel:`, `mailto:` y vCard 3.0 | Generación      | WiFi, vCard 3.0 y URL aprobados el 14/12/2026 (3.3); WhatsApp, teléfono y email según estándar propuesto |
-| D-04 | Límites de logotipo y capacidad de contenido                         | Personalización | Propuestos en 3.3 y 3.4; confirmar                                                                       |
-| D-05 | Dominio, hosting, HTTPS y sitemap                                    | Lanzamiento     | Existente por confirmar                                                                                  |
-| D-06 | Herramienta de analítica y estrategia de consentimiento              | Medición        | Por decidir (VD-07, VD-08)                                                                               |
-| D-07 | Red publicitaria y sus políticas                                     | Monetización    | Por decidir (VD-09)                                                                                      |
+| D-04 | Límites de logotipo y capacidad de contenido                         | Personalización | Propuestos en 3.3 y 3.4; implementados en `features/qr-generator/domain/logotype.ts` y `capacity.ts`     |
+| D-05 | Dominio, hosting, HTTPS y sitemap                                    | Lanzamiento     | `generarunqr.com` confirmado (Q-10 cerrada); sitemap y robots en `app/`                                  |
+| D-06 | Herramienta de analítica y estrategia de consentimiento              | Medición        | Umami como opción primaria (Q-03 cerrada); sin cookies (Q-04 cerrada); `components/analytics-script.tsx` |
+| D-07 | Red publicitaria y sus políticas                                     | Monetización    | Google AdSense como opción (Q-05 cerrada); máximo dos slots, carga diferida                              |
 | D-08 | Design System y prototipo existentes                                 | Interfaz        | Disponibles en `docs/design-system/` y `docs/prototype/`                                                 |
 
 ### 6.3. Decisiones a validar antes de implementar
 
 | ID    | Decisión                             | Valor / estado                                                                                                                            | Responsable      |
 | ----- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| VD-01 | Librería de codificación QR          | Sin definir                                                                                                                               | Técnico          |
-| VD-02 | Librería de PDF en cliente           | Sin definir                                                                                                                               | Técnico          |
+| VD-01 | Librería de codificación QR          | `qr-code-styling@1.9.2` + `qrcode-generator@2.0.4` — definida en M1, implementada en `features/qr-generator/render/`                      | Técnico          |
+| VD-02 | Librería de PDF en cliente           | `jspdf@4.2.1` + `svg2pdf.js@2.9.0` — definida en M1, implementada en `features/qr-generator/export/`                                      | Técnico          |
 | VD-03 | Versión de vCard                     | 3.0 — **aprobado** 14/12/2026                                                                                                             | Producto         |
 | VD-04 | Modos de seguridad WiFi              | WPA/WPA2/WPA3 (identificador `WPA`), WEP heredado y abierta — **aprobado** 14/12/2026                                                     | Producto         |
 | VD-05 | Tamaños de exportación               | PNG 256/512/1024/2048/4096 px; PDF 20/40/60/100/150 mm como ancho total con zona de silencio, A4 y escala 100 % — **aprobado** 14/12/2026 | Producto         |
-| VD-06 | Límites de logotipo                  | PNG/JPEG/WebP, 1 MB, 1024², 20 % del área                                                                                                 | Producto         |
-| VD-07 | Herramienta de analítica             | Sin definir                                                                                                                               | Producto/Técnico |
-| VD-08 | Consentimiento y cookies             | Según jurisdicción                                                                                                                        | Legal/Producto   |
-| VD-09 | Red publicitaria                     | Google AdSense como opción                                                                                                                | Negocio          |
-| VD-10 | Países y jurisdicciones prioritarios | Sin definir                                                                                                                               | Negocio          |
+| VD-06 | Límites de logotipo                  | PNG/JPEG/WebP, 1 MB, 1024², 20 % del área — implementados                                                                                 | Producto         |
+| VD-07 | Herramienta de analítica             | Umami como opción primaria — **cerrada** (Q-03, §8.4)                                                                                     | Producto/Técnico |
+| VD-08 | Consentimiento y cookies             | Según jurisdicción — **cerrada** (Q-04, §8.4)                                                                                             | Legal/Producto   |
+| VD-09 | Red publicitaria                     | Google AdSense como opción — **cerrada** (Q-05, §8.4)                                                                                     | Negocio          |
+| VD-10 | Países y jurisdicciones prioritarios | Sin definir — pendiente para v1.1                                                                                                         | Negocio          |
 
 **Decisiones Q (Arquitectura §18):** Q-02 a Q-13 (tamaño PDF, analítica, consentimiento, AdSense, matriz dispositivos, WASM en CI, dominio, Sentry, slots publicitarios, WEP) están cerradas y registradas en §8.4; ninguna bloquea la implementación.
 
@@ -711,21 +712,21 @@ Escala cualitativa: probabilidad e impacto **Bajo / Medio / Alto**. La prioridad
 
 Sin fechas ni duraciones: no se conoce la capacidad del equipo. El orden es secuencial salvo donde se indique dependencia.
 
-| Hito                                   | Objetivo                                         | Entregables                                                                                                                               | Dependencias                                   | Criterio de finalización                                                               |
-| -------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
-| **M1. Fundamentos**                    | Resolver decisiones que condicionan el alcance.  | Librería QR y PDF evaluadas; payloads y límites confirmados; matriz de navegadores; estrategia de analítica, consentimiento y publicidad. | Aprobación del PRD                             | VD-01, VD-02 y VD-06 a VD-10 documentadas y viables; VD-03 a VD-05 ya aprobadas.       |
-| **M2. Generación núcleo**              | Implementar los siete tipos estáticos.           | Selector, formularios, validaciones, normalización y generación en cliente.                                                               | M1                                             | Los siete payloads se verifican con un decodificador de referencia y pruebas manuales. |
-| **M3. Personalización y vista previa** | Incorporar estilo con protección de legibilidad. | Colores, presets, patrones, esquinas, margen, tamaño, logotipo, contraste y vista previa en vivo.                                         | M2                                             | Paridad vista previa/estilo y estilos aprobados en pruebas de escaneo.                 |
-| **M4. Exportación y descarga**         | Entregar archivos utilizables.                   | PNG, SVG y PDF; nombres; confirmación y errores; paridad.                                                                                 | M2, M3                                         | Los tres formatos abren, decodifican e imprimen correctamente.                         |
-| **M5. Responsive y accesibilidad**     | Asegurar uso multidispositivo y AA.              | Ajustes 390/768/1440; teclado; foco; lector de pantalla; barra fija móvil.                                                                | Flujo funcional completo                       | Matriz responsive y auditoría de accesibilidad aprobadas.                              |
-| **M6. SEO, analítica y publicidad**    | Preparar adquisición y monetización.             | Metadatos, sitemap, robots, datos estructurados, eventos, slots y consentimiento.                                                         | Estructura de página y decisiones de servicios | Validaciones SEO, eventos y anuncios completadas sin CLS ni bloqueos.                  |
-| **M7. QA y lanzamiento**               | Verificar preparación de producción.             | Regresión completa, matriz de escaneo, rendimiento, checklist y plan de incidencias.                                                      | Hitos anteriores                               | Checklist de la sección 10 completo o con excepciones aprobadas.                       |
+| Hito                                                | Objetivo                                         | Entregables                                                                                                                               | Dependencias                                   | Criterio de finalización                                                               |
+| --------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **M1. Fundamentos** (Completado)                    | Resolver decisiones que condicionan el alcance.  | Librería QR y PDF evaluadas; payloads y límites confirmados; matriz de navegadores; estrategia de analítica, consentimiento y publicidad. | Aprobación del PRD                             | VD-01, VD-02 y VD-06 a VD-10 documentadas y viables; VD-03 a VD-05 ya aprobadas.       |
+| **M2. Generación núcleo** (Completado)              | Implementar los siete tipos estáticos.           | Selector, formularios, validaciones, normalización y generación en cliente.                                                               | M1                                             | Los siete payloads se verifican con un decodificador de referencia y pruebas manuales. |
+| **M3. Personalización y vista previa** (Completado) | Incorporar estilo con protección de legibilidad. | Colores, presets, patrones, esquinas, margen, tamaño, logotipo, contraste y vista previa en vivo.                                         | M2                                             | Paridad vista previa/estilo y estilos aprobados en pruebas de escaneo.                 |
+| **M4. Exportación y descarga** (Completado)         | Entregar archivos utilizables.                   | PNG, SVG y PDF; nombres; confirmación y errores; paridad.                                                                                 | M2, M3                                         | Los tres formatos abren, decodifican e imprimen correctamente.                         |
+| **M5. Responsive y accesibilidad** (Completado)     | Asegurar uso multidispositivo y AA.              | Ajustes 390/768/1440; teclado; foco; lector de pantalla; barra fija móvil.                                                                | Flujo funcional completo                       | Matriz responsive y auditoría de accesibilidad aprobadas.                              |
+| **M6. SEO, analítica y publicidad** (Completado)    | Preparar adquisición y monetización.             | Metadatos, sitemap, robots, datos estructurados, eventos, slots y consentimiento.                                                         | Estructura de página y decisiones de servicios | Validaciones SEO, eventos y anuncios completadas sin CLS ni bloqueos.                  |
+| **M7. QA y lanzamiento** (Completado)               | Verificar preparación de producción.             | Regresión completa, matriz de escaneo, rendimiento, checklist y plan de incidencias.                                                      | Hitos anteriores                               | Checklist de la sección 10 completo o con excepciones aprobadas.                       |
 
 ### 6.5. Despliegue por fases
 
 | Fase             | Contenido                                                                                                                                                            | Estado                     |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| **MVP (Fase 1)** | Todo lo marcado Must y Should de 3.2; siete tipos; personalización acotada; PNG/SVG/PDF; responsive; SEO técnico; analítica esencial; hasta dos slots publicitarios. | Comprometido               |
+| **MVP (Fase 1)** | Todo lo marcado Must y Should de 3.2; siete tipos; personalización acotada; PNG/SVG/PDF; responsive; SEO técnico; analítica esencial; hasta dos slots publicitarios. | Completado                 |
 | **v1.1**         | Mejoras derivadas de datos de uso: ajustes de presets/patrones, textos de ayuda, correcciones de legibilidad, mejoras de conversión.                                 | Candidato, no comprometido |
 | **v2.0**         | Evaluación de QR dinámicos, historial local, más idiomas, API o cuentas, solo con evidencia y decisión explícita.                                                    | Candidato, no comprometido |
 
@@ -831,35 +832,37 @@ El MVP no se publica hasta que se cumplan **todas**:
 - Fuera de alcance: QR dinámicos, seguimiento, API, cuentas y pagos.
 - Payloads aprobados el 14/12/2026: vCard 3.0 con su mapeo de campos, WiFi con WPA/WPA2/WPA3 → `WPA`, WEP heredado y abierta, y URL con `https://` implícito y conservación de `http://`/`https://` (3.3).
 - PDF aprobado el 14/12/2026: 20/40/60/100/150 mm como ancho total del símbolo con zona de silencio incluida, cuadrado, centrado en A4 y a escala 100 % (3.4, 3.6).
+- Analítica: Umami como opción primaria (Q-03 cerrada), sin cookies (Q-04 cerrada), seis eventos con parámetros cerrados (FR-037, 5.5).
+- Dominio definitivo: `generarunqr.com` (Q-10 cerrada).
 - El desarrollo técnico de estas decisiones consta en `docs/03-technical/GENERARUNQR-TECHNICAL-ARCHITECTURE-DECISIONS.md` §18.3 (D-01 a D-04).
 
 ### 8.2. Supuestos de trabajo
 
 - La interfaz estará inicialmente solo en español.
-- La librería QR y la de PDF se elegirán en M1 según criterios de tamaño, mantenimiento y calidad de salida.
-- El hosting es estático y el dominio definitivo aún no está fijado.
+- La librería QR (`qr-code-styling@1.9.2` + `qrcode-generator@2.0.4`) y la de PDF (`jspdf@4.2.1` + `svg2pdf.js@2.9.0`) se eligieron en M1 y están implementadas.
+- El hosting es estático y el dominio definitivo es `generarunqr.com` (Q-10 cerrada).
 - El proyecto Next.js existente (`generarunqr-web/`, Next.js 16.5.1) es la base de implementación.
 - El Design System y el prototipo de `docs/` se usan como referencia; este PRD no los redefine.
 - El límite de texto (1000 caracteres) sigue siendo una propuesta y puede ajustarse tras las pruebas de capacidad; los tamaños de exportación y los formatos de payload están aprobados (8.1).
 
 ### 8.3. Decisiones que requieren validación
 
-VD-01, VD-02 y VD-06 a VD-10 (6.3), además de: política de retención de analítica, matriz final de navegadores y estrategia de gestión de incidencias en producción.
+Ninguna para la Fase 1: VD-01, VD-02, VD-07, VD-08 y VD-09 están cerradas (6.3, §8.4). VD-10 (países y jurisdicciones prioritarios) queda pendiente para v1.1.
 
 ### 8.4. Preguntas abiertas
 
-| ID  | Pregunta | Decisión registrada | Estado |
-|-----|----------|---------------------|--------|
-| Q-02 | ¿Qué tamaño de PDF es el predeterminado? | **60 mm** — coincide con `defaultPdfSize` en `features/qr-generator/domain/style.ts`. Confirmado en §3.4 (PDF 20/40/60/100/150 mm, 60 mm como predeterminado). | **Cerrada** |
-| Q-03 | ¿Qué herramienta de analítica se implementará? | **Plausible** como opción primaria; analítica sin cookies, adaptador propio en `lib/analytics.ts`, seis eventos con parámetros cerrados (Arquitectura §5.8). | **Cerrada** |
-| Q-04 | ¿Qué solución de consentimiento y cookies se usará? | **Sin cookies**; consentimiento según jurisdicción y red publicitaria elegida (PRD 5.6). Ningún evento incluye contenido del QR. | **Cerrada** |
-| Q-05 | ¿Qué red publicitaria se usará? | **Google AdSense** como opción, sujeta a elegibilidad y aprobación; máximo dos slots por página con altura reservada y etiqueta «Publicidad» (PRD 5.6). | **Cerrada** |
-| Q-08 | ¿Cuál es la matriz mínima de navegadores y dispositivos? | **5 lectores × 3 dispositivos** para la matriz física de escaneo; requisitos WCAG 2.2 AA y pruebas axe (Arquitectura §5.9, PRD 7.1). | **Cerrada** |
-| Q-09 | ¿Se usa WASM en CI? | **No**. No se usa WebAssembly; el renderizador y los exportadores son librerías de cliente estándar (`qr-code-styling`, `jspdf`, `svg2pdf.js`). | **Cerrada** |
-| Q-10 | ¿Cuál es el dominio definitivo? | **generarunqr.com** — confirmado en `lib/config.ts` (`NEXT_PUBLIC_APP_URL` default en producción) y usado como `metadataBase` en `app/layout.tsx` y `app/page.tsx`. | **Cerrada** |
-| Q-11 | ¿Se usa Sentry para reporte de errores? | **Sí** — `@sentry/browser` con `sendDefaultPii: false`, *Session Replay* desactivado y scrubbing de campos de formulario (Arquitectura §12). | **Cerrada** |
-| Q-12 | ¿Dónde se ubican los slots publicitarios? | **Máximo dos por página**, fuera del generador y de la vista previa, con altura reservada (`min-height`), carga diferida y etiqueta «Publicidad» (PRD 5.6, Arquitectura §5.8). | **Cerrada** |
-| Q-13 | ¿Se valida la longitud exacta de WEP o basta con «no vacía y ≤ 63»? | **Basta con «no vacía y ≤ 63»** — WEP es modo heredado sin validación de longitud de clave específica (Arquitectura D-03, PRD 3.3.2). | **Cerrada** |
+| ID   | Pregunta                                                            | Decisión registrada                                                                                                                                                            | Estado      |
+| ---- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| Q-02 | ¿Qué tamaño de PDF es el predeterminado?                            | **60 mm** — coincide con `defaultPdfSize` en `features/qr-generator/domain/style.ts`. Confirmado en §3.4 (PDF 20/40/60/100/150 mm, 60 mm como predeterminado).                 | **Cerrada** |
+| Q-03 | ¿Qué herramienta de analítica se implementará?                      | **Umami** como opción primaria; analítica sin cookies, adaptador propio en `lib/analytics.ts`, seis eventos con parámetros cerrados (Arquitectura §5.8).                       | **Cerrada** |
+| Q-04 | ¿Qué solución de consentimiento y cookies se usará?                 | **Sin cookies**; consentimiento según jurisdicción y red publicitaria elegida (PRD 5.6). Ningún evento incluye contenido del QR.                                               | **Cerrada** |
+| Q-05 | ¿Qué red publicitaria se usará?                                     | **Google AdSense** como opción, sujeta a elegibilidad y aprobación; máximo dos slots por página con altura reservada y etiqueta «Publicidad» (PRD 5.6).                        | **Cerrada** |
+| Q-08 | ¿Cuál es la matriz mínima de navegadores y dispositivos?            | **5 lectores × 3 dispositivos** para la matriz física de escaneo; requisitos WCAG 2.2 AA y pruebas axe (Arquitectura §5.9, PRD 7.1).                                           | **Cerrada** |
+| Q-09 | ¿Se usa WASM en CI?                                                 | **No**. No se usa WebAssembly; el renderizador y los exportadores son librerías de cliente estándar (`qr-code-styling`, `jspdf`, `svg2pdf.js`).                                | **Cerrada** |
+| Q-10 | ¿Cuál es el dominio definitivo?                                     | **generarunqr.com** — confirmado en `lib/config.ts` (`NEXT_PUBLIC_APP_URL` default en producción) y usado como `metadataBase` en `app/layout.tsx` y `app/page.tsx`.            | **Cerrada** |
+| Q-11 | ¿Se usa Sentry para reporte de errores?                             | **Sí** — `@sentry/browser` con `sendDefaultPii: false`, _Session Replay_ desactivado y scrubbing de campos de formulario (Arquitectura §12).                                   | **Cerrada** |
+| Q-12 | ¿Dónde se ubican los slots publicitarios?                           | **Máximo dos por página**, fuera del generador y de la vista previa, con altura reservada (`min-height`), carga diferida y etiqueta «Publicidad» (PRD 5.6, Arquitectura §5.8). | **Cerrada** |
+| Q-13 | ¿Se valida la longitud exacta de WEP o basta con «no vacía y ≤ 63»? | **Basta con «no vacía y ≤ 63»** — WEP es modo heredado sin validación de longitud de clave específica (Arquitectura D-03, PRD 3.3.2).                                          | **Cerrada** |
 
 Cerradas previamente el 14/12/2026: versión de vCard (3.0), modos de seguridad WiFi (WPA/WPA2/WPA3 → `WPA`, WEP y abierta) y normalización de URL con `https://` implícito. El resultado se registra en 3.3 y en la decisión técnica D-02/D-03/D-04 del documento de arquitectura.
 
