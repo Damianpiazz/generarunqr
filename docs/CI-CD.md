@@ -12,7 +12,6 @@ Todos los workflows se encuentran en `.github/workflows/`:
 | --- | --- | --- |
 | Main CI | `.github/workflows/ci.yml` | Lint, formato, typecheck, tests unitarios y build de producción de Next.js |
 | Security | `.github/workflows/security.yml` | Auditoría de vulnerabilidades de npm en pushes, PRs y ejecución semanal |
-| Dependency Review | `.github/workflows/dependency-review.yml` | Revisión de vulnerabilidades y cambios en dependencias durante Pull Requests |
 | Dependabot | `.github/dependabot.yml` | PRs semanales automáticos de actualización de dependencias para npm y GitHub Actions |
 
 Todas las GitHub Actions de terceros están fijadas (pinned) a commit SHAs inmutables de 40 caracteres, los workflows se ejecutan con permisos mínimos (`permissions: contents: read`) y las ejecuciones obsoletas sobre la misma rama o PR se cancelan automáticamente mediante `concurrency`.
@@ -29,7 +28,6 @@ Todas las GitHub Actions de terceros están fijadas (pinned) a commit SHAs inmut
 | `Frontend Tests` | Sí | Sí | Sí | Sí | No |
 | `Frontend Build` | Sí | Sí | Sí | Sí | No |
 | `Security Audit - npm` | Sí | Sí | Sí | Sí | Sí |
-| `Dependency Review` | No | Sí | No | Sí | No |
 
 ### Política de Ramas
 
@@ -68,7 +66,7 @@ npm run build
 Configura manualmente lo siguiente en **GitHub Repository Settings**:
 
 1. **Crear la rama `develop`** (si aún no existe) a partir de `main`.
-2. **Habilitar Dependency Graph y Dependabot alerts** en **Settings -> Code security and analysis** (requerido por `actions/dependency-review-action` y `dependabot.yml`).
+2. **Habilitar Dependency Graph y Dependabot alerts** en **Settings -> Code security and analysis** (requerido por `dependabot.yml`).
 3. **Branch Protection / Rulesets para `develop` y `main`**:
    - Requerir un Pull Request antes de hacer merge.
    - Requerir que pasen los siguientes status checks antes del merge (rama actualizada):
@@ -78,7 +76,6 @@ Configura manualmente lo siguiente en **GitHub Repository Settings**:
      - `Frontend Tests`
      - `Frontend Build`
      - `Security Audit - npm`
-     - `Dependency Review`
    - Restringir force pushes y eliminación de la rama.
 4. **Permisos de Actions**:
    - En **Settings -> Actions -> General**, mantener los permisos de `GITHUB_TOKEN` en **Read repository contents and packages permissions** por defecto.
@@ -88,7 +85,6 @@ Configura manualmente lo siguiente en **GitHub Repository Settings**:
 ## 6. Política de Seguridad
 
 - **npm audit (`security.yml`):** ejecuta `npm audit --omit=dev --audit-level=high`. Falla únicamente ante vulnerabilidades `high` o `critical` en dependencias de producción; los avisos `low` y `moderate` no rompen el CI. Nunca ejecuta `npm audit fix` automáticamente.
-- **Dependency Review (`dependency-review.yml`):** bloquea PRs que introduzcan dependencias con vulnerabilidades de severidad `high` o `critical` (`fail-on-severity: high`).
 - **Fijado de Actions y seguridad en forks:** todas las actions están fijadas a commit SHAs de 40 caracteres, no se almacenan secretos en los workflows y los jobs solo solicitan `contents: read`.
 
 ---
