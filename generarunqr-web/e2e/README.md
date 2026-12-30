@@ -25,8 +25,11 @@ e2e/
 ├── test-data.ts             # inputs determinísticos, assets de logotipos, payloads XSS
 ├── helpers/
 │   ├── generator.ts         # operaciones del generador + contratos de estados de preview
-│   └── monitoring.ts        # collectors de pageerror/consola/red/terceros/diálogos
+│   ├── monitoring.ts        # collectors de pageerror/consola/red/terceros/diálogos
+│   └── download.ts          # verificación de archivo descargado (nombre, bytes, formato)
 ├── qr-generator.spec.ts     # flujos principales por tipo, gate de contraste, sticky
+├── qr-types-journey.spec.ts # journey completo de los 7 tipos (formulario → 3 formatos)
+├── mobile-390.spec.ts       # flujo móvil 390 px: descargas, barra accesible, teclados
 ├── navigation.spec.ts       # nav header, anclajes, Sheet móvil, FAQ, auditoría de footer
 ├── forms-validation.spec.ts # matriz negativa de validación (schema + dominio, FR-003)
 ├── customization.spec.ts    # presets, colores, patrones, esquinas, margen, reset, gate AA
@@ -53,4 +56,5 @@ e2e/
 - **Drag & drop de logotipo**: no se automatiza — Playwright no puede realizar HTML5 DnD con `File` reales de forma fiable. El handler de drop comparte `uploadFile` con el path del input (cubierto).
 - **Decodificación del QR** (matriz de escaneo físico, puerta de salida del PRD): fuera del alcance de la automatización; los tests verifican formato/dimensiones del archivo, no escaneabilidad.
 - **Tests de API**: la API NestJS (`generarunqr-api`) es un scaffold con un único endpoint `GET /` y sin rutas de negocio; se cubre con su propio harness Vitest + supertest (`npm run test:e2e` dentro de `generarunqr-api`). Los tests de API con Playwright quedan diferidos hasta que existan endpoints reales (Fase 2).
-- **Observaciones a11y reportadas, no aseradas**: el texto de estado del preview puede ser podado del árbol de accesibilidad por el envoltorio `role="img"`; los cambios de estado no tienen región `aria-live` (WCAG 4.1.3). Ver QA report.
+- **Observaciones a11y reportadas, no aseradas**: el texto de estado del preview puede ser podado del árbol de accesibilidad por el envoltorio `role="img"`; los cambios de estado no tienen región `aria-live` (WCAG 4.1.3, `StatusRegion` existe pero no está montada). Ver QA report.
+- **Barra de descarga móvil**: no es fija (`DownloadBar` es estática bajo `lg`), por lo que `mobile-390.spec.ts` verifica que los controles de descarga sean accesibles y no generen scroll horizontal, sin asertar `position: fixed`.
