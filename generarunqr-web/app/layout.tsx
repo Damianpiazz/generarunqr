@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
+import { config } from '@/lib/config'
 import './globals.css'
 
 const inter = Inter({
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: 'GenerarUnQR — Generador de códigos QR gratis',
   description:
     'Crea códigos QR personalizados gratis y sin registro. Elige URL, WiFi, WhatsApp, teléfono, texto, email o vCard y descarga en PNG, SVG o PDF.',
-  metadataBase: new URL('https://generarunqr.com'),
+  metadataBase: new URL(config.appUrl),
   alternates: {
     canonical: '/',
   },

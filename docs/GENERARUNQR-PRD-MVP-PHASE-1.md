@@ -705,6 +705,8 @@ Escala cualitativa: probabilidad e impacto **Bajo / Medio / Alto**. La prioridad
 | VD-09 | Red publicitaria                     | Google AdSense como opción                                                                                                                | Negocio          |
 | VD-10 | Países y jurisdicciones prioritarios | Sin definir                                                                                                                               | Negocio          |
 
+**Decisiones Q (Arquitectura §18):** Q-02 a Q-13 (tamaño PDF, analítica, consentimiento, AdSense, matriz dispositivos, WASM en CI, dominio, Sentry, slots publicitarios, WEP) están cerradas y registradas en §8.4; ninguna bloquea la implementación.
+
 ### 6.4. Roadmap por hitos
 
 Sin fechas ni duraciones: no se conoce la capacidad del equipo. El orden es secuencial salvo donde se indique dependencia.
@@ -846,18 +848,20 @@ VD-01, VD-02 y VD-06 a VD-10 (6.3), además de: política de retención de anal�
 
 ### 8.4. Preguntas abiertas
 
-1. ¿Qué países y jurisdicciones son prioritarios para el lanzamiento?
-2. ¿Qué formatos de imagen se admitirán finalmente para logotipos? (propuesta: PNG, JPEG, WebP).
-3. ¿Qué red publicitaria se usará y cuáles son sus requisitos vigentes?
-4. ¿Qué herramienta de analítica y qué solución de consentimiento se implementarán?
-5. ¿Qué tamaño de PDF es el predeterminado? (propuesta: 60 mm).
-6. ¿Qué cantidad de patrones y esquinas se habilitan en la primera versión? (propuesta: 4 y 3).
-7. ¿Cuál es la matriz mínima definitiva de navegadores y dispositivos?
-8. ¿Existe presupuesto o proveedor para el dominio y el hosting?
-9. ¿Quién aprueba los cambios de alcance y con qué criterio?
-10. ¿Se valida la longitud exacta de la clave WEP (5/13 ASCII o 10/26 hexadecimales) o basta con «no vacía y ≤ 63»?
+| ID  | Pregunta | Decisión registrada | Estado |
+|-----|----------|---------------------|--------|
+| Q-02 | ¿Qué tamaño de PDF es el predeterminado? | **60 mm** — coincide con `defaultPdfSize` en `features/qr-generator/domain/style.ts`. Confirmado en §3.4 (PDF 20/40/60/100/150 mm, 60 mm como predeterminado). | **Cerrada** |
+| Q-03 | ¿Qué herramienta de analítica se implementará? | **Plausible** como opción primaria; analítica sin cookies, adaptador propio en `lib/analytics.ts`, seis eventos con parámetros cerrados (Arquitectura §5.8). | **Cerrada** |
+| Q-04 | ¿Qué solución de consentimiento y cookies se usará? | **Sin cookies**; consentimiento según jurisdicción y red publicitaria elegida (PRD 5.6). Ningún evento incluye contenido del QR. | **Cerrada** |
+| Q-05 | ¿Qué red publicitaria se usará? | **Google AdSense** como opción, sujeta a elegibilidad y aprobación; máximo dos slots por página con altura reservada y etiqueta «Publicidad» (PRD 5.6). | **Cerrada** |
+| Q-08 | ¿Cuál es la matriz mínima de navegadores y dispositivos? | **5 lectores × 3 dispositivos** para la matriz física de escaneo; requisitos WCAG 2.2 AA y pruebas axe (Arquitectura §5.9, PRD 7.1). | **Cerrada** |
+| Q-09 | ¿Se usa WASM en CI? | **No**. No se usa WebAssembly; el renderizador y los exportadores son librerías de cliente estándar (`qr-code-styling`, `jspdf`, `svg2pdf.js`). | **Cerrada** |
+| Q-10 | ¿Cuál es el dominio definitivo? | **generarunqr.com** — confirmado en `lib/config.ts` (`NEXT_PUBLIC_APP_URL` default en producción) y usado como `metadataBase` en `app/layout.tsx` y `app/page.tsx`. | **Cerrada** |
+| Q-11 | ¿Se usa Sentry para reporte de errores? | **Sí** — `@sentry/browser` con `sendDefaultPii: false`, *Session Replay* desactivado y scrubbing de campos de formulario (Arquitectura §12). | **Cerrada** |
+| Q-12 | ¿Dónde se ubican los slots publicitarios? | **Máximo dos por página**, fuera del generador y de la vista previa, con altura reservada (`min-height`), carga diferida y etiqueta «Publicidad» (PRD 5.6, Arquitectura §5.8). | **Cerrada** |
+| Q-13 | ¿Se valida la longitud exacta de WEP o basta con «no vacía y ≤ 63»? | **Basta con «no vacía y ≤ 63»** — WEP es modo heredado sin validación de longitud de clave específica (Arquitectura D-03, PRD 3.3.2). | **Cerrada** |
 
-Cerradas el 14/12/2026: versión de vCard (3.0), modos de seguridad WiFi (WPA/WPA2/WPA3 → `WPA`, WEP y abierta) y normalización de URL con `https://` implícito. El resultado se registra en 3.3 y en la decisión técnica D-02/D-03/D-04 del documento de arquitectura.
+Cerradas previamente el 14/12/2026: versión de vCard (3.0), modos de seguridad WiFi (WPA/WPA2/WPA3 → `WPA`, WEP y abierta) y normalización de URL con `https://` implícito. El resultado se registra en 3.3 y en la decisión técnica D-02/D-03/D-04 del documento de arquitectura.
 
 ### 8.5. Mejoras futuras posibles (no comprometidas)
 
