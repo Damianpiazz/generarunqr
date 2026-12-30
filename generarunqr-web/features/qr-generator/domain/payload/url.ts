@@ -39,9 +39,7 @@ export function normalizeUrl(raw: string): string {
   // 2. Conservar http(s):// explícito; anteponer https:// si falta
   const lower = trimmed.toLowerCase()
   const normalized =
-    lower.startsWith('http://') || lower.startsWith('https://')
-      ? trimmed
-      : `https://${trimmed}`
+    lower.startsWith('http://') || lower.startsWith('https://') ? trimmed : `https://${trimmed}`
 
   // 3. Validar longitud y formato de la URL resultante (aplica también a http(s):// explícito)
   if (normalized.length > 2048) {
