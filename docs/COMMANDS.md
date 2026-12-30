@@ -80,7 +80,8 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_APP_URL` | Sí | `http://localhost:3000` | URL pública de la app (desarrollo/CI) |
 | `NEXT_PUBLIC_APP_ENV` | Sí | `local` | `local` \| `preview` \| `production` |
 | `NEXT_PUBLIC_ANALYTICS_ENABLED` | No | `false` | Habilitar analytics |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | No | `""` | Dominio para analytics |
+| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | No | `""` | Host del proveedor de analytics (ej. umami.tudominio.com) |
+| `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` | No | `""` | ID del sitio en Umami (`data-website-id`) |
 | `NEXT_PUBLIC_ADS_ENABLED` | No | `false` | Habilitar publicidad |
 | `NEXT_PUBLIC_ADS_CLIENT` | No | `""` | ID de cliente de publicidad |
 | `NEXT_PUBLIC_SENTRY_DSN` | No | `""` | DSN de Sentry para reportes de error |
