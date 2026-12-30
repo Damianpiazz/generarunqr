@@ -17,7 +17,7 @@ import { testData } from './test-data'
  *   coloca aria-valuetext en un root role="group" (ARIA inválido). WCAG 4.1.2.
  * - El escenario de vista previa usa role="img" envoltorio, lo que hace
  *   presentacionales a sus hijos según ARIA: los textos de estado
- *   ("Revisa los datos", errores) pueden no llegar a lectores de pantalla.
+ *   ("Tu código QR aparecerá aquí", errores) pueden no llegar a lectores de pantalla.
  * - Los cambios de estado de la vista previa no tienen región aria-live:
  *   WCAG 4.1.3 (status messages) no cubierto para el cambio incomplete→ready.
  * - QrTypeSelector y ShapeSection: role="radiogroup" custom sin navegación

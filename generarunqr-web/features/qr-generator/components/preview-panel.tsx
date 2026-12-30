@@ -5,7 +5,7 @@
 
 'use client'
 
-import { AlertCircleIcon, AlertTriangleIcon, ImageIcon } from 'lucide-react'
+import { AlertTriangleIcon } from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { PreviewState, QrType } from '../domain'
 
@@ -61,6 +61,66 @@ function StateMessage({
   )
 }
 
+function PlaceholderQr() {
+  return (
+    <div className="bg-secondary h-[200px] w-[200px] rounded-xl p-3 md:h-[160px] md:w-[160px] md:p-2.5">
+      <svg
+        viewBox="0 0 210 210"
+        fill="currentColor"
+        className="text-muted-foreground/35 h-full w-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern
+            id="preview-placeholder-modules"
+            width="50"
+            height="50"
+            patternUnits="userSpaceOnUse"
+          >
+            <rect x="0" y="0" width="10" height="10" />
+            <rect x="20" y="0" width="10" height="10" />
+            <rect x="40" y="10" width="10" height="10" />
+            <rect x="10" y="20" width="10" height="10" />
+            <rect x="30" y="20" width="10" height="10" />
+            <rect x="0" y="30" width="10" height="10" />
+            <rect x="20" y="40" width="10" height="10" />
+            <rect x="40" y="40" width="10" height="10" />
+          </pattern>
+        </defs>
+        <rect width="210" height="210" fill="url(#preview-placeholder-modules)" />
+        <rect x="70" y="60" width="10" height="10" />
+        <rect x="90" y="60" width="10" height="10" />
+        <rect x="110" y="60" width="10" height="10" />
+        <rect x="130" y="60" width="10" height="10" />
+        <rect x="60" y="70" width="10" height="10" />
+        <rect x="60" y="90" width="10" height="10" />
+        <rect x="60" y="110" width="10" height="10" />
+        <rect x="60" y="130" width="10" height="10" />
+        {[
+          [0, 0],
+          [140, 0],
+          [0, 140],
+        ].map(([x, y]) => (
+          <g key={`${x}-${y}`}>
+            <rect x={x} y={y} width="70" height="70" fill="currentColor" />
+            <rect x={x + 10} y={y + 10} width="50" height="50" fill="var(--secondary)" />
+            <rect x={x + 20} y={y + 20} width="30" height="30" fill="currentColor" />
+          </g>
+        ))}
+      </svg>
+    </div>
+  )
+}
+
+function PlaceholderMessage() {
+  return (
+    <div className="flex h-[240px] w-full flex-col items-center justify-center gap-3 px-4 text-center md:h-[200px]">
+      <PlaceholderQr />
+      <p className="text-muted-foreground text-xs">Tu código QR aparecerá aquí</p>
+    </div>
+  )
+}
+
 export function PreviewPanel({ preview, activeType }: PreviewPanelProps) {
   const label = typeLabels[activeType]
 
@@ -80,29 +140,9 @@ export function PreviewPanel({ preview, activeType }: PreviewPanelProps) {
           </div>
         )
       case 'idle':
-        return (
-          <StateMessage
-            icon={<ImageIcon className="size-5" />}
-            title="Tu código QR aparecerá aquí"
-            description="Elige un tipo de QR, completa los datos y el código se generará automáticamente."
-          />
-        )
       case 'incomplete':
-        return (
-          <StateMessage
-            icon={<AlertCircleIcon className="size-5" />}
-            title="Aún faltan datos"
-            description="Completa el formulario y tu código aparecerá aquí."
-          />
-        )
       case 'invalid':
-        return (
-          <StateMessage
-            icon={<AlertCircleIcon className="size-5" />}
-            title="Revisa los datos"
-            description="Hay algún campo pendiente de corregir."
-          />
-        )
+        return <PlaceholderMessage />
       case 'stale':
         return <Skeleton className="h-[240px] w-[240px] rounded-xl md:h-[200px] md:w-[200px]" />
       case 'error':
