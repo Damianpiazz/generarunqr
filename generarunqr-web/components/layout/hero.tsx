@@ -7,11 +7,10 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-background px-4 py-10 md:px-10 md:py-[88px] xl:px-20"
+      className="bg-background relative overflow-hidden px-4 py-10 md:px-10 md:py-[88px] xl:px-20"
     >
       <HeroQrBackground />
       <div className="relative z-10 mx-auto flex max-w-[800px] flex-col items-center gap-6 text-center md:gap-7">
-        
         <div className="flex flex-col items-center gap-4 md:gap-5">
           <h1 className="text-display-md text-foreground md:text-display-xl tracking-[-0.6px] md:tracking-[-1.12px]">
             Crea tu código QR en segundos
