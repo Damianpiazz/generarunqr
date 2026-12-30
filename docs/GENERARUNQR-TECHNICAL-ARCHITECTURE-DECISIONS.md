@@ -26,7 +26,7 @@
 | 1.0 | 14/12/2026 | Versión inicial. Fija la arquitectura de la Fase 1, selecciona tecnologías con alternativas evaluadas, define el modelo de dominio QR, el contrato para el backend futuro, 13 ADR, la matriz de decisión técnica y 8 fases de implementación sin fechas. |
 | 1.1 | 14/12/2026 | Cierra Q-01/S-08 (tamaño de PDF como ancho total del símbolo, zona de silencio incluida, A4, escala 100 %), Q-06 (vCard 3.0 y mapeo de seguridad WiFi) y Q-07 (`https://` implícito y normalización de URL). Añade las decisiones aprobadas D-01 a D-04 en 18.3, concreta los formatos de payload en 8.8.1–8.8.3, las reglas de exportación PDF en 8.7 y los criterios de finalización de F2/F5. No cambia la arquitectura, el stack ni el alcance. |
 | 2.0 | 23/12/2026 | Convierte el documento en la fuente maestra para **todas las fases** sin eliminar información previa de la Fase 1. Incorpora la arquitectura completa de la **Fase 2 (QR Dinámicos)** en la nueva **sección 20**: separación estricta Estático/Dinámico (sin conversión), backend en **NestJS**, base de datos **PostgreSQL + Prisma**, almacenamiento **Amazon S3**, despliegue unificado en **AWS Amplify**, flujo de redirección `GET /:slug` con caché no bloqueante, captura legal de **IP real y GeoIP**, **ADR-201 a ADR-210** y fases de implementación **D1 a D5**. |
-| 2.1 | 30/12/2026 | Cierra Q-02 a Q-13 (tamaño PDF 60 mm, analítica Plausible sin cookies, consentimiento según jurisdicción, AdSense como opción, matriz 5 lectores × 3 dispositivos, sin WASM en CI, dominio generarunqr.com, Sentry con sendDefaultPii: false, máximo dos slots publicitarios, WEP «no vacía y ≤ 63»). Unifica `metadataBase` en `app/layout.tsx` y `app/page.tsx` usando `config.appUrl`. Documenta decisiones en PRD §6.3/§8.4. |
+| 2.1 | 30/12/2026 | Cierra Q-02 a Q-13 (tamaño PDF 60 mm, analítica Umami sin cookies, consentimiento según jurisdicción, AdSense como opción, matriz 5 lectores × 3 dispositivos, sin WASM en CI, dominio generarunqr.com, Sentry con sendDefaultPii: false, máximo dos slots publicitarios, WEP «no vacía y ≤ 63»). Unifica `metadataBase` en `app/layout.tsx` y `app/page.tsx` usando `config.appUrl`. Documenta decisiones en PRD §6.3/§8.4. |
 
 ### 1.2. Convenciones del documento
 
@@ -338,7 +338,7 @@ QrRenderer.renderSvg()  ───────────►  SVG canónico (str
 
 ### 5.8. Analítica y publicidad
 
-- **Analítica Fase 1:** sin cookies con adaptador propio (`lib/analytics.ts`) y lista cerrada de seis eventos (`qr_type_selected`, `qr_generated`, `qr_customized`, `logo_uploaded`, `download_format_selected`, `qr_downloaded`). Plausible como opción primaria.
+- **Analítica Fase 1:** sin cookies con adaptador propio (`lib/analytics.ts`) y lista cerrada de seis eventos (`qr_type_selected`, `qr_generated`, `qr_customized`, `logo_uploaded`, `download_format_selected`, `qr_downloaded`). Umami como opción primaria.
 - **Publicidad:** Google AdSense en `AdSlot` aislado, altura reservada (`min-height`), etiqueta «Publicidad», carga diferida, *error boundary* propio, controlado por `NEXT_PUBLIC_ADS_ENABLED`.
 
 ### 5.9. Pruebas
@@ -536,7 +536,7 @@ generarunqr-web/
 
 ## 15. Matriz de decisión tecnológica (Fase 1)
 
-*(Se mantiene íntegra la matriz de la v1.1: Next.js 16.5.1 SSG, `qr-code-styling@1.9.2`, `jspdf@4.2.1` + `svg2pdf.js@2.9.0`, `zod@4.6.7`, RHF, `useReducer`, Tailwind 4 + shadcn/Base UI, firma + canvas local, Plausible, AdSense, Vitest 4, Playwright en CI/humano, Vercel en F1 → AWS Amplify en F2, `@sentry/browser`, REST + OpenAPI 3.1).*
+*(Se mantiene íntegra la matriz de la v1.1: Next.js 16.5.1 SSG, `qr-code-styling@1.9.2`, `jspdf@4.2.1` + `svg2pdf.js@2.9.0`, `zod@4.6.7`, RHF, `useReducer`, Tailwind 4 + shadcn/Base UI, firma + canvas local, Umami, AdSense, Vitest 4, Playwright en CI/humano, Vercel en F1 → AWS Amplify en F2, `@sentry/browser`, REST + OpenAPI 3.1).*
 
 ---
 
@@ -565,7 +565,7 @@ generarunqr-web/
 ## 18. Preguntas abiertas, supuestos y decisiones aprobadas
 
 - **Cerradas el 14/12/2026:** `D-01` (PDF 40/60/100 mm con zona de silencio, centrado en A4, 100 %), `D-02` (vCard 3.0), `D-03` (WiFi WPA/WEP/nopass), `D-04` (`https://` implícito).
-- **Cerradas en esta revisión:** `Q-02` (tamaño PDF predeterminado: **60 mm**, coincide con `defaultPdfSize`), `Q-03` (analítica: **Plausible**, sin cookies, seis eventos), `Q-04` (consentimiento: **sin cookies**, según jurisdicción), `Q-05` (publicidad: **Google AdSense** como opción, máximo dos slots), `Q-08` (matriz dispositivos: **5 lectores × 3 dispositivos**), `Q-09` (WASM en CI: **no se usa**), `Q-10` (dominio definitivo: **generarunqr.com**), `Q-11` (Sentry: **@sentry/browser**, `sendDefaultPii: false`), `Q-12` (slots publicitarios: **máximo dos, altura reservada, fuera del generador**), `Q-13` (WEP: **basta con «no vacía y ≤ 63»**). Todas documentadas en PRD §8.4.
+- **Cerradas en esta revisión:** `Q-02` (tamaño PDF predeterminado: **60 mm**, coincide con `defaultPdfSize`), `Q-03` (analítica: **Umami**, sin cookies, seis eventos), `Q-04` (consentimiento: **sin cookies**, según jurisdicción), `Q-05` (publicidad: **Google AdSense** como opción, máximo dos slots), `Q-08` (matriz dispositivos: **5 lectores × 3 dispositivos**), `Q-09` (WASM en CI: **no se usa**), `Q-10` (dominio definitivo: **generarunqr.com**), `Q-11` (Sentry: **@sentry/browser**, `sendDefaultPii: false`), `Q-12` (slots publicitarios: **máximo dos, altura reservada, fuera del generador**), `Q-13` (WEP: **basta con «no vacía y ≤ 63»**). Todas documentadas en PRD §8.4.
 - **Supuestos abiertos:** `S-01` a `S-07` (ver tabla 3.4).
 
 ---
