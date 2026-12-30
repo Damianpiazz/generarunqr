@@ -5,6 +5,15 @@
 import { describe, it, expect } from 'vitest'
 import { buildEmailPayload } from './email'
 
+function thrownCode(fn: () => void): string {
+  try {
+    fn()
+    throw new Error('no exception thrown')
+  } catch (e) {
+    return (e as { code?: string }).code ?? ''
+  }
+}
+
 describe('Email Payload', () => {
   describe('buildEmailPayload', () => {
     it('should generate mailto with recipient only', () => {
@@ -59,49 +68,57 @@ describe('Email Payload', () => {
       expect(result.payload).toContain('body=Cuerpo%20con%20%26%20y%20%3D')
     })
 
-    it('should throw for invalid email format', () => {
-      expect(() =>
-        buildEmailPayload({
-          type: 'email',
-          to: 'correo-invalido',
-          subject: '',
-          body: '',
-        }),
-      ).toThrow('Introduce un email válido')
+    it('should throw FIELD_INVALID_FORMAT for invalid email format', () => {
+      expect(
+        thrownCode(() =>
+          buildEmailPayload({
+            type: 'email',
+            to: 'correo-invalido',
+            subject: '',
+            body: '',
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for email exceeding 254 characters', () => {
+    it('should throw FIELD_TOO_LONG for email exceeding 254 characters', () => {
       const longEmail = 'a'.repeat(250) + '@ejemplo.com'
-      expect(() =>
-        buildEmailPayload({
-          type: 'email',
-          to: longEmail,
-          subject: '',
-          body: '',
-        }),
-      ).toThrow('El email no puede exceder 254 caracteres')
+      expect(
+        thrownCode(() =>
+          buildEmailPayload({
+            type: 'email',
+            to: longEmail,
+            subject: '',
+            body: '',
+          }),
+        ),
+      ).toBe('FIELD_TOO_LONG')
     })
 
-    it('should throw for subject exceeding 100 characters', () => {
-      expect(() =>
-        buildEmailPayload({
-          type: 'email',
-          to: 'test@ejemplo.com',
-          subject: 'a'.repeat(101),
-          body: '',
-        }),
-      ).toThrow('El asunto no puede exceder 100 caracteres')
+    it('should throw FIELD_TOO_LONG for subject exceeding 100 characters', () => {
+      expect(
+        thrownCode(() =>
+          buildEmailPayload({
+            type: 'email',
+            to: 'test@ejemplo.com',
+            subject: 'a'.repeat(101),
+            body: '',
+          }),
+        ),
+      ).toBe('FIELD_TOO_LONG')
     })
 
-    it('should throw for body exceeding 500 characters', () => {
-      expect(() =>
-        buildEmailPayload({
-          type: 'email',
-          to: 'test@ejemplo.com',
-          subject: '',
-          body: 'a'.repeat(501),
-        }),
-      ).toThrow('El cuerpo no puede exceder 500 caracteres')
+    it('should throw FIELD_TOO_LONG for body exceeding 500 characters', () => {
+      expect(
+        thrownCode(() =>
+          buildEmailPayload({
+            type: 'email',
+            to: 'test@ejemplo.com',
+            subject: '',
+            body: 'a'.repeat(501),
+          }),
+        ),
+      ).toBe('FIELD_TOO_LONG')
     })
 
     it('should omit empty subject and body parameters', () => {

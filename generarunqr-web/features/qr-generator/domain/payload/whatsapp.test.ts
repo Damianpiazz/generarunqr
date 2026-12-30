@@ -5,6 +5,15 @@
 import { describe, it, expect } from 'vitest'
 import { buildWhatsappPayload } from './whatsapp'
 
+function thrownCode(fn: () => void): string {
+  try {
+    fn()
+    throw new Error('no exception thrown')
+  } catch (e) {
+    return (e as { code?: string }).code ?? ''
+  }
+}
+
 describe('WhatsApp Payload', () => {
   describe('buildWhatsappPayload', () => {
     it('should generate payload with phone only', () => {
@@ -46,34 +55,40 @@ describe('WhatsApp Payload', () => {
       expect(result.payload).toContain('text=Hola%21%20%C2%BFQu%C3%A9%20tal%3F')
     })
 
-    it('should throw for phone with less than 7 digits', () => {
-      expect(() =>
-        buildWhatsappPayload({
-          type: 'whatsapp',
-          phone: '123456',
-          message: '',
-        }),
-      ).toThrow('El número debe tener entre 7 y 15 dígitos')
+    it('should throw FIELD_INVALID_FORMAT for phone with less than 7 digits', () => {
+      expect(
+        thrownCode(() =>
+          buildWhatsappPayload({
+            type: 'whatsapp',
+            phone: '123456',
+            message: '',
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for phone with more than 15 digits', () => {
-      expect(() =>
-        buildWhatsappPayload({
-          type: 'whatsapp',
-          phone: '1234567890123456',
-          message: '',
-        }),
-      ).toThrow('El número debe tener entre 7 y 15 dígitos')
+    it('should throw FIELD_INVALID_FORMAT for phone with more than 15 digits', () => {
+      expect(
+        thrownCode(() =>
+          buildWhatsappPayload({
+            type: 'whatsapp',
+            phone: '1234567890123456',
+            message: '',
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for message exceeding 500 characters', () => {
-      expect(() =>
-        buildWhatsappPayload({
-          type: 'whatsapp',
-          phone: '34600123456',
-          message: 'a'.repeat(501),
-        }),
-      ).toThrow('El mensaje no puede exceder 500 caracteres')
+    it('should throw FIELD_TOO_LONG for message exceeding 500 characters', () => {
+      expect(
+        thrownCode(() =>
+          buildWhatsappPayload({
+            type: 'whatsapp',
+            phone: '34600123456',
+            message: 'a'.repeat(501),
+          }),
+        ),
+      ).toBe('FIELD_TOO_LONG')
     })
 
     it('should handle empty message', () => {

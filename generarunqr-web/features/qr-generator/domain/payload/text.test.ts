@@ -5,6 +5,15 @@
 import { describe, it, expect } from 'vitest'
 import { buildTextPayload } from './text'
 
+function thrownCode(fn: () => void): string {
+  try {
+    fn()
+    throw new Error('no exception thrown')
+  } catch (e) {
+    return (e as { code?: string }).code ?? ''
+  }
+}
+
 describe('Text Payload', () => {
   describe('buildTextPayload', () => {
     it('should generate payload with plain text', () => {
@@ -40,31 +49,37 @@ describe('Text Payload', () => {
       expect(result.payload).toBe('Hola 🙂🌍🎉')
     })
 
-    it('should throw for empty text', () => {
-      expect(() =>
-        buildTextPayload({
-          type: 'text',
-          text: '',
-        }),
-      ).toThrow('El texto no puede estar vacío')
+    it('should throw FIELD_REQUIRED for empty text', () => {
+      expect(
+        thrownCode(() =>
+          buildTextPayload({
+            type: 'text',
+            text: '',
+          }),
+        ),
+      ).toBe('FIELD_REQUIRED')
     })
 
-    it('should throw for whitespace-only text', () => {
-      expect(() =>
-        buildTextPayload({
-          type: 'text',
-          text: '   \n\t  ',
-        }),
-      ).toThrow('El texto no puede estar vacío')
+    it('should throw FIELD_REQUIRED for whitespace-only text', () => {
+      expect(
+        thrownCode(() =>
+          buildTextPayload({
+            type: 'text',
+            text: '   \n\t  ',
+          }),
+        ),
+      ).toBe('FIELD_REQUIRED')
     })
 
-    it('should throw for text exceeding 1000 characters', () => {
-      expect(() =>
-        buildTextPayload({
-          type: 'text',
-          text: 'a'.repeat(1001),
-        }),
-      ).toThrow('El texto no puede exceder 1000 caracteres')
+    it('should throw FIELD_TOO_LONG for text exceeding 1000 characters', () => {
+      expect(
+        thrownCode(() =>
+          buildTextPayload({
+            type: 'text',
+            text: 'a'.repeat(1001),
+          }),
+        ),
+      ).toBe('FIELD_TOO_LONG')
     })
 
     it('should accept text at exactly 1000 characters', () => {

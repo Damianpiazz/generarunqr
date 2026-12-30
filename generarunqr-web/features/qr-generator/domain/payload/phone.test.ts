@@ -5,6 +5,15 @@
 import { describe, it, expect } from 'vitest'
 import { buildPhonePayload } from './phone'
 
+function thrownCode(fn: () => void): string {
+  try {
+    fn()
+    throw new Error('no exception thrown')
+  } catch (e) {
+    return (e as { code?: string }).code ?? ''
+  }
+}
+
 describe('Phone Payload', () => {
   describe('buildPhonePayload', () => {
     it('should generate tel: with + for international numbers', () => {
@@ -32,31 +41,37 @@ describe('Phone Payload', () => {
       expect(result.payload).toBe('tel:+34600123456')
     })
 
-    it('should throw for phone with less than 7 digits', () => {
-      expect(() =>
-        buildPhonePayload({
-          type: 'phone',
-          phone: '123456',
-        }),
-      ).toThrow('El número debe tener entre 7 y 15 dígitos')
+    it('should throw FIELD_INVALID_FORMAT for phone with less than 7 digits', () => {
+      expect(
+        thrownCode(() =>
+          buildPhonePayload({
+            type: 'phone',
+            phone: '123456',
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for phone with more than 15 digits', () => {
-      expect(() =>
-        buildPhonePayload({
-          type: 'phone',
-          phone: '1234567890123456',
-        }),
-      ).toThrow('El número debe tener entre 7 y 15 dígitos')
+    it('should throw FIELD_INVALID_FORMAT for phone with more than 15 digits', () => {
+      expect(
+        thrownCode(() =>
+          buildPhonePayload({
+            type: 'phone',
+            phone: '1234567890123456',
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for phone with letters', () => {
-      expect(() =>
-        buildPhonePayload({
-          type: 'phone',
-          phone: 'abc123',
-        }),
-      ).toThrow('El número debe tener entre 7 y 15 dígitos')
+    it('should throw FIELD_INVALID_FORMAT for phone with letters', () => {
+      expect(
+        thrownCode(() =>
+          buildPhonePayload({
+            type: 'phone',
+            phone: 'abc123',
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
   })
 })

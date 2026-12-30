@@ -6,6 +6,7 @@
  */
 
 import type { QrContent, PhoneInput } from '../types'
+import { domainError } from '@/lib/errors'
 
 function normalizePhone(phone: string): string {
   // Eliminar espacios, guiones, paréntesis y prefijo +
@@ -19,7 +20,7 @@ export function buildPhonePayload(input: PhoneInput): QrContent {
 
   // Validar: 7-15 dígitos
   if (!/^\d{7,15}$/.test(normalizedPhone)) {
-    throw new Error('El número debe tener entre 7 y 15 dígitos')
+    throw domainError('FIELD_INVALID_FORMAT', 'El número debe tener entre 7 y 15 dígitos')
   }
 
   // Si empieza con un código de país conocido (empieza con dígito no cero típico), usar +

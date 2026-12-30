@@ -5,6 +5,15 @@
 import { describe, it, expect } from 'vitest'
 import { buildUrlPayload, normalizeUrl, isValidUrl } from './url'
 
+function thrownCode(fn: () => void): string {
+  try {
+    fn()
+    throw new Error('no exception thrown')
+  } catch (e) {
+    return (e as { code?: string }).code ?? ''
+  }
+}
+
 describe('URL Payload', () => {
   describe('normalizeUrl', () => {
     it('should preserve http:// URLs', () => {
@@ -24,54 +33,54 @@ describe('URL Payload', () => {
       expect(normalizeUrl('  https://ejemplo.com  ')).toBe('https://ejemplo.com')
     })
 
-    it('should reject javascript: scheme', () => {
-      expect(() => normalizeUrl('javascript:alert(1)')).toThrow('Esquema no admitido: javascript')
+    it('should reject javascript: scheme with FIELD_INVALID_FORMAT code', () => {
+      expect(thrownCode(() => normalizeUrl('javascript:alert(1)'))).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should reject data: scheme', () => {
-      expect(() => normalizeUrl('data:text/html,<script>')).toThrow('Esquema no admitido: data')
+    it('should reject data: scheme with FIELD_INVALID_FORMAT code', () => {
+      expect(thrownCode(() => normalizeUrl('data:text/html,<script>'))).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should reject file: scheme', () => {
-      expect(() => normalizeUrl('file:///etc/passwd')).toThrow('Esquema no admitido: file')
+    it('should reject file: scheme with FIELD_INVALID_FORMAT code', () => {
+      expect(thrownCode(() => normalizeUrl('file:///etc/passwd'))).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should reject ftp: scheme', () => {
-      expect(() => normalizeUrl('ftp://ftp.ejemplo.com')).toThrow('Esquema no admitido: ftp')
+    it('should reject ftp: scheme with FIELD_INVALID_FORMAT code', () => {
+      expect(thrownCode(() => normalizeUrl('ftp://ftp.ejemplo.com'))).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should reject mailto: scheme', () => {
-      expect(() => normalizeUrl('mailto:test@ejemplo.com')).toThrow('Esquema no admitido: mailto')
+    it('should reject mailto: scheme with FIELD_INVALID_FORMAT code', () => {
+      expect(thrownCode(() => normalizeUrl('mailto:test@ejemplo.com'))).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should reject tel: scheme', () => {
-      expect(() => normalizeUrl('tel:+34600123456')).toThrow('Esquema no admitido: tel')
+    it('should reject tel: scheme with FIELD_INVALID_FORMAT code', () => {
+      expect(thrownCode(() => normalizeUrl('tel:+34600123456'))).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should reject URLs exceeding 2048 characters', () => {
+    it('should reject URLs exceeding 2048 characters with FIELD_TOO_LONG code', () => {
       // URL sin esquema para que se le anteponga https://
       const longUrl = 'ejemplo.com/' + 'a'.repeat(2040)
-      expect(() => normalizeUrl(longUrl)).toThrow('La URL excede el máximo de 2048 caracteres')
+      expect(thrownCode(() => normalizeUrl(longUrl))).toBe('FIELD_TOO_LONG')
     })
 
-    it('should reject explicit http(s):// URLs exceeding 2048 characters', () => {
+    it('should reject explicit http(s):// URLs exceeding 2048 characters with FIELD_TOO_LONG code', () => {
       const longUrl = 'https://ejemplo.com/' + 'a'.repeat(2040)
-      expect(() => normalizeUrl(longUrl)).toThrow('La URL excede el máximo de 2048 caracteres')
+      expect(thrownCode(() => normalizeUrl(longUrl))).toBe('FIELD_TOO_LONG')
     })
 
-    it('should reject malformed explicit http:// URLs', () => {
-      expect(() => normalizeUrl('http://')).toThrow('URL inválida')
-      expect(() => normalizeUrl('http:// ')).toThrow('URL inválida')
+    it('should reject malformed explicit http:// URLs with FIELD_INVALID_FORMAT code', () => {
+      expect(thrownCode(() => normalizeUrl('http://'))).toBe('FIELD_INVALID_FORMAT')
+      expect(thrownCode(() => normalizeUrl('http:// '))).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should reject explicit non-web schemes with ://', () => {
-      expect(() => normalizeUrl('javascript://alert(1)')).toThrow('Esquema no admitido: javascript')
-      expect(() => normalizeUrl('data://text/html')).toThrow('Esquema no admitido: data')
-      expect(() => normalizeUrl('ftp://ftp.ejemplo.com')).toThrow('Esquema no admitido: ftp')
+    it('should reject explicit non-web schemes with :// with FIELD_INVALID_FORMAT code', () => {
+      expect(thrownCode(() => normalizeUrl('javascript://alert(1)'))).toBe('FIELD_INVALID_FORMAT')
+      expect(thrownCode(() => normalizeUrl('data://text/html'))).toBe('FIELD_INVALID_FORMAT')
+      expect(thrownCode(() => normalizeUrl('ftp://ftp.ejemplo.com'))).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should reject invalid URL format', () => {
-      expect(() => normalizeUrl('no-es-una-url-valida')).toThrow('URL inválida')
+    it('should reject invalid URL format with FIELD_INVALID_FORMAT code', () => {
+      expect(thrownCode(() => normalizeUrl('no-es-una-url-valida'))).toBe('FIELD_INVALID_FORMAT')
     })
 
     it('should preserve query parameters and fragments', () => {
