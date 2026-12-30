@@ -24,16 +24,36 @@ export const urlInputSchema = z.object({
 // Esquema WiFi
 export const wifiSecuritySchema = z.enum(['WPA', 'WEP', 'OPEN'])
 
-export const wifiInputSchema = z.object({
-  type: z.literal('wifi'),
-  ssid: z
-    .string()
-    .min(1, 'El nombre de la red es obligatorio')
-    .max(32, 'El SSID no puede exceder 32 bytes'),
-  security: wifiSecuritySchema,
-  password: z.string().max(63, 'La contraseña no puede exceder 63 caracteres'),
-  hidden: z.boolean().default(false),
-})
+export const wifiInputSchema = z
+  .object({
+    type: z.literal('wifi'),
+    ssid: z
+      .string()
+      .min(1, 'El nombre de la red es obligatorio')
+      .refine((s) => new TextEncoder().encode(s).length <= 32, 'El SSID no puede exceder 32 bytes'),
+    security: wifiSecuritySchema,
+    password: z
+      .string()
+      .max(63, 'La contraseña no puede exceder 63 caracteres')
+      .optional()
+      .default(''),
+    hidden: z.boolean().default(false),
+  })
+  .refine(
+    (data) => {
+      if (
+        data.security === 'WPA' &&
+        (!data.password || data.password.length < 8 || data.password.length > 63)
+      ) {
+        return false
+      }
+      if (data.security === 'WEP' && (!data.password || data.password.length > 63)) {
+        return false
+      }
+      return true
+    },
+    { message: 'Contraseña inválida para el tipo de seguridad', path: ['password'] },
+  )
 
 // Esquema WhatsApp
 export const whatsappInputSchema = z.object({
