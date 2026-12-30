@@ -198,3 +198,351 @@
     @apply font-sans;
   }
 }
+
+/* ==========================================================================
+   Hero QR ecosystem — decorative background layers
+   ========================================================================== */
+
+.hero-qr-root {
+  --hero-qr-px: 0;
+  --hero-qr-py: 0;
+}
+
+/* Atmosphere: radial glow + fading dot substrate */
+.hero-qr-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      38% 64% at 10% 46%,
+      color-mix(in oklab, var(--foreground) 7%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      38% 64% at 90% 54%,
+      color-mix(in oklab, var(--foreground) 6%, transparent),
+      transparent 72%
+    );
+}
+
+.hero-qr-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--foreground) 18%, transparent) 1px,
+    transparent 1.3px
+  );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 74% 88% at 50% 50%, transparent 26%, black 84%);
+  opacity: 0.45;
+}
+
+.hero-qr-particles {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pointer-driven depth layers */
+.hero-qr-layer {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+    calc(var(--hero-qr-px) * var(--hero-qr-depth, 0px)),
+    calc(var(--hero-qr-py) * var(--hero-qr-depth, 0px) * 0.65),
+    0
+  );
+  will-change: transform;
+}
+
+.hero-qr-layer--traces {
+  --hero-qr-depth: 8px;
+}
+
+.hero-qr-layer--tiles {
+  --hero-qr-depth: 13px;
+}
+
+.hero-qr-layer--chips {
+  --hero-qr-depth: 24px;
+}
+
+/* Data traces */
+.hero-qr-traces {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  color: var(--muted-foreground);
+}
+
+.hero-qr-trace-base,
+.hero-qr-trace-flow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-qr-trace-base {
+  stroke-opacity: 0.24;
+}
+
+.hero-qr-trace-flow {
+  stroke-dasharray: 8 92;
+  stroke-dashoffset: 0;
+  stroke-opacity: 0;
+}
+
+.hero-qr-trace-packet {
+  fill: currentColor;
+  opacity: 0;
+}
+
+.hero-qr-trace-node-frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.3;
+}
+
+.hero-qr-trace-node-core {
+  fill: currentColor;
+  opacity: 0.38;
+}
+
+/* Large morphing QR matrices */
+.hero-qr-tile {
+  position: absolute;
+  top: 50%;
+  width: clamp(9rem, 44vw, 13rem);
+  aspect-ratio: 1;
+  opacity: 0.68;
+  transform: translate3d(0, -50%, 0) rotate(var(--hero-qr-tile-rotate, 0deg));
+  mask-image:
+    linear-gradient(to right, #000 0%, rgb(0 0 0 / 74%) 42%, transparent 88%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero-qr-tile--left {
+  left: -3.25rem;
+  --hero-qr-tile-rotate: -6deg;
+}
+
+.hero-qr-tile--right {
+  right: -3.25rem;
+  top: 53%;
+  width: clamp(8.5rem, 41vw, 12rem);
+  --hero-qr-tile-rotate: 5deg;
+  mask-image:
+    linear-gradient(to left, #000 0%, rgb(0 0 0 / 74%) 42%, transparent 88%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.hero-qr-tile__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating QR fragments */
+.hero-qr-chip {
+  position: absolute;
+  display: none;
+}
+
+.hero-qr-chip--left {
+  --hero-qr-chip-ry: -16deg;
+  --hero-qr-chip-rz: -7deg;
+  --hero-qr-chip-sway: 1.6deg;
+  --hero-qr-chip-duration: 9.5s;
+  --hero-qr-chip-delay: -2s;
+}
+
+.hero-qr-chip--right {
+  --hero-qr-chip-ry: 14deg;
+  --hero-qr-chip-rz: 8deg;
+  --hero-qr-chip-sway: -1.4deg;
+  --hero-qr-chip-duration: 11.5s;
+  --hero-qr-chip-delay: -6s;
+}
+
+.hero-qr-chip__float {
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-qr-chip__tilt {
+  padding: 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  border-radius: var(--radius-xl, 12px);
+  background: color-mix(in oklab, var(--background) 72%, transparent);
+  box-shadow: var(
+    --shadow-elevation-2,
+    0 4px 12px -2px rgb(0 0 0 / 0.08),
+    0 2px 4px -2px rgb(0 0 0 / 0.04)
+  );
+  transform: perspective(720px) rotateX(12deg) rotateY(var(--hero-qr-chip-ry, 0deg))
+    rotateZ(var(--hero-qr-chip-rz, 0deg));
+  transform-style: preserve-3d;
+}
+
+.hero-qr-chip__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md, 6px);
+}
+
+.hero-qr-chip__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--muted-foreground);
+}
+
+.hero-qr-chip__finder {
+  fill: currentColor;
+  opacity: 0.6;
+}
+
+.hero-qr-chip__data {
+  fill: currentColor;
+  opacity: 0.32;
+}
+
+.hero-qr-chip__scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 28%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--foreground) 28%, transparent),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Center scrim protects headline legibility */
+.hero-qr-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 40% 86% at 50% 50%,
+    var(--background) 0%,
+    var(--background) 32%,
+    transparent 88%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-qr-tile--left {
+    left: -3.5rem;
+    width: clamp(13rem, 34vw, 18rem);
+    opacity: 0.82;
+  }
+
+  .hero-qr-tile--right {
+    right: -3.5rem;
+    width: clamp(12rem, 32vw, 17rem);
+    opacity: 0.82;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-qr-traces {
+    display: block;
+  }
+
+  .hero-qr-tile--left {
+    left: -4.5vw;
+    width: clamp(16rem, 28vw, 28rem);
+    opacity: 1;
+  }
+
+  .hero-qr-tile--right {
+    right: -4.5vw;
+    width: clamp(15rem, 26vw, 26rem);
+    opacity: 0.95;
+  }
+
+  .hero-qr-chip {
+    display: block;
+  }
+
+  .hero-qr-chip--left {
+    top: 15%;
+    left: 12.5%;
+    width: 5.5rem;
+  }
+
+  .hero-qr-chip--right {
+    right: 14.5%;
+    bottom: 17%;
+    width: 6.25rem;
+  }
+}
+
+@keyframes hero-qr-trace-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes hero-qr-chip-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(var(--hero-qr-chip-sway, 1.4deg));
+  }
+}
+
+@keyframes hero-qr-chip-scan {
+  from {
+    transform: translateY(-120%);
+  }
+  to {
+    transform: translateY(480%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-qr-trace-flow {
+    stroke-opacity: 0.82;
+    animation-name: hero-qr-trace-flow;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .hero-qr-trace-packet {
+    opacity: 0.75;
+  }
+
+  .hero-qr-chip__float {
+    animation: hero-qr-chip-float var(--hero-qr-chip-duration, 9s) ease-in-out infinite;
+    animation-delay: var(--hero-qr-chip-delay, 0s);
+  }
+
+  .hero-qr-chip__scan {
+    opacity: 1;
+    animation: hero-qr-chip-scan 5.8s linear infinite;
+  }
+
+  .hero-qr-chip--right .hero-qr-chip__scan {
+    animation-duration: 7.1s;
+    animation-delay: -2.4s;
+  }
+}

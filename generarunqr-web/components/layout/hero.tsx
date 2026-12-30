@@ -1,19 +1,16 @@
-import { buttonVariants } from '@/components/ui/button'
+import { HeroQrBackground } from '@/components/layout/hero-qr-background'
+import { buttonVariants } from '@/components/ui/button-variants'
 import { cn } from '@/lib/utils'
 import { ArrowRightIcon, PlayIcon } from 'lucide-react'
 
 export function Hero() {
   return (
-    <section id="hero" className="bg-background px-4 py-10 md:px-10 md:py-[88px] xl:px-20">
-      <div className="mx-auto flex max-w-[800px] flex-col items-center gap-6 text-center md:gap-7">
-        <div className="bg-secondary flex h-6 items-center gap-1.5 rounded-full px-2.5">
-          <span aria-hidden="true">😮</span>
-          <span className="text-primary text-[10px] font-semibold tracking-[0.6px] uppercase md:text-[11px] md:tracking-[0.66px]">
-            <span className="md:hidden">Generador gratis</span>
-            <span className="hidden md:inline">Generador de códigos QR gratis</span>
-          </span>
-        </div>
-
+    <section
+      id="hero"
+      className="bg-background relative overflow-hidden px-4 py-10 md:px-10 md:py-[88px] xl:px-20"
+    >
+      <HeroQrBackground />
+      <div className="relative z-10 mx-auto flex max-w-[800px] flex-col items-center gap-6 text-center md:gap-7">
         <div className="flex flex-col items-center gap-4 md:gap-5">
           <h1 className="text-display-md text-foreground md:text-display-xl tracking-[-0.6px] md:tracking-[-1.12px]">
             Crea tu código QR en segundos

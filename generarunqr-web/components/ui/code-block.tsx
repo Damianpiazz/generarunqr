@@ -136,6 +136,19 @@ function CodeBlockCopyButton({
   )
 }
 
+function getNumberedLineEntries(content: string) {
+  const occurrenceByLine = new Map<string, number>()
+
+  return content
+    .replace(/\n$/, "")
+    .split("\n")
+    .map((line) => {
+      const occurrence = occurrenceByLine.get(line) ?? 0
+      occurrenceByLine.set(line, occurrence + 1)
+      return { key: `${occurrence}:${line}`, line }
+    })
+}
+
 function CodeBlockContent({
   className,
   children,
@@ -168,12 +181,9 @@ function CodeBlockContent({
         className="grid min-h-lh min-w-max content-start in-data-numbered:grid-cols-[auto_1fr] in-data-wrap:min-w-0"
       >
         {lineNumbers && typeof children === "string"
-          ? children
-              .replace(/\n$/, "")
-              .split("\n")
-              .map((line, index) => (
-                <CodeBlockLine key={index}>{line}</CodeBlockLine>
-              ))
+          ? getNumberedLineEntries(children).map(({ key, line }) => (
+              <CodeBlockLine key={key}>{line}</CodeBlockLine>
+            ))
           : children}
       </code>
     </pre>

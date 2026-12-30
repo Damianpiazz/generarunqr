@@ -184,6 +184,9 @@ export const qrCodeStylingRenderer: QrRenderer = {
     if (result instanceof Blob) return result
     if (typeof result === 'string') {
       const response = await fetch(result)
+      if (!response.ok) {
+        throw new Error(`Error al descargar PNG (${response.status})`)
+      }
       return response.blob()
     }
     throw new Error('Formato de respuesta inesperado del renderizador PNG')

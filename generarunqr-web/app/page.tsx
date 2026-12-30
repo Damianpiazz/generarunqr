@@ -5,6 +5,7 @@
 
 import { Header } from '@/components/layout/header'
 import { Hero } from '@/components/layout/hero'
+import { QrComparison } from '@/components/layout/qr-comparison'
 import { QrGenerator } from '@/features/qr-generator'
 import { config } from '@/lib/config'
 import {
@@ -446,12 +447,12 @@ function JsonLd() {
     screenshot: `${config.appUrl}/og-image.png`,
   }
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-    />
-  )
+  const jsonLd = JSON.stringify(structuredData)
+    .replace(/&/g, '\\u0026')
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 }
 
 export default function Home() {
@@ -478,6 +479,8 @@ export default function Home() {
         <HowItWorks />
 
         <Benefits />
+
+        <QrComparison />
 
         <FAQ />
       </main>

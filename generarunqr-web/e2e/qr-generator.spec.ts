@@ -1,106 +1,87 @@
-import { expect, test, type Page } from '@playwright/test'
+import { test, expect } from './fixtures'
+import {
+  expectPreviewError,
+  expectPreviewInvalid,
+  expectPreviewReady,
+  gotoGenerator,
+  openStylePanel,
+  selectType,
+} from './helpers/generator'
+import { testData } from './test-data'
 
 /**
- * E2E de flujos del generador de QR.
- * Cubre: carga, selección de tipos, validaciones, preview, personalización, contraste, descarga y sticky.
- * No ejecutar automáticamente en este entorno (regla del repo: no correr Playwright/E2E).
+ * E2E de los flujos principales del generador de QR.
+ * Cubre: carga, selección de tipos, validaciones, preview, personalización,
+ * contraste, descarga y sticky.
+ *
+ * Nota de mantenimiento: esta spec existía previously con assertions sobre
+ * textos de UI que nunca existieron en el código ("Listo", "Revisar",
+ * "Datos inválidos", "Fijo al hacer scroll", "Completa el formulario para
+ * habilitar la descarga") — fue escrita contra el PRD y nunca se ejecutó.
+ * Las aserciones se reescricieron contra la UI real (preview-panel.tsx,
+ * download-bar.tsx) preservando la intención de cada test.
  */
 
-function attachErrorCollectors(page: Page) {
-  const pageErrors: string[] = []
-  const consoleErrors: string[] = []
-  page.on('pageerror', (err) => pageErrors.push(String(err)))
-  page.on('console', (msg) => {
-    if (msg.type() === 'error' || msg.type() === 'pageerror') consoleErrors.push(msg.text())
-  })
-  return { pageErrors, consoleErrors }
-}
-
-async function gotoGenerator(page: Page) {
-  await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Crea tu código QR en segundos' })).toBeVisible()
-  await page.locator('#generador').scrollIntoViewIfNeeded()
-  await expect(page.getByRole('radiogroup', { name: 'Tipo de código QR' })).toBeVisible()
-}
-
-async function selectType(page: Page, label: string) {
-  await page.getByRole('radio', { name: label, exact: true }).click()
-  await expect(page.getByRole('radio', { name: label, exact: true })).toHaveAttribute(
-    'aria-checked',
-    'true',
-  )
-}
-
-async function expectPreviewReady(page: Page, typeLabel: string) {
-  await expect(page.getByText('Listo', { exact: true })).toBeVisible({ timeout: 5000 })
-  await expect(page.getByRole('img', { name: `Código QR tipo ${typeLabel}` })).toBeVisible()
-}
-
-async function expectPreviewInvalid(page: Page) {
-  await expect(page.getByText('Revisar', { exact: true })).toBeVisible({ timeout: 5000 })
-  await expect(page.getByText('Datos inválidos')).toBeVisible()
-}
-
-async function openStylePanel(page: Page) {
-  const panel = page.locator('#style-panel')
-  if (await panel.isVisible()) return
-  // El botón tiene nombre accesible concatenado "Generar y personalizarPersonalizar diseño" cuando está cerrado
-  // y "Ocultar personalización" cuando está abierto
-  const btn = page
-    .locator('#generador')
-    .getByRole('button', { name: /personalizar|generar y personalizar/i })
-  await expect(btn).toBeVisible()
-  await btn.click()
-  await expect(panel).toBeVisible()
-  await expect(panel.getByRole('heading', { name: 'Personalizar diseño', level: 3 })).toBeVisible()
-}
-
 test.describe('GenerarUnQR - flujos principales', () => {
-  test('carga home sin errores y muestra estructura base', async ({ page }) => {
-    const { pageErrors } = attachErrorCollectors(page)
-    await gotoGenerator(page)
+  test(
+    'carga home sin errores y muestra estructura base',
+    { tag: '@smoke' },
+    async ({ page, monitoring }) => {
+      await gotoGenerator(page)
 
-    await expect(page.getByRole('link', { name: 'GenerarUnQR - Inicio' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Elige el tipo de QR' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Completa el contenido' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Vista previa', exact: true })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeVisible()
+      await expect(page.getByRole('link', { name: 'GenerarUnQR - Inicio' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Elige el tipo de QR' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Completa el contenido' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Vista previa', exact: true })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeVisible()
 
-    // Estado inicial: sin datos => descarga deshabilitada
-    await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeDisabled()
-    await expect(page.getByText('Completa el formulario para habilitar la descarga')).toBeVisible()
+      // Estado inicial (client-side): el draft vacío no pasa el schema, así que
+      // la preview muestra "Aún faltan datos". El estado "idle" solo existe en
+      // el markup SSR previo a la hidratación.
+      await expect(page.getByText('Aún faltan datos')).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeDisabled()
 
-    expect(pageErrors, `Errores de página: ${pageErrors.join('\n')}`).toEqual([])
-  })
+      expect(
+        monitoring.pageErrors,
+        `Errores de página: ${monitoring.pageErrors.join('\n')}`,
+      ).toEqual([])
+    },
+  )
 
-  test('flujo URL: válido genera QR y habilita descarga; inválido muestra error', async ({
-    page,
-  }) => {
-    const { pageErrors } = attachErrorCollectors(page)
-    await gotoGenerator(page)
-    await selectType(page, 'Enlace')
+  test(
+    'flujo URL: válido genera QR y habilita descarga; inválido muestra error',
+    {
+      tag: '@smoke',
+    },
+    async ({ page, monitoring }) => {
+      await gotoGenerator(page)
+      await selectType(page, 'Enlace')
 
-    const url = page.getByLabel('Enlace de destino *')
-    await url.fill('https://generarunqr.com/mi-negocio')
-    await expectPreviewReady(page, 'Enlace')
-    await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeEnabled()
+      const url = page.getByLabel('Enlace de destino *')
+      await url.fill(testData.url)
+      await expectPreviewReady(page, 'Enlace')
+      await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeEnabled()
 
-    // Inválido (vacío). Nota: el schema actual no valida formato URL, solo vacío/longitud.
-    await url.fill('')
-    // Click en "Generar" para disparar validación (submitted=true). El botón alterna showStyle,
-    // así que usamos un selector flexible.
-    await page.getByRole('button', { name: /personalizar|generar y personalizar/i }).click()
-    await expectPreviewInvalid(page)
-    await expect(page.getByText(/La URL es obligatoria/i).first()).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeDisabled()
+      // Inválido (vacío). El schema no valida formato URL, solo vacío/longitud.
+      await url.fill('')
+      // Click en el botón de generar para disparar la validación de campo
+      // (submitted=true). El botón alterna showStyle, así que el locator es flexible.
+      await page.getByRole('button', { name: /personalizar|generar y personalizar/i }).click()
+      await expectPreviewInvalid(page)
+      await expect(page.getByText(/La URL es obligatoria/i).first()).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeDisabled()
 
-    // Recupera
-    await url.fill('https://ejemplo.com/ok')
-    await expectPreviewReady(page, 'Enlace')
-    expect(pageErrors, `Errores de página: ${pageErrors.join('\n')}`).toEqual([])
-  })
+      // Recupera
+      await url.fill(testData.urlRecovery)
+      await expectPreviewReady(page, 'Enlace')
+      expect(
+        monitoring.pageErrors,
+        `Errores de página: ${monitoring.pageErrors.join('\n')}`,
+      ).toEqual([])
+    },
+  )
 
-  test('flujo WiFi: WPA exige contraseña, OPEN deshabilita contraseña', async ({ page }) => {
+  test('flujo WiFi: WPA exige contraseña válida, OPEN deshabilita contraseña', async ({ page }) => {
     await gotoGenerator(page)
     await selectType(page, 'WiFi')
 
@@ -108,8 +89,8 @@ test.describe('GenerarUnQR - flujos principales', () => {
     const password = page.getByLabel(/Contraseña/i)
     const security = page.locator('#' + (await ssid.getAttribute('id')) + '-security')
 
-    await ssid.fill('MiWiFi_Casa')
-    await password.fill('12345678')
+    await ssid.fill(testData.wifi.ssid)
+    await password.fill(testData.wifi.password)
     await expectPreviewReady(page, 'WiFi')
 
     // Cambiar a OPEN: password se deshabilita y QR sigue válido
@@ -123,11 +104,11 @@ test.describe('GenerarUnQR - flujos principales', () => {
     await gotoGenerator(page)
     await selectType(page, 'WhatsApp')
 
-    await page.getByLabel('Número con código de país *').fill('+34 600 123 456')
-    await page.getByLabel('Mensaje inicial').fill('Hola, vi tu código QR')
+    await page.getByLabel('Número con código de país *').fill(testData.whatsapp.phone)
+    await page.getByLabel('Mensaje inicial').fill(testData.whatsapp.message)
     await expectPreviewReady(page, 'WhatsApp')
 
-    // Teléfono inválido
+    // Teléfono inválido (menos de 7 dígitos)
     await page.getByLabel('Número con código de país *').fill('12')
     await expectPreviewInvalid(page)
   })
@@ -137,7 +118,7 @@ test.describe('GenerarUnQR - flujos principales', () => {
     await selectType(page, 'Teléfono')
 
     const phone = page.getByLabel('Número de teléfono *')
-    await phone.fill('+541112345678')
+    await phone.fill(testData.phone)
     await expectPreviewReady(page, 'Teléfono')
 
     await phone.fill('abc')
@@ -161,9 +142,9 @@ test.describe('GenerarUnQR - flujos principales', () => {
     await gotoGenerator(page)
     await selectType(page, 'Email')
 
-    await page.getByLabel('Destinatario *').fill('hola@ejemplo.com')
-    await page.getByLabel('Asunto').fill('Consulta')
-    await page.getByLabel('Cuerpo del mensaje').fill('Hola, te escribo por el QR.')
+    await page.getByLabel('Destinatario *').fill(testData.email.to)
+    await page.getByLabel('Asunto').fill(testData.email.subject)
+    await page.getByLabel('Cuerpo del mensaje').fill(testData.email.body)
     await expectPreviewReady(page, 'Email')
 
     await page.getByLabel('Destinatario *').fill('correo-malo')
@@ -174,72 +155,81 @@ test.describe('GenerarUnQR - flujos principales', () => {
     await gotoGenerator(page)
     await selectType(page, 'vCard')
 
-    await page.getByLabel('Nombre *').fill('Juan')
-    await page.getByLabel('Apellido').fill('García')
-    await page.getByLabel('Teléfono').fill('+34600123456')
-    await page.getByLabel('Email').fill('juan@ejemplo.com')
-    await page.getByLabel('Organización').fill('Mi Empresa')
-    await page.getByLabel('Cargo').fill('Director')
-    await page.getByLabel('Sitio web').fill('https://ejemplo.com')
-    await page.getByLabel('Dirección').fill('Calle Mayor 123, Madrid')
+    await page.getByLabel('Nombre *').fill(testData.vcard.firstName)
+    await page.getByLabel('Apellido').fill(testData.vcard.lastName)
+    await page.getByLabel('Teléfono').fill(testData.vcard.phone)
+    await page.getByLabel('Email').fill(testData.vcard.email)
+    await page.getByLabel('Organización').fill(testData.vcard.organization)
+    await page.getByLabel('Cargo').fill(testData.vcard.jobTitle)
+    await page.getByLabel('Sitio web').fill(testData.vcard.website)
+    await page.getByLabel('Dirección').fill(testData.vcard.address)
     await expectPreviewReady(page, 'vCard')
 
     await page.getByLabel('Nombre *').fill('')
     await expectPreviewInvalid(page)
   })
 
-  test('personalización: abrir panel, cambiar preset/patrón/esquina/margen y resetear', async ({
+  test('personalización: abrir panel, cambiar preset/patrón/margen y resetear', async ({
     page,
   }) => {
     await gotoGenerator(page)
-    await page.getByLabel('Enlace de destino *').fill('https://ejemplo.com')
+    await page.getByLabel('Enlace de destino *').fill(testData.url)
     await expectPreviewReady(page, 'Enlace')
 
     await openStylePanel(page)
 
-    // Presets
+    // Presets: Clásico activo por defecto; Invertido seguro cambia el fg
     const fg = page.getByLabel('Color de primer plano *')
-    await expect(fg).toHaveValue(/#0a0a0a/i)
+    await expect(fg).toHaveValue('#0a0a0a')
     await page.getByRole('button', { name: 'Invertido seguro' }).click()
-    await expect(fg).not.toHaveValue(/#0a0a0a/i)
+    await expect(fg).not.toHaveValue('#0a0a0a')
+    await expect(page.getByRole('button', { name: 'Invertido seguro' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
 
-    // Patrón (primer combobox)
-    const combos = page.locator('#style-panel').getByRole('combobox')
-    await combos.first().click()
-    await page.getByRole('option').nth(1).click()
+    // Patrón de módulos (radiogroup, no combobox)
+    const patternGroup = page.getByRole('radiogroup', { name: 'Patrón de módulos' })
+    await patternGroup.getByRole('radio', { name: 'Puntos' }).click()
+    await expect(patternGroup.getByRole('radio', { name: 'Puntos' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
 
-    // Margen slider (si existe)
+    // Margen slider: el control enfocable es el <input type="range"> oculto
+    // dentro del root del slider Base UI (role="group").
     const slider = page.locator('#margin-slider')
-    if (await slider.count()) {
-      await slider.focus()
-      await page.keyboard.press('ArrowRight')
-    }
+    await slider.locator('input[type="range"]').focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(slider).toHaveAttribute('aria-valuetext', '5 módulos')
 
     // Reset
     await page.locator('#style-panel').getByRole('button', { name: 'Restablecer' }).click()
-    await expect(fg).toHaveValue(/#0a0a0a/i)
+    await expect(fg).toHaveValue('#0a0a0a')
+    await expect(slider).toHaveAttribute('aria-valuetext', '4 módulos')
   })
 
-  test('contraste insuficiente bloquea descarga y muestra alerta', async ({ page }) => {
+  test('contraste crítico bloquea la generación y muestra el error de dominio', async ({
+    page,
+  }) => {
     await gotoGenerator(page)
-    await page.getByLabel('Enlace de destino *').fill('https://ejemplo.com')
+    await page.getByLabel('Enlace de destino *').fill(testData.url)
     await expectPreviewReady(page, 'Enlace')
     await openStylePanel(page)
 
-    // Mismo color fg/bg => ratio 1:1, bloquea
+    // Mismo color fg/bg => ratio 1:1, bloquea (buildPreview => error de dominio)
     const fg = page.getByLabel('Color de primer plano *')
+    const bg = page.getByLabel('Color de fondo *')
     await fg.fill('#ffffff')
-    await page.getByLabel('Color de fondo *').fill('#ffffff')
+    await bg.fill('#ffffff')
 
-    await expect(page.getByText(/Contraste crítico|Contraste insuficiente/i).first()).toBeVisible({
-      timeout: 5000,
-    })
+    await expectPreviewError(page, /Contraste insuficiente\. Ajusta los colores para continuar\./)
     await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeDisabled()
   })
 
   test('descarga: selector de formato/tamaño y acción PNG dispara descarga', async ({ page }) => {
     await gotoGenerator(page)
-    await page.getByLabel('Enlace de destino *').fill('https://ejemplo.com')
+    await page.getByLabel('Enlace de destino *').fill(testData.url)
     await expectPreviewReady(page, 'Enlace')
 
     // Cambiar formato a SVG (sin selector de tamaño)
@@ -259,34 +249,48 @@ test.describe('GenerarUnQR - flujos principales', () => {
     expect(download.suggestedFilename()).toMatch(/\.png$/i)
   })
 
-  test('preview sticky en desktop: se mantiene visible al scrollear dentro del generador y se suelta al salir', async ({
+  test('preview sticky en desktop: se mantiene fijo al scrollear dentro del generador y se suelta al salir', async ({
     page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name.includes('mobile'), 'Sticky solo aplica en layout desktop (lg)')
-
+  }) => {
+    // Se usa vCard (formulario alto) para que el rango sticky exista de verdad:
+    // con un formulario corto (p. ej. URL) el generador entero cabe en un
+    // viewport y no hay scroll interno donde "pegarse".
     await gotoGenerator(page)
-    await page.getByLabel('Enlace de destino *').fill('https://ejemplo.com')
-    await expectPreviewReady(page, 'Enlace')
+    await selectType(page, 'vCard')
+    await page.getByLabel('Nombre *').fill(testData.vcard.firstName)
+    await expectPreviewReady(page, 'vCard')
 
     const previewHeading = page.getByRole('heading', { name: 'Vista previa', exact: true })
-    const stickyWrap = page.locator('#generador .lg\\:sticky').first()
-    await expect(previewHeading).toBeVisible()
-    await expect(page.getByText('Fijo al hacer scroll')).toBeVisible()
+    const stickyWrap = page.locator('#generador div[class*="lg:sticky"]').first()
     await expect(stickyWrap).toHaveCSS('position', 'sticky')
 
+    // Alinear el generador con el top del viewport y registrar la posición inicial
+    await page.locator('#generador').scrollIntoViewIfNeeded()
     const before = await previewHeading.boundingBox()
     expect(before).not.toBeNull()
 
-    // Scroll dentro de la sección generador: el preview debe quedarse cerca del top sticky.
-    await page.mouse.wheel(0, 300)
-    await page.waitForTimeout(250)
+    // Scroll determinista dentro del generador (la app no usa smooth-scroll;
+    // scrollBy evita la flakiness de la posición del mouse con wheel).
+    const scrollBefore = await page.evaluate(() => window.scrollY)
+    await page.evaluate(() => window.scrollBy(0, 250))
+    await expect
+      .poll(async () => await page.evaluate(() => window.scrollY), {
+        timeout: 3000,
+        message: 'La ventana debería scrollear tras scrollBy',
+      })
+      .toBeGreaterThan(scrollBefore)
+
+    // Sticky: el heading permanece casi fijo respecto al viewport mientras la
+    // página scrollea debajo, y sigue visible.
     const during = await previewHeading.boundingBox()
     expect(during).not.toBeNull()
-    expect(during!.y).toBeGreaterThan(-10)
-    expect(during!.y).toBeLessThan(160)
-    expect(Math.abs(during!.y - before!.y)).toBeLessThan(120)
+    expect(
+      Math.abs(during!.y - before!.y),
+      'El heading sticky debería permanecer casi fijo al scrollear dentro del generador',
+    ).toBeLessThan(40)
+    await expect(previewHeading).toBeInViewport()
 
-    // Scroll hasta después del generador (FAQ/footer): el preview ya no debe quedar fijo en viewport.
+    // Al salir del generador (FAQ/footer), el preview se suelta con el contenido
     await page.locator('#preguntas').scrollIntoViewIfNeeded()
     await expect(previewHeading).not.toBeInViewport()
   })

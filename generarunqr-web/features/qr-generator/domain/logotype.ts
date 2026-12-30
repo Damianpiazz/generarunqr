@@ -13,11 +13,15 @@
 
 import type { LogoAsset, LogoKind } from './types'
 
-// Magic numbers para validación de firma de bytes
-const MAGIC_NUMBERS: Record<LogoKind, number[][]> = {
+// Magic numbers para validación de firma de bytes.
+// `null` = byte comodín (acepta cualquier valor en esa posición).
+const MAGIC_NUMBERS: Record<LogoKind, (number | null)[][]> = {
   png: [[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]],
   jpeg: [[0xff, 0xd8, 0xff]],
-  webp: [[0x52, 0x49, 0x46, 0x46, 0x00, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50]],
+  // WebP: "RIFF" + tamaño de chunk LE de 4 bytes (variable según el archivo) + "WEBP".
+  // El campo de tamaño NO puede fijarse en la firma: hardcodearlo en 0x00
+  // rechazaba todo .webp real (defecto corregido; ver test de regresión).
+  webp: [[0x52, 0x49, 0x46, 0x46, null, null, null, null, 0x57, 0x45, 0x42, 0x50]],
 }
 
 const MAX_FILE_SIZE = 1_048_576 // 1 MB
@@ -56,17 +60,18 @@ function validateMimeType(file: File): LogoKind | null {
 }
 
 /**
- * Valida la firma de bytes (magic numbers)
+ * Valida la firma de bytes (magic numbers) contra bytes crudos.
+ * Exportada para tests de regresión de dominio (sin DOM).
  */
-async function validateSignature(file: File, kind: LogoKind): Promise<boolean> {
+export function hasValidSignature(bytes: Uint8Array, kind: LogoKind): boolean {
   const magicNumbers = MAGIC_NUMBERS[kind]
-  const buffer = await file.slice(0, Math.max(...magicNumbers.map((m) => m.length))).arrayBuffer()
-  const bytes = new Uint8Array(buffer)
 
   for (const magic of magicNumbers) {
+    if (bytes.length < magic.length) continue
     let matches = true
     for (let i = 0; i < magic.length; i++) {
-      if (bytes[i] !== magic[i]) {
+      const expected = magic[i]
+      if (expected !== null && bytes[i] !== expected) {
         matches = false
         break
       }
@@ -78,21 +83,56 @@ async function validateSignature(file: File, kind: LogoKind): Promise<boolean> {
 }
 
 /**
+ * Identifica el tipo por firma de bytes cuando el browser no reporta un MIME
+ * mapeado (p. ej. WebKit/Safari puede reportar '' o un tipo desconocido para
+ * archivos .webp). La firma de bytes es la validación real de seguridad; el
+ * MIME declarado es solo un atajo. No debilita la validación: todo archivo
+ * aún requiere una firma PNG/JPEG/WebP válida (SVG y GIF siguen rechazados).
+ */
+function identifyKindBySignature(bytes: Uint8Array): LogoKind | null {
+  if (hasValidSignature(bytes, 'png')) return 'png'
+  if (hasValidSignature(bytes, 'jpeg')) return 'jpeg'
+  if (hasValidSignature(bytes, 'webp')) return 'webp'
+  return null
+}
+
+/**
+ * Valida la firma de bytes (magic numbers) de un File
+ */
+async function validateSignature(file: File, kind: LogoKind): Promise<boolean> {
+  const magicNumbers = MAGIC_NUMBERS[kind]
+  const buffer = await file.slice(0, Math.max(...magicNumbers.map((m) => m.length))).arrayBuffer()
+  return hasValidSignature(new Uint8Array(buffer), kind)
+}
+
+/**
+ * Lee la imagen como data URL para evitar crear object URLs sin liberar
+ */
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result)
+      } else {
+        reject(new Error('No se pudo leer la imagen'))
+      }
+    }
+    reader.onerror = () => reject(reader.error ?? new Error('No se pudo leer la imagen'))
+    reader.readAsDataURL(file)
+  })
+}
+
+/**
  * Decodifica la imagen y obtiene sus dimensiones
  */
-function decodeImage(file: File): Promise<HTMLImageElement> {
+async function decodeImage(file: File): Promise<HTMLImageElement> {
+  const dataUrl = await readFileAsDataUrl(file)
   return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file)
     const img = new Image()
-    img.onload = () => {
-      URL.revokeObjectURL(url)
-      resolve(img)
-    }
-    img.onerror = () => {
-      URL.revokeObjectURL(url)
-      reject(new Error('No se pudo decodificar la imagen'))
-    }
-    img.src = url
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error('No se pudo decodificar la imagen'))
+    img.src = dataUrl
   })
 }
 
@@ -118,8 +158,15 @@ function recodeToPng(image: HTMLImageElement): string {
  * Valida y procesa un archivo de logotipo
  */
 export async function validateAndProcessLogo(file: File): Promise<LogoValidationResult> {
-  // 1. Validar tipo MIME declarado
-  const kind = validateMimeType(file)
+  // 1. Identificar el tipo: MIME declarado (atajo) o firma de bytes. Algunos
+  //    browsers no mapean la extensión .webp a un MIME conocido (WebKit puede
+  //    reportar ''); rechazar por MIME solo rompería uploads legítimos, así
+  //    que se identifica por firma cuando el MIME no mapea.
+  let kind = validateMimeType(file)
+  if (!kind) {
+    const header = new Uint8Array(await file.slice(0, 12).arrayBuffer())
+    kind = identifyKindBySignature(header)
+  }
   if (!kind) {
     return {
       valid: false,
