@@ -11,6 +11,7 @@
  */
 
 import type { QrContent, VcardInput } from '../types'
+import { domainError } from '@/lib/errors'
 
 function escapeVCardValue(value: string): string {
   return value
@@ -52,38 +53,41 @@ export function buildVcardPayload(input: VcardInput): QrContent {
 
   // Validar nombre obligatorio
   if (!firstName || !firstName.trim()) {
-    throw new Error('El nombre es obligatorio')
+    throw domainError('FIELD_REQUIRED', 'El nombre es obligatorio')
   }
 
   if (firstName.length > 100) {
-    throw new Error('El nombre no puede exceder 100 caracteres')
+    throw domainError('FIELD_TOO_LONG', 'El nombre no puede exceder 100 caracteres')
   }
 
   if (lastName.length > 100) {
-    throw new Error('El apellido no puede exceder 100 caracteres')
+    throw domainError('FIELD_TOO_LONG', 'El apellido no puede exceder 100 caracteres')
   }
 
   // Validar campos opcionales si se informan
   const optionalFields = { phone, email, organization, jobTitle, website, address }
   for (const [key, value] of Object.entries(optionalFields)) {
     if (value && value.length > 200) {
-      throw new Error(`El campo ${key} no puede exceder 200 caracteres`)
+      throw domainError('FIELD_TOO_LONG', `El campo ${key} no puede exceder 200 caracteres`)
     }
   }
 
   // Validar email si se informa
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    throw new Error('El email no tiene un formato válido')
+    throw domainError('FIELD_INVALID_FORMAT', 'El email no tiene un formato válido')
   }
 
   // Validar teléfono si se informa
   if (phone && !/^[\d\s\-()+]{7,20}$/.test(phone)) {
-    throw new Error('El teléfono no tiene un formato válido')
+    throw domainError('FIELD_INVALID_FORMAT', 'El teléfono no tiene un formato válido')
   }
 
   // Validar website si se informa
   if (website && !/^https?:\/\/.+/.test(website)) {
-    throw new Error('El sitio web debe ser una URL válida con http:// o https://')
+    throw domainError(
+      'FIELD_INVALID_FORMAT',
+      'El sitio web debe ser una URL válida con http:// o https://',
+    )
   }
 
   const lines: string[] = ['BEGIN:VCARD', 'VERSION:3.0']

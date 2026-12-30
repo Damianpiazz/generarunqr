@@ -9,6 +9,7 @@
  */
 
 import type { QrContent, EmailInput } from '../types'
+import { domainError } from '@/lib/errors'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -27,21 +28,21 @@ export function buildEmailPayload(input: EmailInput): QrContent {
 
   // Validar destinatario
   if (!to || !EMAIL_REGEX.test(to)) {
-    throw new Error('Introduce un email válido')
+    throw domainError('FIELD_INVALID_FORMAT', 'Introduce un email válido')
   }
 
   if (to.length > 254) {
-    throw new Error('El email no puede exceder 254 caracteres')
+    throw domainError('FIELD_TOO_LONG', 'El email no puede exceder 254 caracteres')
   }
 
   // Validar asunto
   if (subject.length > 100) {
-    throw new Error('El asunto no puede exceder 100 caracteres')
+    throw domainError('FIELD_TOO_LONG', 'El asunto no puede exceder 100 caracteres')
   }
 
   // Validar cuerpo
   if (body.length > 500) {
-    throw new Error('El cuerpo no puede exceder 500 caracteres')
+    throw domainError('FIELD_TOO_LONG', 'El cuerpo no puede exceder 500 caracteres')
   }
 
   let payload = `mailto:${to}`

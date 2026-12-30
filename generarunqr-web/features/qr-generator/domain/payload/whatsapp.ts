@@ -6,6 +6,7 @@
  */
 
 import type { QrContent, WhatsappInput } from '../types'
+import { domainError } from '@/lib/errors'
 
 function normalizePhone(phone: string): string {
   // Eliminar espacios, guiones, paréntesis y prefijo +
@@ -29,12 +30,12 @@ export function buildWhatsappPayload(input: WhatsappInput): QrContent {
 
   // Validar: 7-15 dígitos
   if (!/^\d{7,15}$/.test(normalizedPhone)) {
-    throw new Error('El número debe tener entre 7 y 15 dígitos')
+    throw domainError('FIELD_INVALID_FORMAT', 'El número debe tener entre 7 y 15 dígitos')
   }
 
   // Validar mensaje: ≤ 500 caracteres
   if (message.length > 500) {
-    throw new Error('El mensaje no puede exceder 500 caracteres')
+    throw domainError('FIELD_TOO_LONG', 'El mensaje no puede exceder 500 caracteres')
   }
 
   let payload = `https://wa.me/${normalizedPhone}`

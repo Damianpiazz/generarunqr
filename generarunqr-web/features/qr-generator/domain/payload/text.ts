@@ -7,18 +7,19 @@
  */
 
 import type { QrContent, TextInput } from '../types'
+import { domainError } from '@/lib/errors'
 
 export function buildTextPayload(input: TextInput): QrContent {
   const { text } = input
 
   // Validar: no vacío ni solo espacios
   if (!text || !text.trim()) {
-    throw new Error('El texto no puede estar vacío')
+    throw domainError('FIELD_REQUIRED', 'El texto no puede estar vacío')
   }
 
   // Validar: máximo 1000 caracteres
   if (text.length > 1000) {
-    throw new Error('El texto no puede exceder 1000 caracteres')
+    throw domainError('FIELD_TOO_LONG', 'El texto no puede exceder 1000 caracteres')
   }
 
   // El texto se preserva tal cual (incluyendo saltos de línea, acentos, emojis)

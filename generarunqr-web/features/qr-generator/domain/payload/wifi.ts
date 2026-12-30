@@ -12,6 +12,7 @@
  */
 
 import type { QrContent, WifiInput, WifiSecurity } from '../types'
+import { domainError } from '@/lib/errors'
 
 function escapeWifiValue(value: string): string {
   return value
@@ -39,17 +40,23 @@ export function buildWifiPayload(input: WifiInput): QrContent {
   // Validar SSID (1-32 bytes)
   const ssidBytes = new TextEncoder().encode(ssid)
   if (ssidBytes.length < 1 || ssidBytes.length > 32) {
-    throw new Error('El SSID debe tener entre 1 y 32 bytes')
+    throw domainError('FIELD_INVALID_FORMAT', 'El SSID debe tener entre 1 y 32 bytes')
   }
 
   // Validar contraseña según seguridad
   if (security === 'WPA') {
     if (!password || password.length < 8 || password.length > 63) {
-      throw new Error('La contraseña WPA debe tener entre 8 y 63 caracteres')
+      throw domainError(
+        'FIELD_INVALID_FORMAT',
+        'La contraseña WPA debe tener entre 8 y 63 caracteres',
+      )
     }
   } else if (security === 'WEP') {
     if (!password || password.length > 63) {
-      throw new Error('La contraseña WEP no puede estar vacía y debe tener máximo 63 caracteres')
+      throw domainError(
+        'FIELD_INVALID_FORMAT',
+        'La contraseña WEP no puede estar vacía y debe tener máximo 63 caracteres',
+      )
     }
   } else if (security === 'OPEN') {
     // En OPEN no se valida ni se usa la contraseña

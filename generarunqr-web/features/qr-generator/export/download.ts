@@ -4,6 +4,7 @@
  */
 
 import type { ExportResult } from '../domain'
+import { domainError, type DomainError } from '@/lib/errors'
 
 /**
  * Inicia la descarga de un blob con el nombre de archivo dado
@@ -38,7 +39,7 @@ export async function downloadWithRetry(
   downloadFn: () => Promise<ExportResult>,
   maxRetries = 2,
 ): Promise<{ success: boolean; error?: string }> {
-  let lastError: Error | undefined
+  let lastError: Error | DomainError | undefined
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
@@ -46,7 +47,7 @@ export async function downloadWithRetry(
       downloadBlob(result)
       return { success: true }
     } catch (error) {
-      lastError = error instanceof Error ? error : new Error(String(error))
+      lastError = error instanceof Error ? error : domainError('EXPORT_FAILED', String(error))
 
       // Si no es el último intento, esperar antes de reintentar
       if (attempt < maxRetries) {

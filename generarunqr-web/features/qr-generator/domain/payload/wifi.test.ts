@@ -5,6 +5,15 @@
 import { describe, it, expect } from 'vitest'
 import { buildWifiPayload, getPasswordRequirements } from './wifi'
 
+function thrownCode(fn: () => void): string {
+  try {
+    fn()
+    throw new Error('no exception thrown')
+  } catch (e) {
+    return (e as { code?: string }).code ?? ''
+  }
+}
+
 describe('WiFi Payload', () => {
   describe('buildWifiPayload', () => {
     it('should generate WPA payload with correct format', () => {
@@ -110,79 +119,91 @@ describe('WiFi Payload', () => {
       expect(result.payload).toContain('P:pass\\,word')
     })
 
-    it('should throw for empty SSID', () => {
-      expect(() =>
-        buildWifiPayload({
-          type: 'wifi',
-          ssid: '',
-          security: 'WPA',
-          password: 'password123',
-          hidden: false,
-        }),
-      ).toThrow('El SSID debe tener entre 1 y 32 bytes')
+    it('should throw FIELD_INVALID_FORMAT for empty SSID', () => {
+      expect(
+        thrownCode(() =>
+          buildWifiPayload({
+            type: 'wifi',
+            ssid: '',
+            security: 'WPA',
+            password: 'password123',
+            hidden: false,
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for SSID exceeding 32 bytes', () => {
+    it('should throw FIELD_INVALID_FORMAT for SSID exceeding 32 bytes', () => {
       const longSsid = 'a'.repeat(33)
-      expect(() =>
-        buildWifiPayload({
-          type: 'wifi',
-          ssid: longSsid,
-          security: 'WPA',
-          password: 'password123',
-          hidden: false,
-        }),
-      ).toThrow('El SSID debe tener entre 1 y 32 bytes')
+      expect(
+        thrownCode(() =>
+          buildWifiPayload({
+            type: 'wifi',
+            ssid: longSsid,
+            security: 'WPA',
+            password: 'password123',
+            hidden: false,
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for WPA password shorter than 8 characters', () => {
-      expect(() =>
-        buildWifiPayload({
-          type: 'wifi',
-          ssid: 'MiWiFi',
-          security: 'WPA',
-          password: 'short',
-          hidden: false,
-        }),
-      ).toThrow('La contraseña WPA debe tener entre 8 y 63 caracteres')
+    it('should throw FIELD_INVALID_FORMAT for WPA password shorter than 8 characters', () => {
+      expect(
+        thrownCode(() =>
+          buildWifiPayload({
+            type: 'wifi',
+            ssid: 'MiWiFi',
+            security: 'WPA',
+            password: 'short',
+            hidden: false,
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for WPA password longer than 63 characters', () => {
+    it('should throw FIELD_INVALID_FORMAT for WPA password longer than 63 characters', () => {
       const longPass = 'a'.repeat(64)
-      expect(() =>
-        buildWifiPayload({
-          type: 'wifi',
-          ssid: 'MiWiFi',
-          security: 'WPA',
-          password: longPass,
-          hidden: false,
-        }),
-      ).toThrow('La contraseña WPA debe tener entre 8 y 63 caracteres')
+      expect(
+        thrownCode(() =>
+          buildWifiPayload({
+            type: 'wifi',
+            ssid: 'MiWiFi',
+            security: 'WPA',
+            password: longPass,
+            hidden: false,
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for empty WEP password', () => {
-      expect(() =>
-        buildWifiPayload({
-          type: 'wifi',
-          ssid: 'MiWiFi',
-          security: 'WEP',
-          password: '',
-          hidden: false,
-        }),
-      ).toThrow('La contraseña WEP no puede estar vacía y debe tener máximo 63 caracteres')
+    it('should throw FIELD_INVALID_FORMAT for empty WEP password', () => {
+      expect(
+        thrownCode(() =>
+          buildWifiPayload({
+            type: 'wifi',
+            ssid: 'MiWiFi',
+            security: 'WEP',
+            password: '',
+            hidden: false,
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
 
-    it('should throw for WEP password longer than 63 characters', () => {
+    it('should throw FIELD_INVALID_FORMAT for WEP password longer than 63 characters', () => {
       const longPass = 'a'.repeat(64)
-      expect(() =>
-        buildWifiPayload({
-          type: 'wifi',
-          ssid: 'MiWiFi',
-          security: 'WEP',
-          password: longPass,
-          hidden: false,
-        }),
-      ).toThrow('La contraseña WEP no puede estar vacía y debe tener máximo 63 caracteres')
+      expect(
+        thrownCode(() =>
+          buildWifiPayload({
+            type: 'wifi',
+            ssid: 'MiWiFi',
+            security: 'WEP',
+            password: longPass,
+            hidden: false,
+          }),
+        ),
+      ).toBe('FIELD_INVALID_FORMAT')
     })
   })
 

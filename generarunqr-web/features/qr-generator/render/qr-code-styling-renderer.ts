@@ -5,6 +5,7 @@
 
 import QRCodeStyling from 'qr-code-styling'
 import qrcode from 'qrcode-generator'
+import { domainError } from '@/lib/errors'
 import type {
   QrRenderer,
   QrRenderOptions,
@@ -155,11 +156,11 @@ export const qrCodeStylingRenderer: QrRenderer = {
       return new Promise((resolve, reject) => {
         const reader = new FileReader()
         reader.onload = () => resolve(reader.result as string)
-        reader.onerror = () => reject(new Error('Error al leer SVG'))
+        reader.onerror = () => reject(domainError('RENDER_FAILED', 'Error al leer SVG'))
         reader.readAsText(result)
       })
     }
-    throw new Error('Formato de respuesta inesperado del renderizador SVG')
+    throw domainError('RENDER_FAILED', 'Formato de respuesta inesperado del renderizador SVG')
   },
 
   async renderPng(options: QrRenderOptions): Promise<Blob> {
@@ -185,10 +186,10 @@ export const qrCodeStylingRenderer: QrRenderer = {
     if (typeof result === 'string') {
       const response = await fetch(result)
       if (!response.ok) {
-        throw new Error(`Error al descargar PNG (${response.status})`)
+        throw domainError('THIRD_PARTY_FAILED', `Error al descargar PNG (${response.status})`)
       }
       return response.blob()
     }
-    throw new Error('Formato de respuesta inesperado del renderizador PNG')
+    throw domainError('RENDER_FAILED', 'Formato de respuesta inesperado del renderizador PNG')
   },
 }

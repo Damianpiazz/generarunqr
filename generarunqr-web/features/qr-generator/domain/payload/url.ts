@@ -10,6 +10,7 @@
  */
 
 import type { QrContent, UrlInput } from '../types'
+import { domainError } from '@/lib/errors'
 
 const ALLOWED_SCHEMES = ['http:', 'https:']
 
@@ -32,7 +33,7 @@ export function normalizeUrl(raw: string): string {
   if (schemeMatch) {
     const scheme = schemeMatch[1].toLowerCase()
     if (!ALLOWED_SCHEMES.includes(`${scheme}:`)) {
-      throw new Error(`Esquema no admitido: ${scheme}`)
+      throw domainError('FIELD_INVALID_FORMAT', `Esquema no admitido: ${scheme}`)
     }
   }
 
@@ -43,11 +44,11 @@ export function normalizeUrl(raw: string): string {
 
   // 3. Validar longitud y formato de la URL resultante (aplica también a http(s):// explícito)
   if (normalized.length > 2048) {
-    throw new Error('La URL excede el máximo de 2048 caracteres')
+    throw domainError('FIELD_TOO_LONG', 'La URL excede el máximo de 2048 caracteres')
   }
 
   if (!URL_REGEX.test(normalized)) {
-    throw new Error('URL inválida')
+    throw domainError('FIELD_INVALID_FORMAT', 'URL inválida')
   }
 
   return normalized
