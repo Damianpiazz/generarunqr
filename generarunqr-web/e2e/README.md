@@ -47,7 +47,7 @@ e2e/
 
 - **Locators**: primero nombres accesibles (`getByRole`, `getByLabel`); ids de DOM solo donde son contratos estables (`#generador`, `#style-panel`, `#margin-slider`, `#size-select`). La imagen del QR en estado ready se localiza por su atributo `alt` porque el envoltorio del escenario usa `role="img"` (hijos presentacionales según ARIA), lo que puede podar el `<img>` interno del árbol de accesibilidad.
 - **Esperas**: solo por condición (`expect`, `expect.poll`). Sin delays fijos.
-- **Estados de preview** (verificado contra `preview-panel.tsx`): idle → "Tu código QR aparecerá aquí"; incomplete → "Aún faltan datos"; invalid → "Revisa los datos"; error → "Error al generar" + mensaje de dominio; ready → `<img alt="Código QR tipo X">`.
+- **Estados de preview** (verificado contra `preview-panel.tsx`): idle, incomplete e invalid comparten el placeholder gris "Tu código QR aparecerá aquí"; error → "Error al generar" + mensaje de dominio; ready → `<img alt="Código QR tipo X">`.
 - **Tags**: `@smoke`, `@a11y`, `@security`, `@responsive`, `@seo`, `@download` — filtrar con `--grep`.
 - **Fixture de monitoreo**: los collectors observan; las aserciones quedan explícitas en cada test para que el fallo señale la conducta exacta rota.
 

@@ -4,9 +4,9 @@ import { expect, type Page } from '@playwright/test'
  * Operaciones compartidas sobre el generador de QR.
  *
  * Contratos de UI verificados contra el código fuente (no contra PRDs):
- * - Estados de vista previa (preview-panel.tsx): idle "Tu código QR aparecerá
- *   aquí", incomplete "Aún faltan datos", invalid "Revisa los datos",
- *   error "Error al generar" + mensaje de dominio, ready => <img> con
+ * - Estados de vista previa (preview-panel.tsx): idle, incomplete e invalid
+ *   comparten "Tu código QR aparecerá aquí" (placeholder gris), error
+ *   "Error al generar" + mensaje de dominio, ready => <img> con
  *   alt "Código QR tipo <label>".
  * - La imagen ready se localiza por el atributo alt (contrato semántico) y no
  *   por rol: el escenario envoltorio usa role="img" (cuyos hijos son
@@ -35,12 +35,11 @@ export async function gotoGenerator(page: Page): Promise<void> {
   await expect(page.getByRole('radiogroup', { name: 'Tipo de código QR' })).toBeVisible()
 
   // Espera la hidratación de la isla del generador ANTES de interactuar:
-  // el SSR renderiza el estado "idle" ("Tu código QR aparecerá aquí"); al
-  // hidratar, el efecto inicial lleva el draft pristine a "incomplete"
-  // ("Aún faltan datos"). Llenar campos antes de ese punto pierde el evento
-  // input (React aún no tiene listeners) — race observada de forma
-  // determinista en WebKit con fills inmediatos post-goto.
-  await expect(page.getByText('Aún faltan datos')).toBeVisible({ timeout: 15_000 })
+  // el SSR renderiza el estado "idle" y al hidratar pasa a "incomplete",
+  // ambos con el mismo placeholder ("Tu código QR aparecerá aquí").
+  // Llenar campos antes de ese punto pierde el evento input (React aún no
+  // tiene listeners) — race observada de forma determinista en WebKit.
+  await expect(page.getByText('Tu código QR aparecerá aquí')).toBeVisible({ timeout: 15_000 })
 }
 
 /** Selecciona un tipo de QR y confirma que quedó marcado. */
@@ -62,13 +61,13 @@ export async function expectPreviewReady(page: Page, typeLabel: QrTypeLabel): Pr
 
 /** Espera el estado "invalid" (schema no superado tras el debounce). */
 export async function expectPreviewInvalid(page: Page): Promise<void> {
-  await expect(page.getByText('Revisa los datos')).toBeVisible({ timeout: 10_000 })
-  await expect(page.getByText('Hay algún campo pendiente de corregir.')).toBeVisible()
+  await expect(page.getByText('Tu código QR aparecerá aquí')).toBeVisible({ timeout: 10_000 })
+  await expect(page.locator('img[alt^="Código QR tipo"]')).toHaveCount(0)
 }
 
 /** Espera el estado "incomplete" (formulario vacío/parcial). */
 export async function expectPreviewIncomplete(page: Page): Promise<void> {
-  await expect(page.getByText('Aún faltan datos')).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText('Tu código QR aparecerá aquí')).toBeVisible({ timeout: 10_000 })
 }
 
 /** Espera el estado "error" de dominio con su mensaje (capacity, payload, contraste). */

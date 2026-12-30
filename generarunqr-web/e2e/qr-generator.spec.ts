@@ -35,10 +35,9 @@ test.describe('GenerarUnQR - flujos principales', () => {
       await expect(page.getByRole('heading', { name: 'Vista previa', exact: true })).toBeVisible()
       await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeVisible()
 
-      // Estado inicial (client-side): el draft vacío no pasa el schema, así que
-      // la preview muestra "Aún faltan datos". El estado "idle" solo existe en
-      // el markup SSR previo a la hidratación.
-      await expect(page.getByText('Aún faltan datos')).toBeVisible()
+      // Estado inicial: el placeholder gris ("Tu código QR aparecerá aquí")
+      // se mantiene igual en idle, incomplete e invalid, sin cartel de error.
+      await expect(page.getByText('Tu código QR aparecerá aquí')).toBeVisible()
       await expect(page.getByRole('button', { name: 'Descargar PNG', exact: true })).toBeDisabled()
 
       expect(
